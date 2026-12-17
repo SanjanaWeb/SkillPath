@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -58,13 +59,14 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'app1.context_processors.skillpath_context',
             ],
         },
     },
@@ -76,16 +78,28 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-# Database - Use Postgres on Render if DB_NAME is set, else SQLite locally
-if os.getenv('DB_NAME'):
+# Use Supabase/PostgreSQL when DATABASE_URL contains a real connection URL.
+# A blank or obvious template value keeps local development on SQLite.
+database_url = os.getenv('DATABASE_URL', '').strip()
+if database_url and not any(
+    marker in database_url.lower()
+    for marker in ('your-', 'your_', 'placeholder', '<', '>')
+):
+    parsed_database_url = urlparse(database_url)
+    if parsed_database_url.scheme not in {'postgres', 'postgresql'}:
+        raise ValueError('DATABASE_URL must use the postgres:// or postgresql:// scheme.')
+    if not parsed_database_url.hostname or not parsed_database_url.path.lstrip('/'):
+        raise ValueError('DATABASE_URL must include a database name, host, and credentials.')
+
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.getenv('DB_NAME'),
-            'USER': os.getenv('DB_USER'),
-            'PASSWORD': os.getenv('DB_PASSWORD'),
-            'HOST': os.getenv('DB_HOST'),
-            'PORT': os.getenv('DB_PORT'),
+            'NAME': unquote(parsed_database_url.path.lstrip('/')),
+            'USER': unquote(parsed_database_url.username or ''),
+            'PASSWORD': unquote(parsed_database_url.password or ''),
+            'HOST': parsed_database_url.hostname,
+            'PORT': parsed_database_url.port or 5432,
+            'OPTIONS': {'sslmode': 'require'},
         }
     }
 else:
@@ -131,6 +145,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+LOGIN_URL = '/login/'
 
 
 # Email
