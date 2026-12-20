@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Postings — SkillPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex bg-canvas-soft text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Professional Sidebar Navigation -->
+  <aside id="professional-sidebar" class="hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-[1024px] flex-col justify-between p-xl border-r border-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">EMPLOYER</span>
+      </div>
+
+      <nav aria-label="Professional navigation" class="flex flex-col gap-xs">
+        <a href="../professional-dashboard/ProfessionalDashboard.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+        </a>
+        <a href="../my-postings/MyPostings.html" aria-current="page" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md bg-primary text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">My Postings</span>
+        </a>
+        <a href="../post-job-form/PostJobForm.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Post New Job</span>
+        </a>
+        <a href="../applicants/Applicants.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Applicants</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">RK</span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Rohan Kulkarni</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary-bg-subdued-hover">FinEdge Labs · Verified</span>
+        </div>
+      </div>
+      <a href="../login/Login.html" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="caption">Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">FinEdge Labs · 4 Postings</span>
+          <h1 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">My Postings</h1>
+        </div>
+      </div>
+
+      <a href="../post-job-form/PostJobForm.html" class="inline-flex items-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="button-sm">Post new job</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+      <section class="bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden">
+        <div class="p-xl border-b border-hairline flex flex-wrap items-center justify-between gap-md">
+          <div role="tablist" aria-label="Filter postings by status" class="flex flex-wrap items-center gap-xs">
+            <button type="button" role="tab" aria-selected="true" data-posting-tab="all" class="bg-primary text-on-primary font-button text-button-sm rounded-pill px-md py-xs min-h-10 transition-colors cursor-pointer">All (4)</button>
+            <button type="button" role="tab" aria-selected="false" data-posting-tab="published" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Published (2)</button>
+            <button type="button" role="tab" aria-selected="false" data-posting-tab="pending" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Pending (1)</button>
+            <button type="button" role="tab" aria-selected="false" data-posting-tab="draft" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Draft (1)</button>
+            <button type="button" role="tab" aria-selected="false" data-posting-tab="closed" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Closed (0)</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline bg-canvas-soft">
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Title &amp; Location</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Status</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Applicants</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Deadline</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="postings-tbody" class="divide-y divide-hairline">
+              <tr data-status="published">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Junior Python Developer</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Bengaluru · Hybrid · Full-time Job</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md">
+                  <span data-status-badge data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PUBLISHED</span>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">14</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">30 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <div class="flex items-center gap-md">
+                    <a href="../applicants/Applicants.html" data-design-text-token="button-sm" class="font-button text-button-sm text-primary hover:text-primary-deep">Applicants</a>
+                    <a href="../post-job-form/PostJobForm.html" data-design-text-token="button-sm" class="font-button text-button-sm text-ink-secondary hover:text-ink">Edit</a>
+                    <button type="button" data-close-posting data-design-text-token="button-sm" class="font-button text-button-sm text-ink-mute hover:text-ink cursor-pointer">Close</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="published">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Django Backend Intern</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Remote · Internship</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md">
+                  <span data-status-badge data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PUBLISHED</span>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">14</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">28 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <div class="flex items-center gap-md">
+                    <a href="../applicants/Applicants.html" data-design-text-token="button-sm" class="font-button text-button-sm text-primary hover:text-primary-deep">Applicants</a>
+                    <a href="../post-job-form/PostJobForm.html" data-design-text-token="button-sm" class="font-button text-button-sm text-ink-secondary hover:text-ink">Edit</a>
+                    <button type="button" data-close-posting data-design-text-token="button-sm" class="font-button text-button-sm text-ink-mute hover:text-ink cursor-pointer">Close</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="pending">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Python QA Automation Engineer</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Bengaluru · On-site · Full-time Job</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md">
+                  <span data-status-badge data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PENDING APPROVAL</span>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-mute tnum tabular-nums">0</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">12 Jan 2027</td>
+                <td class="px-lg py-md">
+                  <a href="../post-job-form/PostJobForm.html" data-design-text-token="button-sm" class="font-button text-button-sm text-ink-secondary hover:text-ink">Edit</a>
+                </td>
+              </tr>
+
+              <tr data-status="draft">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">API Integration Intern (Draft)</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Remote · Internship</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md">
+                  <span data-status-badge data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-soft border border-hairline text-ink-secondary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">DRAFT</span>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-mute tnum tabular-nums">0</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-mute tnum tabular-nums">—</td>
+                <td class="px-lg py-md">
+                  <div class="flex items-center gap-md">
+                    <a href="../post-job-form/PostJobForm.html" data-design-text-token="button-sm" class="font-button text-button-sm text-primary hover:text-primary-deep">Continue</a>
+                    <button type="button" data-delete-posting data-design-text-token="button-sm" class="font-button text-button-sm text-ink-mute hover:text-ink cursor-pointer">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="postings-empty" class="hidden p-xxl text-center flex-col items-center gap-sm">
+          <p data-design-text-token="heading-sm" class="font-heading text-heading-sm text-ink">No postings in this status</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Switch tabs or post a new job opening.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('button[aria-label="Toggle navigation"]');
+      var sidebar = document.getElementById('professional-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      var tabs = document.querySelectorAll('[data-posting-tab]');
+      var rows = document.querySelectorAll('#postings-tbody tr');
+      var emptyBox = document.getElementById('postings-empty');
+      var activeTab = 'all';
+
+      function filterRows() {
+        var shown = 0;
+        document.querySelectorAll('#postings-tbody tr').forEach(function (row) {
+          var match = activeTab === 'all' || row.getAttribute('data-status') === activeTab;
+          row.classList.toggle('hidden', !match);
+          if (match) shown += 1;
+        });
+        emptyBox.classList.toggle('hidden', shown > 0);
+        emptyBox.classList.toggle('flex', shown === 0);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeTab = tab.getAttribute('data-posting-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-canvas-soft', !active);
+            t.classList.toggle('text-ink-secondary', !active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-hairline', !active);
+          });
+          filterRows();
+        });
+      });
+
+      document.querySelectorAll('[data-close-posting]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          if (!row) return;
+          row.setAttribute('data-status', 'closed');
+          var badge = row.querySelector('[data-status-badge]');
+          if (badge) {
+            badge.textContent = 'CLOSED';
+            badge.className = 'inline-flex items-center bg-canvas-soft border border-hairline text-ink-secondary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs';
+          }
+          btn.remove();
+          filterRows();
+        });
+      });
+
+      document.querySelectorAll('[data-delete-posting]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          if (row) { row.remove(); filterRows(); }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

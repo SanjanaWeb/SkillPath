@@ -1,0 +1,111 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Manage Postings — SkillPath{% endblock %}
+{% block header_subtitle %}Approvals &amp; External Curated Jobs{% endblock %}
+{% block header_title %}Manage Postings{% endblock %}
+
+{% block header_actions %}
+  <button type="button" id="toggle-ext-modal" class="inline-flex items-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors cursor-pointer">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+    <span>Add external job</span>
+  </button>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+  <!-- External Curated Job Drawer (hidden by default) -->
+  <section id="ext-job-card" hidden class="bg-canvas border-2 border-primary rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+    <div class="flex items-center justify-between">
+      <h2 class="font-heading text-heading-lg text-ink">Publish Curated External Job</h2>
+      <button type="button" id="close-ext-modal" class="font-button text-button-sm text-ink-mute hover:text-ink cursor-pointer">Cancel</button>
+    </div>
+    <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_external">
+      <input type="text" name="title" required placeholder="Role Title (e.g. Junior Python Engineer)" class="min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      <input type="text" name="company_name" required placeholder="Company Name" class="min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      <input type="text" name="location" value="Remote" placeholder="Location" class="min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      <select name="work_mode" class="min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+        <option value="remote">Remote</option>
+        <option value="hybrid">Hybrid</option>
+        <option value="onsite">On-site</option>
+      </select>
+      <input type="text" name="mandatory_skills" value="Python Data Structures & OOP, SQL Queries, Joins & Indexing" placeholder="Mandatory Skills (comma-separated)" class="md:col-span-2 min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      <input type="url" name="external_url" placeholder="https://careers.company.com/role" class="md:col-span-2 min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      <div class="md:col-span-2 flex justify-end">
+        <button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep transition-colors cursor-pointer">Publish Curated Job</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden">
+    <div class="p-xl border-b border-hairline flex items-center justify-between">
+      <h2 class="font-heading text-heading-lg text-ink">Pending Approval &amp; Live Postings</h2>
+      <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ pending_count }} awaiting review</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-hairline bg-canvas-soft">
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Role &amp; Employer</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Mandatory Skills</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Status</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Decision</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline">
+          {% for job in postings %}
+            <tr>
+              <td class="px-lg py-md">
+                <div class="flex flex-col gap-xxs">
+                  <span class="font-body text-body-md text-ink">{{ job.title }}</span>
+                  <span class="font-caption text-caption text-ink-mute">
+                    {{ job.company_name }} · {% if job.is_external_curated %}External curated link{% else %}No-fee declared{% endif %}
+                  </span>
+                </div>
+              </td>
+              <td class="px-lg py-md font-caption text-caption text-ink-secondary">{{ job.mandatory_skills|join:", " }}</td>
+              <td class="px-lg py-md">
+                {% if job.status == 'published' %}
+                  <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PUBLISHED</span>
+                {% else %}
+                  <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PENDING APPROVAL</span>
+                {% endif %}
+              </td>
+              <td class="px-lg py-md">
+                <form method="post" class="flex items-center gap-sm">
+                  {% csrf_token %}
+                  <input type="hidden" name="job_id" value="{{ job.id }}">
+                  {% if job.status == 'pending' %}
+                    <button type="submit" name="action" value="approve" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-primary-deep transition-colors cursor-pointer">Approve</button>
+                    <button type="submit" name="action" value="reject" class="inline-flex items-center justify-center bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">Reject</button>
+                  {% else %}
+                    <button type="submit" name="action" value="close" class="inline-flex items-center justify-center bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">Close</button>
+                  {% endif %}
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="px-lg py-xxl text-center font-body text-body-md text-ink-mute">No pending or live postings.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var openBtn = document.getElementById('toggle-ext-modal');
+    var closeBtn = document.getElementById('close-ext-modal');
+    var card = document.getElementById('ext-job-card');
+    if (openBtn && card) openBtn.addEventListener('click', function () { card.hidden = false; });
+    if (closeBtn && card) closeBtn.addEventListener('click', function () { card.hidden = true; });
+  })();
+</script>
+{% endblock %}

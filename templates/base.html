@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}SkillPath — Skill-Gated Career Readiness &amp; Placement Platform{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'primary': '#5844e8',
+          'primary-deep': '#4734d2',
+          'primary-press': '#2e2b8c',
+          'primary-soft': '#665efd',
+          'primary-bg-subdued-hover': '#e2deff',
+          'brand-dark-900': '#312483',
+          'ink': '#171a36',
+          'ink-secondary': '#444760',
+          'ink-mute': '#73778c',
+          'ink-mute-2': '#62677e',
+          'on-primary': '#ffffff',
+          'canvas': '#ffffff',
+          'canvas-soft': '#f8f8fc',
+          'canvas-cream': '#f0eeff',
+          'hairline': '#e8e8f1',
+          'hairline-input': '#c9c5e7',
+          'ruby': '#ea2261',
+          'magenta': '#f96bee',
+          'lemon': '#9b6829',
+          'shadow-blue': '#003770',
+        },
+        borderRadius: {
+          'xs': '4px',
+          'sm': '6px',
+          'md': '8px',
+          'lg': '12px',
+          'xl': '16px',
+          'pill': '9999px',
+        },
+        spacing: {
+          'xxs': '2px',
+          'xs': '4px',
+          'sm': '8px',
+          'md': '12px',
+          'lg': '16px',
+          'xl': '24px',
+          'xxl': '32px',
+          'huge': '64px',
+        },
+        fontFamily: {
+          'display': ['"Inter"', 'sans-serif'],
+          'heading': ['"Inter"', 'sans-serif'],
+          'body': ['"Inter"', 'sans-serif'],
+          'button': ['"Inter"', 'sans-serif'],
+          'caption': ['"Inter"', 'sans-serif'],
+          'micro': ['"Inter"', 'sans-serif'],
+        },
+        fontSize: {
+          'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+          'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+          'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+          'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+          'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+          'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+          'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+          'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+          'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+          'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+          'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+          'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+          'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+          'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+          'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+          'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+          'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+        },
+      },
+    },
+  };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/skillpath.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}min-h-screen flex flex-col bg-canvas text-ink font-body antialiased{% endblock %}">
+  {% block body %}{% endblock %}
+  <script src="{% static 'js/skillpath.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

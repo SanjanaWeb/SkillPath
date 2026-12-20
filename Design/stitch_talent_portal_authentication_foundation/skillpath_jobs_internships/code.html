@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs &amp; Internships — SkillPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex bg-canvas-soft text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Candidate Sidebar Navigation -->
+  <aside id="candidate-sidebar" class="hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-[1024px] flex-col justify-between p-xl border-r border-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CANDIDATE</span>
+      </div>
+
+      <nav aria-label="Candidate navigation" class="flex flex-col gap-xs">
+        <a href="../candidate-dashboard/CandidateDashboard.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+        </a>
+        <a href="../entry-test/EntryTest.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Entry Test</span>
+        </a>
+        <a href="../roles/Roles.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Roles</span>
+        </a>
+        <a href="../roadmap/Roadmap.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Roadmap</span>
+        </a>
+        <a href="../topic-page/TopicPage.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Topic Learning</span>
+        </a>
+        <a href="../candidate-dashboard/CandidateDashboard.html#verified-skills" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Verified Skills</span>
+        </a>
+        <a href="../jobs-list/JobsList.html" aria-current="page" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md bg-primary text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">business_center</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Jobs &amp; Internships</span>
+        </a>
+        <a href="../my-applications/MyApplications.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">My Applications</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">AS</span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Ananya Sharma</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary-bg-subdued-hover tnum tabular-nums">CSE · Batch 2026</span>
+        </div>
+      </div>
+      <a href="../login/Login.html" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="caption">Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Skill-Matched Opportunities · Sorted by Fit</span>
+          <h1 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Jobs &amp; Internships</h1>
+        </div>
+      </div>
+
+      <a href="../my-applications/MyApplications.html" data-design-text-token="button-sm" class="inline-flex items-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+        <span>My applications</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+
+      <!-- 3 Bucket Tabs + Filters -->
+      <section class="bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+        <div role="tablist" aria-label="Job match buckets" class="flex flex-wrap items-center gap-sm border-b border-hairline pb-lg">
+          <button type="button" role="tab" aria-selected="true" data-bucket-tab="ready" class="inline-flex items-center gap-sm bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 transition-colors cursor-pointer">
+            <span data-design-text-token="button-sm">Ready to Apply</span>
+            <span data-design-text-token="micro-cap" class="inline-flex items-center justify-center bg-canvas text-ink font-micro text-micro-cap rounded-pill px-sm py-xxs tnum tabular-nums">3</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-bucket-tab="almost" class="inline-flex items-center gap-sm bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas transition-colors cursor-pointer">
+            <span data-design-text-token="button-sm">Almost There</span>
+            <span data-design-text-token="micro-cap" class="inline-flex items-center justify-center bg-canvas text-ink font-micro text-micro-cap rounded-pill px-sm py-xxs tnum tabular-nums">2</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-bucket-tab="not-yet" class="inline-flex items-center gap-sm bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas transition-colors cursor-pointer">
+            <span data-design-text-token="button-sm">Not Yet</span>
+            <span data-design-text-token="micro-cap" class="inline-flex items-center justify-center bg-canvas text-ink font-micro text-micro-cap rounded-pill px-sm py-xxs tnum tabular-nums">2</span>
+          </button>
+        </div>
+
+        <!-- Search & Attribute Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-md items-center">
+          <div class="md:col-span-6 relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-ink-mute absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="job-search" type="search" aria-label="Search jobs by title or company" placeholder="Search by job title or company..." class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm pl-10 pr-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+          </div>
+          <div class="md:col-span-3">
+            <select id="filter-type" aria-label="Filter by posting type" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="all">All types</option>
+              <option value="job">Full-time Job</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="filter-mode" aria-label="Filter by work mode" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="all">All work modes</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">On-site</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtered Job Cards List -->
+      <section id="jobs-container" class="flex flex-col gap-md">
+
+        <!-- READY TO APPLY (3) -->
+        <article data-bucket="ready" data-type="job" data-mode="hybrid" data-title="junior python developer finedge labs" class="bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Junior Python Developer</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED EMPLOYER</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">FinEdge Labs · Bengaluru · Hybrid · Full-time Job</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">All 4 mandatory skills verified · Deadline 30 Dec 2026</p>
+          </div>
+          <div class="flex items-center gap-lg shrink-0">
+            <div class="flex flex-col items-end">
+              <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink tnum tabular-nums">92% Match</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Ready to Apply</span>
+            </div>
+            <a href="../job-detail/JobDetail.html" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+              <span data-design-text-token="button-sm">View &amp; apply</span>
+            </a>
+          </div>
+        </article>
+
+        <article data-bucket="ready" data-type="internship" data-mode="remote" data-title="python automation intern northstar systems" class="bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Python Automation Intern</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED EMPLOYER</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">NorthStar Systems · Remote · Internship</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">All 3 mandatory skills verified · Deadline 26 Dec 2026</p>
+          </div>
+          <div class="flex items-center gap-lg shrink-0">
+            <div class="flex flex-col items-end">
+              <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink tnum tabular-nums">88% Match</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Ready to Apply</span>
+            </div>
+            <a href="../job-detail/JobDetail.html" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+              <span data-design-text-token="button-sm">View &amp; apply</span>
+            </a>
+          </div>
+        </article>
+
+        <article data-bucket="ready" data-type="job" data-mode="onsite" data-title="graduate backend engineer metricflow" class="bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Graduate Backend Engineer</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CURATED BY ADMIN</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">MetricFlow · Hyderabad · On-site · Full-time Job</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">All 3 mandatory skills verified · External official link</p>
+          </div>
+          <div class="flex items-center gap-lg shrink-0">
+            <div class="flex flex-col items-end">
+              <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink tnum tabular-nums">85% Match</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Ready to Apply</span>
+            </div>
+            <a href="../job-detail/JobDetail.html" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+              <span data-design-text-token="button-sm">View &amp; apply</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- ALMOST THERE (2) -->
+        <article data-bucket="almost" data-type="internship" data-mode="remote" data-title="django backend intern cloudnest" class="hidden bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Django Backend Intern</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED EMPLOYER</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">CloudNest · Remote · Internship</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Missing 1 skill: REST APIs with Django &amp; FastAPI</p>
+          </div>
+          <div class="flex items-center gap-lg shrink-0">
+            <div class="flex flex-col items-end">
+              <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink tnum tabular-nums">75% Match</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Almost There</span>
+            </div>
+            <a href="../job-detail/JobDetail.html" class="inline-flex items-center justify-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+              <span data-design-text-token="button-sm">Inspect match</span>
+            </a>
+          </div>
+        </article>
+
+        <article data-bucket="almost" data-type="job" data-mode="hybrid" data-title="api support engineer vervestack" class="hidden bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">API Support Engineer</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED EMPLOYER</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">VerveStack · Pune · Hybrid · Full-time Job</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Missing 1 skill: HTTP Status &amp; Error Debugging</p>
+          </div>
+          <div class="flex items-center gap-lg shrink-0">
+            <div class="flex flex-col items-end">
+              <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink tnum tabular-nums">72% Match</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Almost There</span>
+            </div>
+            <a href="../job-detail/JobDetail.html" class="inline-flex items-center justify-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+              <span data-design-text-token="button-sm">Inspect match</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- NOT YET (2) -->
+        <article data-bucket="not-yet" data-type="job" data-mode="onsite" data-title="distributed python engineer scalegrid" class="hidden bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Distributed Python Engineer</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED EMPLOYER</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">ScaleGrid · Bengaluru · On-site · Full-time Job</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Missing 3 skills: Celery Queues, Redis Caching, Docker</p>
+          </div>
+          <div class="flex items-center gap-lg shrink-0">
+            <div class="flex flex-col items-end">
+              <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink tnum tabular-nums">42% Match</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Not Yet</span>
+            </div>
+            <a href="../job-detail/JobDetail.html" class="inline-flex items-center justify-center gap-xs bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+              <span data-design-text-token="button-sm">See gaps</span>
+            </a>
+          </div>
+        </article>
+
+        <article data-bucket="not-yet" data-type="internship" data-mode="remote" data-title="ml data pipeline intern quantapulse" class="hidden bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">ML Data Pipeline Intern</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CURATED BY ADMIN</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">QuantaPulse · Remote · Internship</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Missing 2 skills: Pandas ETL, Async Workers</p>
+          </div>
+          <div class="flex items-center gap-lg shrink-0">
+            <div class="flex flex-col items-end">
+              <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink tnum tabular-nums">38% Match</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Not Yet</span>
+            </div>
+            <a href="../job-detail/JobDetail.html" class="inline-flex items-center justify-center gap-xs bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+              <span data-design-text-token="button-sm">See gaps</span>
+            </a>
+          </div>
+        </article>
+
+        <div id="jobs-empty" class="hidden bg-canvas border border-hairline rounded-lg p-xxl text-center flex-col items-center gap-md">
+          <p data-design-text-token="heading-sm" class="font-heading text-heading-sm text-ink">No matching openings in this bucket</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Try clearing your search or switching work mode filters.</p>
+          <button id="clear-job-filters" type="button" class="inline-flex items-center justify-center bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">
+            <span data-design-text-token="button-sm">Clear filters</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('button[aria-label="Toggle navigation"]');
+      var sidebar = document.getElementById('candidate-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      var activeBucket = 'ready';
+      var tabs = document.querySelectorAll('[data-bucket-tab]');
+      var cards = document.querySelectorAll('#jobs-container article[data-bucket]');
+      var searchInput = document.getElementById('job-search');
+      var typeSelect = document.getElementById('filter-type');
+      var modeSelect = document.getElementById('filter-mode');
+      var emptyBox = document.getElementById('jobs-empty');
+      var clearBtn = document.getElementById('clear-job-filters');
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var t = typeSelect.value;
+        var m = modeSelect.value;
+        var shown = 0;
+
+        cards.forEach(function (card) {
+          var matchBucket = card.getAttribute('data-bucket') === activeBucket;
+          var matchType = t === 'all' || card.getAttribute('data-type') === t;
+          var matchMode = m === 'all' || card.getAttribute('data-mode') === m;
+          var matchSearch = !q || (card.getAttribute('data-title') || '').indexOf(q) !== -1;
+          var visible = matchBucket && matchType && matchMode && matchSearch;
+          card.classList.toggle('hidden', !visible);
+          card.classList.toggle('flex', visible);
+          if (visible) shown += 1;
+        });
+
+        emptyBox.classList.toggle('hidden', shown > 0);
+        emptyBox.classList.toggle('flex', shown === 0);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeBucket = tab.getAttribute('data-bucket-tab');
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            t.classList.toggle('bg-primary', isSelected);
+            t.classList.toggle('text-on-primary', isSelected);
+            t.classList.toggle('bg-canvas-soft', !isSelected);
+            t.classList.toggle('text-ink-secondary', !isSelected);
+            t.classList.toggle('border', !isSelected);
+            t.classList.toggle('border-hairline', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          typeSelect.value = 'all';
+          modeSelect.value = 'all';
+          applyFilters();
+        });
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      typeSelect.addEventListener('change', applyFilters);
+      modeSelect.addEventListener('change', applyFilters);
+      applyFilters();
+    })();
+  </script>
+
+
+</body></html>

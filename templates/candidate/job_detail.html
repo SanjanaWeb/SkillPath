@@ -1,0 +1,141 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}{{ job.title }} — SkillPath{% endblock %}
+{% block header_subtitle %}Job Detail &amp; Skill Fit{% endblock %}
+{% block header_title %}{{ job.title }}{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'jobs_list' %}" class="inline-flex items-center gap-xs text-primary hover:text-primary-deep font-button text-button-sm min-h-10">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+    <span>Back to Jobs</span>
+  </a>
+  {% if job.is_external_curated %}
+    <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CURATED BY ADMIN</span>
+  {% else %}
+    <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED EMPLOYER</span>
+  {% endif %}
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+  <!-- Left: Job Description & Skills Breakdown -->
+  <div class="lg:col-span-8 flex flex-col gap-xl">
+    <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-display text-display-lg text-ink">{{ job.title }}</h2>
+        <p class="font-body text-body-lg text-ink-secondary">{{ job.company_name }} · {{ job.location }} · {{ job.get_work_mode_display }} · {{ job.get_opportunity_type_display }}{% if job.compensation %} · {{ job.compensation }}{% endif %}</p>
+        <p class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ job.openings }} opening{{ job.openings|pluralize }}{% if job.deadline %} · Apply by {{ job.deadline|date:"d M Y" }}{% endif %} · {{ job.experience_label }}</p>
+      </div>
+
+      <div class="pt-lg border-t border-hairline flex flex-col gap-md">
+        <h3 class="font-heading text-heading-md text-ink">Role Description</h3>
+        <p class="font-body text-body-md text-ink-secondary max-w-prose">{{ job.description }}</p>
+      </div>
+    </section>
+
+    <!-- Mandatory & Preferred Skills Breakdown -->
+    <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+      <div class="flex flex-col gap-xxs">
+        <h3 class="font-heading text-heading-lg text-ink">Skill Match Breakdown</h3>
+        <p class="font-caption text-caption text-ink-mute">Missing skills link directly to the SkillPath topic that verifies them.</p>
+      </div>
+
+      <div class="flex flex-col gap-md">
+        <h4 class="font-heading text-heading-sm text-ink">Mandatory Skills</h4>
+        <div class="flex flex-col divide-y divide-hairline border border-hairline rounded-md px-lg">
+          {% for sk in match.mandatory_details %}
+            <div class="py-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xxs">
+                <span class="font-body text-body-md text-ink">{{ sk.name }}</span>
+                {% if not sk.verified and sk.topic %}
+                  <a href="{% url 'topic_page' slug=sk.topic.slug %}" class="font-caption text-caption text-primary hover:text-primary-deep">Learn &amp; verify {{ sk.topic.title }} →</a>
+                {% endif %}
+              </div>
+              {% if sk.verified %}
+                <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED</span>
+              {% else %}
+                <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">MISSING</span>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if match.preferred_details %}
+        <div class="flex flex-col gap-md">
+          <h4 class="font-heading text-heading-sm text-ink">Preferred Skills</h4>
+          <div class="flex flex-col divide-y divide-hairline border border-hairline rounded-md px-lg">
+            {% for sk in match.preferred_details %}
+              <div class="py-md flex items-center justify-between gap-md">
+                <div class="flex flex-col gap-xxs">
+                  <span class="font-body text-body-md text-ink">{{ sk.name }}</span>
+                  {% if not sk.verified and sk.topic %}
+                    <a href="{% url 'topic_page' slug=sk.topic.slug %}" class="font-caption text-caption text-primary hover:text-primary-deep">Learn &amp; verify {{ sk.topic.title }} →</a>
+                  {% endif %}
+                </div>
+                {% if sk.verified %}
+                  <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED</span>
+                {% else %}
+                  <span class="inline-flex items-center bg-canvas-soft border border-hairline text-ink-secondary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">OPTIONAL</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Right: Match Score & Apply Card -->
+  <aside class="lg:col-span-4 flex flex-col gap-lg">
+    <article class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <span class="font-caption text-caption text-ink-mute">Overall Match Score</span>
+        <span class="inline-flex items-center {% if match.bucket == 'ready' %}bg-primary-bg-subdued-hover text-brand-dark-900{% else %}bg-canvas-cream text-ink{% endif %} font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">{{ match.bucket_label }}</span>
+      </div>
+
+      <div class="flex items-baseline gap-sm">
+        <span class="font-display text-display-xl text-ink tnum tabular-nums">{{ match.overall_score }}%</span>
+        <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ match.verified_mandatory_count }} of {{ match.total_mandatory }} mandatory</span>
+      </div>
+
+      <div class="flex flex-col gap-sm pt-md border-t border-hairline">
+        <div class="flex items-center justify-between">
+          <span class="font-caption text-caption text-ink-secondary">Mandatory skills</span>
+          <span class="font-body text-body-tabular text-ink tnum tabular-nums">{{ match.mandatory_pct }}%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-caption text-caption text-ink-secondary">Preferred skills</span>
+          <span class="font-body text-body-tabular text-ink tnum tabular-nums">{{ match.preferred_pct }}%</span>
+        </div>
+      </div>
+
+      {% if match.missing_mandatory %}
+        <div class="bg-canvas-cream rounded-md p-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-ink shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-caption text-caption text-ink-secondary">You can still apply now, or verify {{ match.missing_mandatory.0 }} first to move into Ready to Apply.</p>
+        </div>
+      {% endif %}
+
+      {% if existing_app %}
+        <div class="bg-canvas-soft border border-primary/30 rounded-md p-md flex flex-col gap-xs">
+          <span class="font-caption text-caption text-ink">Application Status: <strong class="font-medium text-primary">{{ existing_app.get_status_display }}</strong></span>
+          <a href="{% url 'my_applications' %}" class="font-button text-button-sm text-primary hover:text-primary-deep">Track in My Applications →</a>
+        </div>
+      {% else %}
+        <form method="post" action="{% url 'job_detail' job_id=job.id %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors cursor-pointer">
+            <span>{% if job.is_external_curated %}Log External Application{% else %}Apply on SkillPath{% endif %}</span>
+          </button>
+        </form>
+        {% if job.is_external_curated and job.external_url %}
+          <a href="{{ job.external_url }}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+            Open Official Careers Link
+          </a>
+        {% endif %}
+      {% endif %}
+    </article>
+  </aside>
+</main>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Professional Onboarding — SkillPath{% endblock %}
+
+{% block body_class %}min-h-screen flex flex-col bg-canvas-soft text-ink font-body antialiased{% endblock %}
+
+{% block body %}
+  {% include 'partials/public_header.html' %}
+
+  <main class="flex-1 relative flex items-center justify-center px-xl py-huge">
+    <div class="absolute inset-x-0 top-0 h-48 overflow-hidden pointer-events-none" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <defs>
+          <filter id="prof-onb-mesh-blur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="65"></feGaussianBlur>
+          </filter>
+        </defs>
+        <g filter="url(#prof-onb-mesh-blur)" opacity="0.35">
+          <ellipse cx="320" cy="40" rx="340" ry="120" fill="#f5e9d4"></ellipse>
+          <ellipse cx="740" cy="20" rx="320" ry="110" fill="#b9b9f9"></ellipse>
+          <ellipse cx="1120" cy="50" rx="300" ry="110" fill="#533afd" opacity="0.4"></ellipse>
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative w-full max-w-[520px] flex flex-col gap-xl">
+      {% if user_profile.verification_status == 'pending' %}
+        <section class="bg-canvas text-ink border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08),0_2px_6px_rgba(0,55,112,0.04)] flex flex-col items-center text-center gap-xl">
+          <div class="w-16 h-16 rounded-pill bg-canvas-cream text-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">hourglass_top</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <span class="inline-flex self-center items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PENDING REVIEW</span>
+            <h1 class="font-display text-display-lg text-ink text-balance">Waiting for Admin Verification</h1>
+            <p class="font-body text-body-lg text-ink-secondary text-pretty">Waiting for Admin Verification — You cannot post jobs yet. Your company <strong>{{ user_profile.company_name }}</strong> is in the admin review queue.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-md">
+            <a href="{% url 'landing' %}" class="inline-flex items-center justify-center gap-sm bg-canvas text-primary border border-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-canvas-soft transition-colors">
+              <span>Back to Home</span>
+            </a>
+            <a href="{% url 'login' %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep transition-colors">
+              <span>Switch to Admin Demo to Approve</span>
+            </a>
+          </div>
+        </section>
+      {% else %}
+        <section class="bg-canvas text-ink border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08),0_2px_6px_rgba(0,55,112,0.04)] flex flex-col gap-xl">
+          <div class="flex flex-col gap-xs">
+            <span class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs mb-xs">PROFESSIONAL ONBOARDING</span>
+            <h1 class="font-display text-display-lg text-ink">Verify your company</h1>
+            <p class="font-body text-body-md text-ink-mute">All employer accounts are reviewed by an admin before posting jobs.</p>
+          </div>
+
+          {% if user_profile.verification_status == 'rejected' %}
+            <div role="alert" class="bg-canvas-soft border border-ruby/40 text-ruby rounded-md px-md py-sm font-caption text-caption">
+              Previous request was rejected: {{ user_profile.verification_note|default:"Please update your company details and resubmit." }}
+            </div>
+          {% endif %}
+
+          {% if error_message %}
+            <div role="alert" class="bg-canvas-soft border border-ruby/40 text-ruby rounded-md px-md py-sm font-caption text-caption">{{ error_message }}</div>
+          {% endif %}
+
+          <form method="post" action="{% url 'professional_onboarding' %}" class="flex flex-col gap-lg">
+            {% csrf_token %}
+            <label class="flex flex-col gap-xs w-full">
+              <span class="font-caption text-caption text-ink-secondary">Your Full Name</span>
+              <input type="text" name="full_name" value="{{ user_profile.full_name|default:'' }}" required placeholder="Vikram Mehta" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+            </label>
+
+            <label class="flex flex-col gap-xs w-full">
+              <span class="font-caption text-caption text-ink-secondary">Company Name</span>
+              <input type="text" name="company_name" value="{{ user_profile.company_name|default:'' }}" required placeholder="FinEdge Labs" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+            </label>
+
+            <label class="flex flex-col gap-xs w-full">
+              <span class="font-caption text-caption text-ink-secondary">Website</span>
+              <input type="url" name="website" value="{{ user_profile.company_website|default:'' }}" required placeholder="https://finedgelabs.com" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+            </label>
+
+            <label class="flex flex-col gap-xs w-full">
+              <span class="font-caption text-caption text-ink-secondary">LinkedIn</span>
+              <input type="url" name="linkedin" value="{{ user_profile.linkedin_url|default:'' }}" required placeholder="https://linkedin.com/in/your-profile" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+            </label>
+
+            <label class="flex flex-col gap-xs w-full">
+              <span class="font-caption text-caption text-ink-secondary">Work Email</span>
+              <input type="email" name="work_email" value="{{ user_profile.work_email|default:request.user.email }}" required placeholder="you@finedgelabs.com" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+            </label>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-md min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors cursor-pointer">
+              <span>Submit for Verification</span>
+            </button>
+          </form>
+        </section>
+      {% endif %}
+    </div>
+  </main>
+
+  {% include 'partials/public_footer.html' %}
+{% endblock %}

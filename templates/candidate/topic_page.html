@@ -1,0 +1,185 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}{{ topic.title }} — SkillPath{% endblock %}
+{% block header_subtitle %}{{ topic.role.title }} · Topic {{ topic.order }}{% endblock %}
+{% block header_title %}{{ topic.title }}{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'roadmap' %}" class="inline-flex items-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+    <span>Back to roadmap</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+  <!-- Topic Resources & Description -->
+  <div class="lg:col-span-8 flex flex-col gap-xl">
+    <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-md">
+      <span class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">TOPIC OVERVIEW</span>
+      <h2 class="font-display text-display-md text-ink">{{ topic.title }}</h2>
+      <p class="font-body text-body-md text-ink-secondary max-w-prose">{{ topic.description }}</p>
+    </section>
+
+    <!-- Curated Learning Resources -->
+    <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <h3 class="font-heading text-heading-lg text-ink">Curated Free Resources</h3>
+        <span id="resource-counter" class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ done_count }} / {{ total_resources }} marked done</span>
+      </div>
+
+      <div class="flex flex-col divide-y divide-hairline">
+        {% for row in resource_rows %}
+          <div class="py-md flex items-center justify-between gap-md">
+            <label class="flex items-center gap-md cursor-pointer">
+              <input type="checkbox" data-resource-id="{{ row.resource.id }}" {% if row.completed %}checked{% endif %} class="mt-0.5 w-4 h-4 rounded-xs border-hairline-input text-primary focus:ring-primary/25">
+              <span class="flex flex-col gap-xxs">
+                <span class="font-body text-body-md text-ink">{{ row.resource.title }}</span>
+                <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ row.resource.resource_type }}{% if row.resource.source %} · {{ row.resource.source }}{% endif %} · {{ row.resource.duration_label }}</span>
+              </span>
+            </label>
+            <div class="flex items-center gap-md shrink-0">
+              <button type="button" data-report-resource="{{ row.resource.id }}" class="font-caption text-caption text-ink-mute hover:text-ruby cursor-pointer" title="Report broken link">
+                {% if row.resource.is_broken_reported %}Reported{% else %}Flag{% endif %}
+              </button>
+              <a href="{{ row.resource.url }}" target="_blank" rel="noopener noreferrer" class="font-button text-button-sm text-primary hover:text-primary-deep">Open</a>
+            </div>
+          </div>
+        {% empty %}
+          <p class="font-body text-body-md text-ink-mute py-md">No resources added yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Topic Assessment Section -->
+    <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-xl">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xxs">
+          <div class="flex items-center gap-sm">
+            <h3 class="font-heading text-heading-lg text-ink">Topic Assessment</h3>
+            {% if verified %}
+              <span class="inline-flex items-center gap-xs bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Verified ({{ verified.best_score }}%)</span>
+              </span>
+            {% endif %}
+          </div>
+          <p class="font-body text-body-md text-ink-secondary">Prove your mastery of {{ topic.title }} to verify this skill and unlock the next topic.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+        <div class="bg-canvas-soft border border-hairline rounded-md p-md flex flex-col gap-xxs">
+          <span class="font-caption text-caption text-ink-secondary">Questions</span>
+          <span class="font-heading text-heading-md text-ink tnum tabular-nums">{{ question_count }} Questions</span>
+        </div>
+        <div class="bg-canvas-soft border border-hairline rounded-md p-md flex flex-col gap-xxs">
+          <span class="font-caption text-caption text-ink-secondary">Duration</span>
+          <span class="font-heading text-heading-md text-ink tnum tabular-nums">{{ topic.duration_minutes }} Minutes</span>
+        </div>
+        <div class="bg-canvas-soft border border-hairline rounded-md p-md flex flex-col gap-xxs">
+          <span class="font-caption text-caption text-ink-secondary">Pass Mark</span>
+          <span class="font-heading text-heading-md text-ink tnum tabular-nums">{{ topic.pass_mark }}%</span>
+        </div>
+        <div class="bg-canvas-soft border border-hairline rounded-md p-md flex flex-col gap-xxs">
+          <span class="font-caption text-caption text-ink-secondary">Attempts Left</span>
+          <span class="font-heading text-heading-md text-ink tnum tabular-nums">{{ attempts_left }}</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-hairline">
+        <span class="font-caption text-caption text-ink-secondary">Passing this assessment updates your Verified Skills and Job Match Scores.</span>
+        {% if prereq_verified %}
+          <a href="{% url 'topic_assessment' slug=topic.slug %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+            <span>{% if verified %}Retake Assessment{% else %}Start Assessment{% endif %}</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        {% else %}
+          <span class="inline-flex items-center gap-xs bg-hairline text-ink-secondary font-button text-button-sm rounded-pill px-lg py-sm min-h-10">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+            <span>Clear {{ topic.prerequisite.title }} first</span>
+          </span>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <!-- Prerequisites & Assessment Gate -->
+  <aside class="lg:col-span-4 flex flex-col gap-lg">
+    <article class="bg-canvas border border-hairline rounded-lg p-xl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+      <h3 class="font-heading text-heading-sm text-ink">Prerequisites</h3>
+      <div class="flex flex-col gap-sm">
+        {% if topic.prerequisite %}
+          <div class="flex items-center justify-between gap-sm">
+            <a href="{% url 'topic_page' slug=topic.prerequisite.slug %}" class="font-body text-body-md text-ink hover:text-primary">{{ topic.prerequisite.title }}</a>
+            {% if prereq_verified %}
+              <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CLEARED</span>
+            {% else %}
+              <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PENDING</span>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="font-caption text-caption text-ink-mute">No prerequisites required.</p>
+        {% endif %}
+      </div>
+
+      <div class="pt-lg border-t border-hairline flex flex-col gap-md">
+        <div class="flex flex-col gap-xxs">
+          <h4 class="font-heading text-heading-sm text-ink">Ready for assessment?</h4>
+          <p class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ question_count }} Questions · {{ topic.duration_minutes }} Minutes · {{ topic.pass_mark }}% pass mark</p>
+        </div>
+        {% if prereq_verified %}
+          <a href="{% url 'topic_assessment' slug=topic.slug %}" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+            <span>{% if verified %}Retake Assessment{% else %}Start Assessment{% endif %}</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        {% endif %}
+      </div>
+    </article>
+  </aside>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var counter = document.getElementById('resource-counter');
+    document.querySelectorAll('input[data-resource-id]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var id = cb.getAttribute('data-resource-id');
+        fetch('/api/resources/' + id + '/toggle/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': window.SkillPath.getCsrfToken()
+          },
+          body: JSON.stringify({ completed: cb.checked })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.ok && counter) {
+            counter.textContent = data.done + ' / ' + data.total + ' marked done';
+            window.SkillPath.showToast('Resource progress saved');
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('button[data-report-resource]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-report-resource');
+        fetch('/api/resources/' + id + '/report/', {
+          method: 'POST',
+          headers: { 'X-CSRFToken': window.SkillPath.getCsrfToken() }
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.ok) {
+            btn.textContent = 'Reported';
+            window.SkillPath.showToast(data.message);
+          }
+        });
+      });
+    });
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}{% if job %}Edit Posting{% else %}Post New Job{% endif %} — SkillPath{% endblock %}
+{% block header_subtitle %}Verified Employer Posting{% endblock %}
+{% block header_title %}{% if job %}Edit Job Posting{% else %}Post New Job or Internship{% endif %}{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'my_postings' %}" class="inline-flex items-center gap-xs text-primary hover:text-primary-deep font-button text-button-sm min-h-10">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+    <span>Back to postings</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[960px] w-full mx-auto">
+  <form method="post" class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-xl">
+    {% csrf_token %}
+
+    {% if error_message %}
+      <div role="alert" class="bg-canvas-soft border border-ruby/40 text-ruby rounded-md px-md py-sm font-caption text-caption">{{ error_message }}</div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Job or internship title</span>
+        <input type="text" name="title" value="{{ job.title|default:'' }}" required placeholder="Junior Python Backend Engineer" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Opportunity type</span>
+        <select name="opportunity_type" required class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <option value="job" {% if job.opportunity_type == 'job' %}selected{% endif %}>Full-time Job</option>
+          <option value="internship" {% if job.opportunity_type == 'internship' %}selected{% endif %}>Internship</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Company (prefilled)</span>
+        <input type="text" value="{{ profile.company_name|default:'FinEdge Labs' }}" readonly class="w-full min-h-10 bg-canvas-soft text-ink-secondary border border-hairline rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Location</span>
+        <input type="text" name="location" value="{{ job.location|default:'Bengaluru' }}" required placeholder="Bengaluru" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Work mode</span>
+        <select name="work_mode" required class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <option value="hybrid" {% if job.work_mode == 'hybrid' %}selected{% endif %}>Hybrid</option>
+          <option value="remote" {% if job.work_mode == 'remote' %}selected{% endif %}>Remote</option>
+          <option value="onsite" {% if job.work_mode == 'onsite' %}selected{% endif %}>On-site</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Number of openings</span>
+        <input type="number" name="openings" min="1" value="{{ job.openings|default:2 }}" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md tnum tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Stipend / Salary (optional)</span>
+        <input type="text" name="compensation" value="{{ job.compensation|default:'' }}" placeholder="₹5.5 – ₹7.0 LPA" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md tnum tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Application deadline</span>
+        <input type="date" name="deadline" value="{% if job.deadline %}{{ job.deadline|date:'Y-m-d' }}{% else %}2027-01-15{% endif %}" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md tnum tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Mandatory skills (comma-separated)</span>
+        <input type="text" name="mandatory_skills" value="{{ mandatory_str }}" required class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-xs w-full">
+        <span class="font-caption text-caption text-ink-secondary">Preferred skills (optional, comma-separated)</span>
+        <input type="text" name="preferred_skills" value="{{ preferred_str }}" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+    </div>
+
+    <label class="flex flex-col gap-xs w-full">
+      <span class="font-caption text-caption text-ink-secondary">Role description &amp; responsibilities</span>
+      <textarea name="description" rows="4" required placeholder="Describe day-to-day backend responsibilities, team structure, and evaluation expectations." class="w-full bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">{{ job.description|default:'' }}</textarea>
+    </label>
+
+    <!-- Mandatory No-Fee Declaration -->
+    <label class="flex items-start gap-md p-lg rounded-md bg-canvas-cream cursor-pointer">
+      <input type="checkbox" name="no_fee_declared" checked class="mt-0.5 w-4 h-4 rounded-xs border-hairline-input text-primary focus:ring-primary/25">
+      <span class="font-caption text-caption text-ink-secondary">
+        I declare that no registration, training, or placement fee will be asked from candidates for this posting.
+      </span>
+    </label>
+
+    <div class="pt-md border-t border-hairline flex flex-wrap items-center justify-end gap-md">
+      <button type="submit" name="action" value="draft" class="inline-flex items-center justify-center bg-canvas text-primary border border-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-canvas-soft transition-colors cursor-pointer">
+        <span>Save as draft</span>
+      </button>
+      <button type="submit" name="action" value="submit" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep transition-colors cursor-pointer">
+        <span>Submit for admin approval</span>
+      </button>
+    </div>
+  </form>
+</main>
+{% endblock %}

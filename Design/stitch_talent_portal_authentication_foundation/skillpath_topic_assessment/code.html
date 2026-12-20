@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic Assessment — SkillPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex bg-canvas-soft text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Candidate Sidebar Navigation -->
+  <aside id="candidate-sidebar" class="hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-[1024px] flex-col justify-between p-xl border-r border-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CANDIDATE</span>
+      </div>
+
+      <nav aria-label="Candidate navigation" class="flex flex-col gap-xs">
+        <a href="../candidate-dashboard/CandidateDashboard.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+        </a>
+        <a href="../entry-test/EntryTest.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Entry Test</span>
+        </a>
+        <a href="../roles/Roles.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Roles</span>
+        </a>
+        <a href="../roadmap/Roadmap.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Roadmap</span>
+        </a>
+        <a href="../topic-page/TopicPage.html" aria-current="page" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md bg-primary text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Topic Learning</span>
+        </a>
+        <a href="../candidate-dashboard/CandidateDashboard.html#verified-skills" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Verified Skills</span>
+        </a>
+        <a href="../jobs-list/JobsList.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">business_center</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Jobs &amp; Internships</span>
+        </a>
+        <a href="../my-applications/MyApplications.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">My Applications</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">AS</span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Ananya Sharma</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary-bg-subdued-hover tnum tabular-nums">CSE · Batch 2026</span>
+        </div>
+      </div>
+      <a href="../login/Login.html" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="caption">Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Assessment Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Assessment Header -->
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex flex-col gap-md">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Topic Assessment · Pass Mark 70%</span>
+            <h1 id="assessment-title" data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Python Basics Assessment</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <span id="question-counter" data-design-text-token="caption" class="font-caption text-caption text-ink-secondary tnum tabular-nums">Question 1 of 10</span>
+          <span data-design-text-token="body-tabular" class="inline-flex items-center gap-xs bg-canvas-cream text-ink font-body text-body-tabular rounded-pill px-md py-xs tnum tabular-nums">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+            <span>20:00</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-canvas-soft rounded-pill overflow-hidden border border-hairline">
+        <div id="assessment-progress-bar" class="h-full bg-primary rounded-pill w-[10%] transition-all duration-300"></div>
+      </div>
+    </header>
+
+    <!-- Middle: Question & Options -->
+    <main class="flex-1 p-xl lg:p-xxl max-w-[880px] w-full mx-auto flex flex-col justify-center">
+      <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md pb-md border-b border-hairline">
+          <span id="question-badge" data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs tnum tabular-nums">QUESTION 1 OF 10</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Select one option</span>
+        </div>
+
+        <h2 id="question-text" data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink text-balance">
+          What is the output of print(type([1, 2, 3])) in Python?
+        </h2>
+
+        <!-- 4 Options (A, B, C, D) as clickable cards -->
+        <div id="options-container" class="flex flex-col gap-md" role="radiogroup" aria-label="Answer options">
+          <button type="button" data-option-index="0" class="w-full text-left flex items-center gap-md p-lg rounded-md border-2 border-hairline bg-canvas hover:border-hairline-input transition-colors cursor-pointer">
+            <span class="w-8 h-8 rounded-pill bg-canvas-soft border border-hairline text-ink font-button text-button-sm inline-flex items-center justify-center shrink-0">A</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-ink">&lt;class &#39;tuple&#39;&gt;</span>
+          </button>
+
+          <button type="button" data-option-index="1" class="w-full text-left flex items-center gap-md p-lg rounded-md border-2 border-hairline bg-canvas hover:border-hairline-input transition-colors cursor-pointer">
+            <span class="w-8 h-8 rounded-pill bg-canvas-soft border border-hairline text-ink font-button text-button-sm inline-flex items-center justify-center shrink-0">B</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-ink">&lt;class &#39;list&#39;&gt;</span>
+          </button>
+
+          <button type="button" data-option-index="2" class="w-full text-left flex items-center gap-md p-lg rounded-md border-2 border-hairline bg-canvas hover:border-hairline-input transition-colors cursor-pointer">
+            <span class="w-8 h-8 rounded-pill bg-canvas-soft border border-hairline text-ink font-button text-button-sm inline-flex items-center justify-center shrink-0">C</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-ink">&lt;class &#39;dict&#39;&gt;</span>
+          </button>
+
+          <button type="button" data-option-index="3" class="w-full text-left flex items-center gap-md p-lg rounded-md border-2 border-hairline bg-canvas hover:border-hairline-input transition-colors cursor-pointer">
+            <span class="w-8 h-8 rounded-pill bg-canvas-soft border border-hairline text-ink font-button text-button-sm inline-flex items-center justify-center shrink-0">D</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-ink">&lt;class &#39;set&#39;&gt;</span>
+          </button>
+        </div>
+
+        <!-- Footer: Previous / Next / Submit Assessment -->
+        <div class="pt-lg border-t border-hairline flex flex-wrap items-center justify-between gap-md">
+          <button type="button" id="prev-btn" disabled class="inline-flex items-center justify-center gap-xs bg-canvas text-ink-mute border border-hairline font-button text-button-sm rounded-pill px-xl py-sm min-h-10 transition-colors cursor-not-allowed">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="button-sm">Previous</span>
+          </button>
+
+          <div class="flex items-center gap-sm">
+            <button type="button" id="next-btn" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-xl py-sm min-h-10 hover:bg-primary-deep active:bg-primary-press transition-colors cursor-pointer">
+              <span data-design-text-token="button-sm">Next</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <a id="submit-btn" hidden href="../assessment-result/AssessmentResult.html" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-xl py-sm min-h-10 hover:bg-primary-deep active:bg-primary-press transition-colors">
+              <span data-design-text-token="button-sm">Submit Assessment</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('button[aria-label="Toggle navigation"]');
+      var sidebar = document.getElementById('candidate-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var topicName = params.get('topic') || 'Python Basics';
+      var titleEl = document.getElementById('assessment-title');
+      if (titleEl) titleEl.textContent = topicName + ' Assessment';
+
+      var questions = [
+        {
+          q: "What is the output of print(type([1, 2, 3])) in Python?",
+          opts: ["<class 'tuple'>", "<class 'list'>", "<class 'dict'>", "<class 'set'>"]
+        },
+        {
+          q: "Which keyword is used to define a function in Python?",
+          opts: ["func", "define", "def", "lambda"]
+        },
+        {
+          q: "What does len('SkillPath') return?",
+          opts: ["8", "9", "10", "Error"]
+        },
+        {
+          q: "Which data structure stores unique, unordered elements?",
+          opts: ["list", "tuple", "set", "string"]
+        },
+        {
+          q: "What is the result of 7 // 2 in Python 3?",
+          opts: ["3.5", "3", "4", "1"]
+        },
+        {
+          q: "How do you start a single-line comment in Python?",
+          opts: ["//", "/*", "#", "--"]
+        },
+        {
+          q: "Which method adds a single item to the end of a list?",
+          opts: ["push()", "insert()", "append()", "extend()"]
+        },
+        {
+          q: "What is the output of bool([]) in Python?",
+          opts: ["True", "False", "None", "TypeError"]
+        },
+        {
+          q: "Which exception is raised when accessing a missing dictionary key with d['missing']?",
+          opts: ["IndexError", "ValueError", "KeyError", "AttributeError"]
+        },
+        {
+          q: "What does range(3) generate when converted to a list?",
+          opts: ["[1, 2, 3]", "[0, 1, 2]", "[0, 1, 2, 3]", "[1, 2]"]
+        }
+      ];
+
+      var currentIndex = 0;
+      var answers = new Array(questions.length).fill(null);
+
+      var counterEl = document.getElementById('question-counter');
+      var badgeEl = document.getElementById('question-badge');
+      var progressEl = document.getElementById('assessment-progress-bar');
+      var questionTextEl = document.getElementById('question-text');
+      var optionsContainer = document.getElementById('options-container');
+      var prevBtn = document.getElementById('prev-btn');
+      var nextBtn = document.getElementById('next-btn');
+      var submitBtn = document.getElementById('submit-btn');
+
+      var letters = ['A', 'B', 'C', 'D'];
+
+      function renderQuestion() {
+        var item = questions[currentIndex];
+        var num = currentIndex + 1;
+        var pct = (num / questions.length) * 100;
+
+        if (counterEl) counterEl.textContent = 'Question ' + num + ' of ' + questions.length;
+        if (badgeEl) badgeEl.textContent = 'QUESTION ' + num + ' OF ' + questions.length;
+        if (progressEl) progressEl.style.width = pct + '%';
+        if (questionTextEl) questionTextEl.textContent = item.q;
+
+        if (optionsContainer) {
+          optionsContainer.innerHTML = '';
+          item.opts.forEach(function (optText, idx) {
+            var isSelected = answers[currentIndex] === idx;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-option-index', String(idx));
+            btn.className = 'w-full text-left flex items-center gap-md p-lg rounded-md border-2 transition-colors cursor-pointer ' +
+              (isSelected ? 'border-primary bg-canvas-soft' : 'border-hairline bg-canvas hover:border-hairline-input');
+
+            var badge = document.createElement('span');
+            badge.className = 'w-8 h-8 rounded-pill font-button text-button-sm inline-flex items-center justify-center shrink-0 ' +
+              (isSelected ? 'bg-primary text-on-primary' : 'bg-canvas-soft border border-hairline text-ink');
+            badge.textContent = letters[idx];
+
+            var label = document.createElement('span');
+            label.setAttribute('data-design-text-token', 'body-md');
+            label.className = 'font-body text-body-md text-ink';
+            label.textContent = optText;
+
+            btn.appendChild(badge);
+            btn.appendChild(label);
+            btn.addEventListener('click', function () {
+              answers[currentIndex] = idx;
+              renderQuestion();
+            });
+            optionsContainer.appendChild(btn);
+          });
+        }
+
+        if (prevBtn) {
+          prevBtn.disabled = currentIndex === 0;
+          if (currentIndex === 0) {
+            prevBtn.classList.add('text-ink-mute', 'cursor-not-allowed');
+            prevBtn.classList.remove('text-ink-secondary', 'hover:bg-canvas-soft', 'cursor-pointer');
+          } else {
+            prevBtn.classList.remove('text-ink-mute', 'cursor-not-allowed');
+            prevBtn.classList.add('text-ink-secondary', 'hover:bg-canvas-soft', 'cursor-pointer');
+          }
+        }
+
+        var isLast = currentIndex === questions.length - 1;
+        if (nextBtn) nextBtn.hidden = isLast;
+        if (submitBtn) {
+          submitBtn.hidden = !isLast;
+          submitBtn.href = '../assessment-result/AssessmentResult.html?topic=' + encodeURIComponent(topicName);
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (currentIndex > 0) {
+            currentIndex -= 1;
+            renderQuestion();
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          if (currentIndex < questions.length - 1) {
+            currentIndex += 1;
+            renderQuestion();
+          }
+        });
+      }
+
+      renderQuestion();
+    })();
+  </script>
+
+
+</body></html>

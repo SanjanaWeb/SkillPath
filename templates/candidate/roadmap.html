@@ -1,0 +1,91 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Roadmap — SkillPath{% endblock %}
+{% block header_subtitle %}{{ role.title|default:"Python Backend Developer" }}{% if is_preview %} (Preview){% endif %}{% endblock %}
+{% block header_title %}Learning Roadmap{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'roles_list' %}" class="inline-flex items-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+    <span>Switch target role</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+  <!-- Role Summary Bar -->
+  <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-md">
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <div class="flex flex-col gap-xxs">
+        <h2 class="font-heading text-heading-lg text-ink">{{ role.title }} Roadmap</h2>
+        <p class="font-body text-body-md text-ink-secondary">Clear each required topic assessment in sequence to verify your skills and unlock matching roles.</p>
+      </div>
+      <span class="font-heading text-heading-md text-ink tnum tabular-nums">{{ cleared_count }} / {{ total_count }} Cleared ({{ pct }}%)</span>
+    </div>
+    <div class="w-full h-2 rounded-pill bg-canvas-soft overflow-hidden">
+      <div class="h-2 rounded-pill bg-primary" style="width: {{ pct }}%;"></div>
+    </div>
+  </section>
+
+  <!-- Ordered Topic List -->
+  <section class="flex flex-col gap-md">
+    {% for item in topic_items %}
+      {% if item.state == 'cleared' %}
+        <article class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[24px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-xxs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h3 class="font-heading text-heading-sm text-ink">{{ item.topic.order }}. {{ item.topic.title }}</h3>
+                <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED</span>
+              </div>
+              <p class="font-caption text-caption text-ink-mute tnum tabular-nums">
+                Cleared at {{ item.verified.best_score }}% · Prerequisites: {{ item.topic.prerequisite.title|default:"None" }}
+              </p>
+            </div>
+          </div>
+          <a href="{% url 'topic_page' slug=item.topic.slug %}" class="inline-flex items-center justify-center bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors shrink-0">Review topic</a>
+        </article>
+
+      {% elif item.state == 'active' or item.state == 'unlocked' %}
+        <article class="bg-canvas {% if item.state == 'active' %}border-2 border-primary shadow-[0_8px_24px_rgba(0,55,112,0.08)]{% else %}border border-hairline{% endif %} rounded-lg p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[24px] text-primary shrink-0 mt-0.5" aria-hidden="true">play_circle</span>
+            <div class="flex flex-col gap-xxs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h3 class="font-heading text-heading-sm text-ink">{{ item.topic.order }}. {{ item.topic.title }}</h3>
+                <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">
+                  {% if item.state == 'active' %}IN PROGRESS{% else %}UNLOCKED{% endif %}
+                </span>
+              </div>
+              <p class="font-caption text-caption text-ink-secondary tnum tabular-nums">
+                {{ item.done_resources }} of {{ item.total_resources }} resources done · Assessment unlocked ({{ item.attempts_left }} attempts left)
+              </p>
+            </div>
+          </div>
+          <a href="{% url 'topic_page' slug=item.topic.slug %}" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors shrink-0">
+            <span>Continue topic</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+      {% else %}
+        <article class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[24px] text-ink-mute shrink-0 mt-0.5" aria-hidden="true">lock</span>
+            <div class="flex flex-col gap-xxs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h3 class="font-heading text-heading-sm text-ink">{{ item.topic.order }}. {{ item.topic.title }}</h3>
+                <span class="inline-flex items-center bg-canvas-soft border border-hairline text-ink-secondary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">
+                  {% if item.topic.is_required %}REQUIRED{% else %}OPTIONAL{% endif %}
+                </span>
+              </div>
+              <p class="font-caption text-caption text-ink-mute">Locked · Clear {{ item.topic.prerequisite.title|default:"prerequisite" }} first</p>
+            </div>
+          </div>
+          <a href="{% url 'topic_page' slug=item.topic.slug %}" class="font-caption text-caption text-primary hover:text-primary-deep shrink-0">Preview resources</a>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

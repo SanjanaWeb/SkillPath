@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block body_class %}sp-workspace min-h-screen flex bg-canvas-soft text-ink font-body antialiased{% endblock %}
+
+{% block body %}
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-ink/40 lg:hidden"></div>
+
+  <!-- Dark Navy Workspace Sidebar -->
+  <aside class="workspace-sidebar hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-screen flex-col justify-between p-xl border-r border-ink">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="{% url 'landing' %}" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">
+          {% block role_badge %}
+            {% if user_profile.role == 'professional' %}EMPLOYER{% elif user_profile.role == 'admin' %}ADMIN{% else %}CANDIDATE{% endif %}
+          {% endblock %}
+        </span>
+      </div>
+
+      <nav aria-label="Workspace navigation" class="flex flex-col gap-xs">
+        {% if workspace_role == 'professional' %}
+          <a href="{% url 'professional_dashboard' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'dashboard' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="{% url 'my_postings' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'postings' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+            <span class="font-body text-body-md">My Postings</span>
+          </a>
+          <a href="{% url 'post_job_new' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'post_job' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span class="font-body text-body-md">Post New Job</span>
+          </a>
+          <a href="{% url 'applicants_list' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'applicants' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span class="font-body text-body-md">Applicants</span>
+          </a>
+        {% elif workspace_role == 'admin' %}
+          <a href="{% url 'admin_dashboard' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'dashboard' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="{% url 'verify_professionals' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'verify' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span class="font-body text-body-md">Verify Professionals</span>
+          </a>
+          <a href="{% url 'manage_postings' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'manage_postings' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span class="font-body text-body-md">Manage Postings</span>
+          </a>
+          <a href="{% url 'admin_dashboard' %}#roles-rules" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span class="font-body text-body-md">Roles &amp; Rules</span>
+          </a>
+          <a href="{% url 'admin_dashboard' %}#audit-log" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span class="font-body text-body-md">Audit Log</span>
+          </a>
+        {% else %}
+          <a href="{% url 'candidate_dashboard' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'dashboard' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="{% url 'entry_test' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'entry_test' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+            <span class="font-body text-body-md">Entry Test</span>
+          </a>
+          <a href="{% url 'roles_list' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'roles' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+            <span class="font-body text-body-md">Roles</span>
+          </a>
+          <a href="{% url 'roadmap' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'roadmap' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+            <span class="font-body text-body-md">Roadmap</span>
+          </a>
+          <a href="{% url 'topic_page' slug=default_topic_slug %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'topic' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span class="font-body text-body-md">Topic Learning</span>
+          </a>
+          <a href="{% url 'candidate_dashboard' %}#verified-skills" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+            <span class="font-body text-body-md">Verified Skills</span>
+          </a>
+          <a href="{% url 'jobs_list' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'jobs' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">business_center</span>
+            <span class="font-body text-body-md">Jobs &amp; Internships</span>
+          </a>
+          <a href="{% url 'my_applications' %}" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md transition-colors {% if active_nav == 'applications' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary{% endif %}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span class="font-body text-body-md">My Applications</span>
+          </a>
+
+          <div class="pt-md mt-sm border-t border-ink/60 flex flex-col gap-xs">
+            <span class="px-md py-xs font-micro text-micro-cap uppercase text-primary-bg-subdued-hover/70">Phase 2 Previews</span>
+            <a href="{% url 'phase2_page' page='certificates' %}" class="flex items-center gap-md px-md py-xs min-h-9 rounded-md transition-colors {% if active_nav == 'certificates' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover/85 hover:bg-ink hover:text-on-primary{% endif %}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+              <span class="font-caption text-caption">Certificates</span>
+            </a>
+            <a href="{% url 'phase2_page' page='leaderboard' %}" class="flex items-center gap-md px-md py-xs min-h-9 rounded-md transition-colors {% if active_nav == 'leaderboard' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover/85 hover:bg-ink hover:text-on-primary{% endif %}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">leaderboard</span>
+              <span class="font-caption text-caption">Leaderboard</span>
+            </a>
+            <a href="{% url 'phase2_page' page='practice-tasks' %}" class="flex items-center gap-md px-md py-xs min-h-9 rounded-md transition-colors {% if active_nav == 'practice-tasks' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover/85 hover:bg-ink hover:text-on-primary{% endif %}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+              <span class="font-caption text-caption">Practice Tasks</span>
+            </a>
+            <a href="{% url 'phase2_page' page='interview-log' %}" class="flex items-center gap-md px-md py-xs min-h-9 rounded-md transition-colors {% if active_nav == 'interview-log' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover/85 hover:bg-ink hover:text-on-primary{% endif %}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+              <span class="font-caption text-caption">Interview Log</span>
+            </a>
+            <a href="{% url 'phase2_page' page='public-profile' %}" class="flex items-center gap-md px-md py-xs min-h-9 rounded-md transition-colors {% if active_nav == 'public-profile' %}bg-primary text-on-primary{% else %}text-primary-bg-subdued-hover/85 hover:bg-ink hover:text-on-primary{% endif %}">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+              <span class="font-caption text-caption">Public Profile</span>
+            </a>
+          </div>
+        {% endif %}
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">
+          {{ user_profile.initials|default:"SP" }}
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-body-md text-on-primary truncate">{{ user_profile.display_name }}</span>
+          <span class="font-caption text-caption text-primary-bg-subdued-hover truncate tnum tabular-nums">
+            {% if workspace_role == 'professional' %}
+              {{ user_profile.company_name|default:"Employer" }} · {% if user_profile.verification_status == 'approved' %}Verified{% else %}{{ user_profile.get_verification_status_display }}{% endif %}
+            {% elif workspace_role == 'admin' %}
+              Platform Admin
+            {% else %}
+              {{ user_profile.graduation_year|default:"Candidate" }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+      <a href="{% url 'logout' %}" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span>Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" data-sidebar-toggle aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span class="font-caption text-caption text-ink-mute">{% block header_subtitle %}Workspace{% endblock %}</span>
+          <h1 class="font-heading text-heading-md text-ink">{% block header_title %}Dashboard{% endblock %}</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-md">
+        {% block header_actions %}{% endblock %}
+      </div>
+    </header>
+
+    {% if messages %}
+      <div class="max-w-[1200px] w-full mx-auto px-xl lg:px-xxl pt-lg flex flex-col gap-sm">
+        {% for message in messages %}
+          <div data-auto-dismiss role="status" class="rounded-md px-lg py-md border flex items-center justify-between gap-md {% if 'error' in message.tags %}bg-canvas border-ruby/40 text-ruby{% else %}bg-canvas-cream border-hairline text-ink{% endif %}">
+            <span class="font-caption text-caption">{{ message }}</span>
+            <button type="button" onclick="this.parentElement.remove()" class="text-ink-mute hover:text-ink text-caption cursor-pointer">Dismiss</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block workspace_content %}{% endblock %}
+  </div>
+{% endblock %}

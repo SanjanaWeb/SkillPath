@@ -1,0 +1,47 @@
+/* Landing-only refinements: kept separate from authenticated workspace styling. */
+.sp-landing [id] { scroll-margin-top: 92px; }
+.sp-landing .sp-story-explorer { display: grid; grid-template-columns: minmax(190px, .7fr) minmax(0, 1.5fr); gap: 8px 34px; align-items: center; margin-top: 38px; padding: 22px 24px; border: 1px solid #e8e6f3; border-radius: 13px; background: linear-gradient(120deg, #fbfaff, #fff); }
+.sp-landing .sp-story-intro h3 { margin-top: 7px; color: #292a44; font-size: 17px; font-weight: 630; letter-spacing: -.035em; }
+.sp-landing .sp-story-tabs { display: flex; justify-content: flex-end; gap: 5px; }
+.sp-landing .sp-story-tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 9px; border: 1px solid transparent; border-radius: 7px; color: #72768a; background: transparent; cursor: pointer; font: inherit; font-size: 9px; white-space: nowrap; transition: color .18s, background .18s, border-color .18s; }
+.sp-landing .sp-story-tab span { color: #a1a2b0; font-size: 7px; font-weight: 700; }
+.sp-landing .sp-story-tab:hover { color: #4d3ccd; background: #f5f3ff; }
+.sp-landing .sp-story-tab.is-active { border-color: #e5e1ff; color: #4c3bca; background: #f4f2ff; }
+.sp-landing .sp-story-tab.is-active span { color: #6f5de0; }
+.sp-landing .sp-story-tab:focus-visible { outline: 3px solid rgb(88 68 232 / 28%); outline-offset: 2px; }
+.sp-landing .sp-story-panel { grid-column: 1 / -1; display: grid; grid-template-columns: 34px 1fr 20px; align-items: center; gap: 12px; min-height: 67px; margin-top: 5px; padding: 12px 14px; border: 1px solid #eeedf5; border-radius: 9px; background: #fff; }
+.sp-landing .sp-story-panel-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; color: #5544d3; background: #f1efff; font-size: 9px; font-weight: 700; }
+.sp-landing .sp-story-panel h4 { color: #303149; font-size: 12px; font-weight: 650; letter-spacing: -.02em; }
+.sp-landing .sp-story-panel p { margin-top: 4px; color: #777b8e; font-size: 10px; line-height: 1.55; }
+.sp-landing .sp-story-panel-arrow { color: #6c5bdb; font-size: 16px; }
+.sp-landing .sp-vp-meter { padding: 0 0 9px 31px; }
+.sp-landing .sp-vp-meter > div { display: flex; justify-content: space-between; color: #898b9d; font-size: 8px; }
+.sp-landing .sp-vp-meter b { color: #4b4d63; font-weight: 650; }
+.sp-landing .sp-vp-meter > i { display: block; height: 4px; margin-top: 5px; overflow: hidden; border-radius: 5px; background: #efedf6; }
+.sp-landing .sp-vp-meter > i > span { display: block; height: 100%; border-radius: inherit; background: #6250df; }
+.sp-landing .sp-vp-foot { padding-top: 9px; border-top: 1px solid #f0eff5; }
+.sp-landing .sp-final-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.sp-landing .sp-final-actions .sp-button { margin-top: 0; }
+.sp-landing .sp-button-ghost { border-color: rgb(255 255 255 / 32%); color: #fff; background: rgb(255 255 255 / 8%); }
+.sp-landing .sp-button-ghost:hover { color: #fff; background: rgb(255 255 255 / 16%); }
+@media (max-width: 800px) {
+  .sp-landing .sp-workflow { grid-template-columns: 1fr; gap: 8px; overflow: visible; padding-bottom: 0; }
+  .sp-landing .sp-workflow::before { top: 22px; bottom: 48px; left: 21px; right: auto; width: 1px; height: auto; background: linear-gradient(180deg, #d9d4ff, #e6e4f1); }
+  .sp-landing .sp-workflow li { display: grid; grid-template-columns: 43px 1fr; column-gap: 13px; align-items: center; min-height: 68px; padding: 0 25px 10px 0; }
+  .sp-landing .sp-flow-index { top: 6px; right: 0; }
+  .sp-landing .sp-flow-icon { grid-column: 1; grid-row: 1 / 3; width: 43px; height: 43px; margin: 0; }
+  .sp-landing .sp-workflow h3 { grid-column: 2; grid-row: 1; align-self: end; }
+  .sp-landing .sp-workflow p { grid-column: 2; grid-row: 2; max-width: none; margin-top: 3px; font-size: 10px; }
+  .sp-landing .sp-story-explorer { grid-template-columns: 1fr; gap: 15px; padding: 18px; }
+  .sp-landing .sp-story-tabs { justify-content: flex-start; flex-wrap: wrap; }
+  .sp-landing .sp-story-panel { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  .sp-landing .sp-story-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .sp-landing .sp-story-tab { justify-content: center; padding: 8px 5px; font-size: 8px; }
+  .sp-landing .sp-story-panel { grid-template-columns: 30px 1fr; gap: 9px; padding: 11px; }
+  .sp-landing .sp-story-panel-arrow { display: none; }
+  .sp-landing .sp-story-panel h4 { font-size: 11px; }
+  .sp-landing .sp-story-panel p { font-size: 9px; }
+  .sp-landing .sp-final-actions { flex-direction: column; align-items: stretch; width: 100%; }
+}

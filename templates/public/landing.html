@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SkillPath — Learn with direction. Prove your skills.{% endblock %}
+{% block extra_head %}
+  <meta name="description" content="Build a clear learning path, verify what you know, and discover opportunities aligned with your skills on SkillPath.">
+  <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+{% endblock %}
+
+{% block body %}
+  {% include 'partials/public_header.html' %}
+
+  <main class="sp-landing flex-1">
+    <section id="hero" class="sp-hero">
+      <div class="sp-shell sp-hero-grid">
+        <div class="sp-hero-copy" data-reveal>
+          <span class="sp-eyebrow"><span class="sp-eyebrow-dot"></span> A clearer path from learning to work</span>
+          <h1>Your skills should open doors. <span>Not just your resume.</span></h1>
+          <p class="sp-lede">Learn with direction. Prove your skills. Find opportunities that fit what you’re ready to do.</p>
+          <div class="sp-hero-actions">
+            <a href="{% url 'register' %}?intent=candidate" class="sp-button sp-button-primary">Start your journey <span aria-hidden="true">↗</span></a>
+            <a href="#workflow" class="sp-button sp-button-secondary">Explore how it works <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="sp-hero-note"><span class="sp-note-check" aria-hidden="true">✓</span> One platform, from learning to placement. No candidate fees.</div>
+        </div>
+
+        <div class="sp-product-frame" data-reveal aria-label="Illustrative SkillPath candidate dashboard preview">
+          <div class="sp-window-bar"><div class="sp-window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>SKILLPATH / CANDIDATE WORKSPACE</span><span class="sp-preview-tag">PRODUCT PREVIEW</span></div>
+          <div class="sp-app-shell">
+            <aside class="sp-app-rail" aria-label="Preview workspace navigation">
+              <span class="sp-app-mark">S</span>
+              <span class="sp-rail-icon is-current" aria-hidden="true">⌂</span>
+              <span class="sp-rail-icon" aria-hidden="true">▤</span>
+              <span class="sp-rail-icon" aria-hidden="true">✓</span>
+              <span class="sp-rail-icon" aria-hidden="true">⌕</span>
+            </aside>
+            <div class="sp-app-content">
+              <div class="sp-app-topline"><div><span class="sp-app-kicker">CANDIDATE WORKSPACE</span><h2>Your progress, in one place.</h2></div><span class="sp-avatar">AR</span></div>
+              <div class="sp-profile-strip"><div class="sp-profile-avatar">A</div><div><strong>Alex Rivera</strong><span>Python Backend Developer · Example profile</span></div><span class="sp-profile-status"><i></i> Learning</span></div>
+              <div class="sp-preview-metrics">
+                <div><span>ROADMAP</span><strong>4 <small>/ 8 topics</small></strong><div class="sp-mini-track"><i style="width:50%"></i></div></div>
+                <div><span>VERIFIED SKILLS</span><strong>3 <small>topics</small></strong><em class="sp-metric-check">✓</em></div>
+                <div><span>JOB READINESS</span><strong class="sp-readiness-text">Building</strong><small>Next: REST APIs</small></div>
+              </div>
+              <div class="sp-preview-columns">
+                <section class="sp-preview-card sp-roadmap-card"><div class="sp-card-heading"><div><span class="sp-app-kicker">YOUR NEXT STEPS</span><h3>Learning roadmap</h3></div><span class="sp-card-more">•••</span></div>
+                  <div class="sp-roadmap-item is-done"><span class="sp-step-marker">✓</span><div><strong>Python foundations</strong><small>Assessment passed · 86%</small></div><span class="sp-state-pill done">Verified</span></div>
+                  <div class="sp-roadmap-item is-done"><span class="sp-step-marker">✓</span><div><strong>SQL &amp; relational data</strong><small>Assessment passed · 82%</small></div><span class="sp-state-pill done">Verified</span></div>
+                  <div class="sp-roadmap-item is-active"><span class="sp-step-marker">3</span><div><strong>Django &amp; the ORM</strong><small>Resources ready · Assessment next</small></div><span class="sp-state-pill active">In progress</span></div>
+                  <div class="sp-roadmap-item"><span class="sp-step-marker">4</span><div><strong>REST API design</strong><small>Unlocks after this topic</small></div><span class="sp-lock" aria-label="Locked until prerequisite is complete">⌑</span></div>
+                </section>
+                <section class="sp-preview-card sp-match-card"><div class="sp-card-heading"><div><span class="sp-app-kicker">SKILLS-ALIGNED</span><h3>Opportunity match</h3></div><span class="sp-match-icon">✳</span></div>
+                  <span class="sp-sample-label">SAMPLE LISTING</span><strong class="sp-job-title">Junior Python Developer</strong><span class="sp-job-meta">Northstar Labs · Hybrid</span>
+                  <div class="sp-match-score"><span>Skill match</span><strong>Good fit</strong></div>
+                  <div class="sp-skill-chips"><span>Python</span><span>SQL</span><span class="missing">Django · next</span></div>
+                  <div class="sp-match-foot"><span>Readiness-aware matching</span><span aria-hidden="true">↗</span></div>
+                </section>
+              </div>
+              <div class="sp-preview-caption"><span></span> Illustrative product preview · sample data</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sp-hero-bottom"><div class="sp-shell sp-trust-row"><span>DESIGNED AROUND YOUR NEXT STEP</span><span><i>01</i> Discover your level</span><span><i>02</i> Build real skills</span><span><i>03</i> Show what you can do</span><span><i>04</i> Find your fit</span></div></div>
+    </section>
+
+    <section id="problem" class="sp-section sp-section-soft">
+      <div class="sp-shell">
+        <div class="sp-section-heading" data-reveal><span class="sp-kicker">THE PROBLEM</span><h2>The gap between classroom grades and job readiness.</h2><p>Traditional resumes list courses, not verified readiness—leaving students stuck in a cycle of guesswork.</p></div>
+        <div class="sp-challenge-grid" data-reveal>
+          <article class="sp-challenge"><span class="sp-challenge-number">01</span><div class="sp-challenge-icon">✓</div><h3>No proof of skills</h3><p>Marks and certificates don’t show whether you can actually write, debug, and reason through real Python code.</p></article>
+          <article class="sp-challenge"><span class="sp-challenge-number">02</span><div class="sp-challenge-icon">⌁</div><h3>No roadmap</h3><p>Jumping between random tutorials wastes months without knowing which topics a target role actually requires.</p></article>
+          <article class="sp-challenge"><span class="sp-challenge-number">03</span><div class="sp-challenge-icon">↗</div><h3>Applied but rejected</h3><p>Applying blindly to dozens of openings leads to silent rejections with zero feedback on what skill was missing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="sp-section sp-workflow-section">
+      <div class="sp-shell">
+        <span id="solution" class="sp-anchor-target" aria-hidden="true"></span>
+        <div class="sp-section-heading" data-reveal><span class="sp-kicker">THE SOLUTION</span><h2>A practical path, one step at a time.</h2><p>SkillPath turns learning into proof through four clear steps from baseline assessment to verified job readiness. Placement tracking keeps your progress and applications together.</p></div>
+        <ol class="sp-workflow" data-reveal>
+          <li><span class="sp-flow-index">01</span><span class="sp-flow-icon">⌕</span><h3>Entry Test</h3><p>Take one diagnostic test to benchmark your current level and open matching role tracks.</p></li>
+          <li><span class="sp-flow-index">02</span><span class="sp-flow-icon">↗</span><h3>Learn Topic</h3><p>Follow your ordered roadmap with curated resources for one focused topic at a time.</p></li>
+          <li><span class="sp-flow-index">03</span><span class="sp-flow-icon">✓</span><h3>Pass Assessment</h3><p>Clear timed skill checks at 70%+ to earn a verified topic record on your profile.</p></li>
+          <li><span class="sp-flow-index">04</span><span class="sp-flow-icon">⌖</span><h3>Unlock Jobs</h3><p>See roles ranked by your verified skills and apply where you are genuinely ready.</p></li>
+          <li><span class="sp-flow-index">05</span><span class="sp-flow-icon">↗</span><h3>Track Placement</h3><p>Keep applications, interview steps and your next learning goals in view.</p></li>
+        </ol>
+        <div class="sp-story-explorer" data-reveal>
+          <div class="sp-story-intro"><span class="sp-kicker">THE SKILLPATH JOURNEY</span><h3>One platform, through every step.</h3></div>
+          <div class="sp-story-tabs" role="tablist" aria-label="Explore the SkillPath journey">
+            <button type="button" class="sp-story-tab is-active" role="tab" id="story-tab-0" aria-selected="true" aria-controls="story-panel" data-story-tab="0"><span>01</span> Overview</button>
+            <button type="button" class="sp-story-tab" role="tab" id="story-tab-1" aria-selected="false" aria-controls="story-panel" data-story-tab="1" tabindex="-1"><span>02</span> Learn</button>
+            <button type="button" class="sp-story-tab" role="tab" id="story-tab-2" aria-selected="false" aria-controls="story-panel" data-story-tab="2" tabindex="-1"><span>03</span> Prove</button>
+            <button type="button" class="sp-story-tab" role="tab" id="story-tab-3" aria-selected="false" aria-controls="story-panel" data-story-tab="3" tabindex="-1"><span>04</span> Get matched</button>
+            <button type="button" class="sp-story-tab" role="tab" id="story-tab-4" aria-selected="false" aria-controls="story-panel" data-story-tab="4" tabindex="-1"><span>05</span> Hire</button>
+          </div>
+          <div class="sp-story-panel" id="story-panel" role="tabpanel" aria-labelledby="story-tab-0" aria-live="polite" tabindex="0"><span class="sp-story-panel-mark">01</span><div><h4 id="story-title">Prove what you know. Unlock roles. Get hired.</h4><p id="story-copy">Follow a structured Python roadmap, pass timed topic assessments, and apply to verified roles matched to your actual skills.</p></div><span class="sp-story-panel-arrow" aria-hidden="true">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="product-showcase" class="sp-section sp-showcase-section">
+      <div class="sp-shell">
+        <div class="sp-section-heading" data-reveal><span class="sp-kicker">INSIDE SKILLPATH</span><h2>A workspace built around progress.</h2><p>Know what to work on, see what you’ve demonstrated and understand how that connects to your next opportunity.</p></div>
+        <div class="sp-showcase-grid">
+          <article class="sp-showcase-card sp-showcase-roadmap" data-reveal><div class="sp-showcase-copy"><span class="sp-showcase-label">01 · PERSONALIZED ROADMAP</span><h3>A focused next step beats another open tab.</h3><p>Topics follow a sequence, so prerequisites and progress are easy to understand.</p></div><div class="sp-roadmap-preview" aria-label="Illustrative roadmap interface">
+              <div class="sp-rp-top"><span>Python Backend Developer</span><span class="sp-rp-link">Roadmap <b>↗</b></span></div><div class="sp-rp-progress"><strong>Learning path</strong><span>4 of 8 topics</span><div><i></i></div></div>
+              <div class="sp-rp-row complete"><span>✓</span><strong>Python data structures</strong><em>Verified</em></div><div class="sp-rp-row complete"><span>✓</span><strong>SQL &amp; indexing</strong><em>Verified</em></div><div class="sp-rp-row current"><span>3</span><strong>Django models &amp; ORM</strong><em>In progress</em></div><div class="sp-rp-row locked"><span>4</span><strong>REST API design</strong><em>Up next</em></div>
+            </div></article>
+          <article id="verification" class="sp-showcase-card sp-showcase-proof" data-reveal><span id="proof" class="sp-anchor-target" aria-hidden="true"></span><div class="sp-showcase-copy"><span class="sp-showcase-label">02 · SKILL VERIFICATION</span><h3>Your skills, verified.</h3><p>Every completed assessment updates your readiness profile in real time—showing employers what you have proven and showing you what comes next.</p><a href="{% url 'register' %}?intent=candidate" class="sp-text-link">Build your skill profile <span>↗</span></a></div><div class="sp-verification-preview" aria-label="Illustrative assessment and progress records">
+              <div class="sp-vp-head"><div><span class="sp-app-kicker">ILLUSTRATIVE TOPIC RECORDS</span><h4>Verified skills &amp; progress</h4></div><span class="sp-vp-count">70% pass mark</span></div>
+              <div class="sp-vp-skill"><span class="sp-vp-check">✓</span><div><strong>Python Basics</strong><small>Assessment score: 88% · Passed</small></div><b>Verified</b></div>
+              <div class="sp-vp-meter"><div><span>Topic mastery</span><b>100%</b></div><i><span style="width:100%"></span></i></div>
+              <div class="sp-vp-skill in-progress"><span class="sp-vp-progress">↗</span><div><strong>REST APIs with Django &amp; FastAPI</strong><small>2 of 4 resources completed · Assessment next</small></div><b>In progress</b></div>
+              <div class="sp-vp-meter"><div><span>Topic progress</span><b>65%</b></div><i><span style="width:65%"></span></i></div>
+              <div class="sp-vp-foot"><span>TOPIC ASSESSMENT · RESOURCE PROGRESS</span></div>
+            </div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-section sp-opportunities-section">
+      <div class="sp-shell sp-opportunity-layout">
+        <div class="sp-opportunity-copy" data-reveal><span class="sp-kicker">OPPORTUNITIES THAT MAKE SENSE</span><h2>See how your skills line up.</h2><p>Compare role requirements with your verified topics and learning progress, so you can focus on openings that make sense for you.</p><a href="{% url 'register' %}?intent=candidate" class="sp-text-link">Explore SkillPath as a candidate <span>↗</span></a></div>
+        <div class="sp-listing-card" data-reveal><div class="sp-listing-top"><span class="sp-listing-label">ILLUSTRATIVE LISTING</span><span class="sp-listing-fit">Skills in progress</span></div><div class="sp-listing-company"><span class="sp-company-mark">N</span><div><h3>Junior Python Developer</h3><p>Northstar Labs <span>·</span> Hybrid</p></div><span class="sp-listing-arrow">↗</span></div><div class="sp-listing-divider"></div><span class="sp-listing-label">SKILLS FOR THIS ROLE</span><div class="sp-listing-skills"><span class="is-ready"><i>✓</i> Python</span><span class="is-ready"><i>✓</i> SQL</span><span class="is-next"><i>↗</i> Django</span><span>REST APIs</span></div><div class="sp-listing-footer"><span>Matched against demonstrated skills</span><span class="sp-match-indicator"><i></i> Example match</span></div></div>
+      </div>
+    </section>
+
+    <section id="professionals" class="sp-section sp-professional-section"><div class="sp-shell"><div class="sp-professional-panel" data-reveal><div class="sp-professional-icon">⌘</div><div><span class="sp-kicker">FOR PROFESSIONALS</span><h2>Meet candidates through demonstrated skills.</h2><p>Review skill-aligned profiles and manage opportunities from one hiring workspace. Professionals are verified before hiring tools are enabled.</p></div><a href="{% url 'register' %}?intent=professional" class="sp-button sp-button-light">Join as a professional <span>↗</span></a></div></div></section>
+
+    <section id="get-started" class="sp-final-cta"><div class="sp-shell" data-reveal><span class="sp-final-kicker"><i></i> YOUR NEXT STEP STARTS HERE</span><h2>Ready to prove yourself?<br><span>Stop guessing what to learn next.</span></h2><p>Take your entry test today, follow a clear Python roadmap, and unlock roles built for your verified skills.</p><div class="sp-final-actions"><a href="{% url 'register' %}?intent=candidate" class="sp-button sp-button-white">Start as a candidate <span>↗</span></a><a href="{% url 'login' %}" class="sp-button sp-button-ghost">Try interactive demo</a></div><small>Zero candidate fees · Designed for candidates</small></div></section>
+  </main>
+
+  {% include 'partials/public_footer.html' %}
+{% endblock %}
+
+{% block extra_scripts %}<script src="{% static 'js/landing.js' %}"></script>{% endblock %}

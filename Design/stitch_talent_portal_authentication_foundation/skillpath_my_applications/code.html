@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications — SkillPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex bg-canvas-soft text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Candidate Sidebar Navigation -->
+  <aside id="candidate-sidebar" class="hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-[1024px] flex-col justify-between p-xl border-r border-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CANDIDATE</span>
+      </div>
+
+      <nav aria-label="Candidate navigation" class="flex flex-col gap-xs">
+        <a href="../candidate-dashboard/CandidateDashboard.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+        </a>
+        <a href="../entry-test/EntryTest.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Entry Test</span>
+        </a>
+        <a href="../roles/Roles.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Roles</span>
+        </a>
+        <a href="../roadmap/Roadmap.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Roadmap</span>
+        </a>
+        <a href="../topic-page/TopicPage.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Topic Learning</span>
+        </a>
+        <a href="../candidate-dashboard/CandidateDashboard.html#verified-skills" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Verified Skills</span>
+        </a>
+        <a href="../jobs-list/JobsList.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">business_center</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Jobs &amp; Internships</span>
+        </a>
+        <a href="../my-applications/MyApplications.html" aria-current="page" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md bg-primary text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">My Applications</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">AS</span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Ananya Sharma</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary-bg-subdued-hover tnum tabular-nums">CSE · Batch 2026</span>
+        </div>
+      </div>
+      <a href="../login/Login.html" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="caption">Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">5 Active Applications · 14-day Follow-up Tracking</span>
+          <h1 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">My Applications</h1>
+        </div>
+      </div>
+
+      <a href="../jobs-list/JobsList.html" data-design-text-token="button-sm" class="inline-flex items-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+        <span>Browse jobs</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Applications Table -->
+      <section class="lg:col-span-8 bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden flex flex-col">
+        <div class="p-xl border-b border-hairline flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Application Tracker</h2>
+            <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Click any row to inspect its status history</span>
+          </div>
+          <div role="tablist" aria-label="Filter applications by status" class="flex flex-wrap items-center gap-xs">
+            <button type="button" role="tab" aria-selected="true" data-app-tab="all" class="bg-primary text-on-primary font-button text-button-sm rounded-pill px-md py-xs min-h-10 transition-colors cursor-pointer">All (3)</button>
+            <button type="button" role="tab" aria-selected="false" data-app-tab="applied" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Applied (1)</button>
+            <button type="button" role="tab" aria-selected="false" data-app-tab="shortlisted" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Shortlisted (1)</button>
+            <button type="button" role="tab" aria-selected="false" data-app-tab="interview" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Interview (1)</button>
+            <button type="button" role="tab" aria-selected="false" data-app-tab="offer" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Offers (0)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline bg-canvas-soft">
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Role &amp; Company</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Applied</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Status</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Action</th>
+              </tr>
+            </thead>
+            <tbody id="apps-tbody" class="divide-y divide-hairline">
+              <tr data-status="interview" data-role="Junior Python Developer" data-company="FinEdge Labs · Internal Application" class="bg-canvas-soft cursor-pointer hover:bg-canvas-soft/80 transition-colors">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Junior Python Developer</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">FinEdge Labs · SkillPath</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">02 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">INTERVIEW SCHEDULED</span>
+                </td>
+                <td class="px-lg py-md">
+                  <button type="button" data-withdraw data-design-text-token="button-sm" class="font-button text-button-sm text-primary hover:text-primary-deep cursor-pointer">Withdraw</button>
+                </td>
+              </tr>
+
+              <tr data-status="shortlisted" data-role="Python Automation Intern" data-company="NorthStar Systems · Internal Application" class="cursor-pointer hover:bg-canvas-soft/80 transition-colors">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Python Automation Intern</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">NorthStar Systems · SkillPath</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">05 Dec 2026</td>
+                <td class="px-lg py-md">
+                  <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">SHORTLISTED</span>
+                </td>
+                <td class="px-lg py-md">
+                  <button type="button" data-withdraw data-design-text-token="button-sm" class="font-button text-button-sm text-primary hover:text-primary-deep cursor-pointer">Withdraw</button>
+                </td>
+              </tr>
+
+              <tr data-status="applied" data-role="Graduate Backend Engineer" data-company="MetricFlow · External Application" class="bg-canvas-cream/50 cursor-pointer hover:bg-canvas-soft/80 transition-colors">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Graduate Backend Engineer</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">MetricFlow · External · No update for 15 days</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">29 Nov 2026</td>
+                <td class="px-lg py-md">
+                  <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">APPLIED (15D)</span>
+                </td>
+                <td class="px-lg py-md">
+                  <select aria-label="Update external status" class="min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-sm py-xs font-caption text-caption">
+                    <option selected>Applied</option>
+                    <option>Shortlisted</option>
+                    <option>Interview</option>
+                    <option>No Response</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="apps-empty" class="hidden p-xxl text-center flex-col items-center gap-sm">
+          <p data-design-text-token="heading-sm" class="font-heading text-heading-sm text-ink">No applications in this status</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Switch tabs or browse Ready-to-Apply roles to submit a new application.</p>
+        </div>
+      </section>
+
+      <!-- Status History Timeline -->
+      <aside class="lg:col-span-4 bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+        <div class="flex flex-col gap-xxs pb-md border-b border-hairline">
+          <span data-design-text-token="micro-cap" class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs mb-xs">STATUS HISTORY</span>
+          <h3 id="history-role" data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Junior Python Developer</h3>
+          <p id="history-company" data-design-text-token="caption" class="font-caption text-caption text-ink-mute">FinEdge Labs · Internal Application</p>
+        </div>
+
+        <ol class="flex flex-col gap-lg">
+          <li class="flex items-start gap-md">
+            <span class="w-2.5 h-2.5 rounded-pill bg-primary mt-1.5 shrink-0"></span>
+            <div class="flex flex-col gap-xxs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Interview Scheduled</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">10 Dec 2026 · 18 Dec, 11:00 AM (Technical)</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-md">
+            <span class="w-2.5 h-2.5 rounded-pill bg-primary-bg-subdued-hover mt-1.5 shrink-0"></span>
+            <div class="flex flex-col gap-xxs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Shortlisted by Hiring Team</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">06 Dec 2026 · 92% Skill Match</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-md">
+            <span class="w-2.5 h-2.5 rounded-pill bg-hairline-input mt-1.5 shrink-0"></span>
+            <div class="flex flex-col gap-xxs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Application Submitted</span>
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">02 Dec 2026 · All 4 skills verified</span>
+            </div>
+          </li>
+        </ol>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('button[aria-label="Toggle navigation"]');
+      var sidebar = document.getElementById('candidate-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      var tabs = document.querySelectorAll('[data-app-tab]');
+      var rows = document.querySelectorAll('#apps-tbody tr');
+      var emptyBox = document.getElementById('apps-empty');
+      var historyRole = document.getElementById('history-role');
+      var historyCompany = document.getElementById('history-company');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-app-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-canvas-soft', !active);
+            t.classList.toggle('text-ink-secondary', !active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-hairline', !active);
+          });
+          var shown = 0;
+          rows.forEach(function (row) {
+            var match = target === 'all' || row.getAttribute('data-status') === target;
+            row.classList.toggle('hidden', !match);
+            if (match) shown += 1;
+          });
+          emptyBox.classList.toggle('hidden', shown > 0);
+          emptyBox.classList.toggle('flex', shown === 0);
+        });
+      });
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function (e) {
+          if (e.target.closest('button, select')) return;
+          rows.forEach(function (r) { r.classList.remove('bg-canvas-soft'); });
+          row.classList.add('bg-canvas-soft');
+          if (historyRole) historyRole.textContent = row.getAttribute('data-role') || '';
+          if (historyCompany) historyCompany.textContent = row.getAttribute('data-company') || '';
+        });
+      });
+
+      document.querySelectorAll('[data-withdraw]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          if (row) {
+            row.remove();
+            var remaining = document.querySelectorAll('#apps-tbody tr:not(.hidden)').length;
+            emptyBox.classList.toggle('hidden', remaining > 0);
+            emptyBox.classList.toggle('flex', remaining === 0);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

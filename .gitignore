@@ -5,4 +5,4 @@ __pycache__/
 secreat_keys.txt
 secret_keys.txt
 db.sqlite3
-*.sqlite3
+*.sqlite3*.zip

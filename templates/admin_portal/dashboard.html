@@ -1,0 +1,113 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Admin Dashboard — SkillPath{% endblock %}
+{% block header_subtitle %}Platform Governance &amp; Oversight{% endblock %}
+{% block header_title %}Admin Dashboard{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'verify_professionals' %}" class="inline-flex items-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+    <span>Review pending queue</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+
+  <!-- Platform KPIs -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+    <a href="#audit-log" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Active Candidates</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ active_candidates }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ entry_done }} completed entry test</span>
+      </div>
+    </a>
+
+    <a href="{% url 'verify_professionals' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Pending Professionals</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ pending_profs|length }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ approved_profs }} verified active</span>
+      </div>
+    </a>
+
+    <a href="{% url 'manage_postings' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Pending Postings</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ pending_postings }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ published_postings }} published live</span>
+      </div>
+    </a>
+
+    <a href="#roles-rules" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Verified Skill Records</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ verified_records }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">Across {{ topics_count }} Python topics</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Two-Column Queues -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+    <article class="h-full bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-heading text-heading-lg text-ink">Verification Queue</h2>
+          <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs tnum tabular-nums">{{ pending_profs|length }} PENDING</span>
+        </div>
+        <div class="divide-y divide-hairline">
+          {% for prof in pending_profs %}
+            <div class="py-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xxs">
+                <span class="font-body text-body-md text-ink">{{ prof.display_name }} · {{ prof.company_name }}</span>
+                <span class="font-caption text-caption text-ink-mute">{{ prof.work_email }}</span>
+              </div>
+              <a href="{% url 'verify_professionals' %}" class="font-button text-button-sm text-primary hover:text-primary-deep">Review</a>
+            </div>
+          {% empty %}
+            <p class="py-md font-body text-body-md text-ink-mute">No pending professional verifications.</p>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'verify_professionals' %}" class="font-button text-button-sm text-primary hover:text-primary-deep">Open full verification queue →</a>
+    </article>
+
+    <article id="audit-log" class="h-full bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-heading text-heading-lg text-ink">Recent Audit Log</h2>
+          <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">READ-ONLY</span>
+        </div>
+        <div class="divide-y divide-hairline">
+          {% for log in audit_logs %}
+            <div class="py-md flex flex-col gap-xxs">
+              <span class="font-body text-body-md text-ink">{{ log.action }}</span>
+              <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ log.created_at|date:"d M Y" }} · Actor: {{ log.actor }}</span>
+            </div>
+          {% empty %}
+            <p class="py-md font-body text-body-md text-ink-mute">No audit entries yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'manage_postings' %}" class="font-button text-button-sm text-primary hover:text-primary-deep">Review pending postings →</a>
+    </article>
+  </section>
+
+  <!-- Roles & Rules -->
+  <section id="roles-rules" class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+    <div class="flex items-center justify-between">
+      <h2 class="font-heading text-heading-lg text-ink">Target Roles &amp; Entry Gate Rules</h2>
+      <span class="font-caption text-caption text-ink-mute">70% Topic Pass Mark · Zero Candidate Fee Policy</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+      {% for r in roles %}
+        <div class="bg-canvas-soft border border-hairline rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-heading text-heading-sm text-ink">{{ r.title }}</span>
+          <span class="font-caption text-caption text-ink-mute tnum tabular-nums">Min Entry Score: {{ r.min_entry_score }}%</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

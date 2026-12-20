@@ -1,0 +1,127 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}My Postings — SkillPath{% endblock %}
+{% block header_subtitle %}Employer Postings Management{% endblock %}
+{% block header_title %}My Postings{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'post_job_new' %}" class="inline-flex items-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+    <span>Post new job</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+  <section class="bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden">
+    <div class="p-xl border-b border-hairline flex flex-wrap items-center justify-between gap-md">
+      <div role="tablist" aria-label="Filter postings by status" class="flex flex-wrap items-center gap-xs">
+        <button type="button" role="tab" aria-selected="true" data-posting-tab="all" class="bg-primary text-on-primary font-button text-button-sm rounded-pill px-md py-xs min-h-10 transition-colors cursor-pointer">All ({{ counts.all }})</button>
+        <button type="button" role="tab" aria-selected="false" data-posting-tab="published" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Published ({{ counts.published }})</button>
+        <button type="button" role="tab" aria-selected="false" data-posting-tab="pending" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Pending ({{ counts.pending }})</button>
+        <button type="button" role="tab" aria-selected="false" data-posting-tab="draft" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Draft ({{ counts.draft }})</button>
+        <button type="button" role="tab" aria-selected="false" data-posting-tab="closed" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Closed ({{ counts.closed }})</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-hairline bg-canvas-soft">
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Title &amp; Location</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Status</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Applicants</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Deadline</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="postings-tbody" class="divide-y divide-hairline">
+          {% for job in postings %}
+            <tr data-status="{{ job.status }}">
+              <td class="px-lg py-md">
+                <div class="flex flex-col gap-xxs">
+                  <span class="font-body text-body-md text-ink">{{ job.title }}</span>
+                  <span class="font-caption text-caption text-ink-mute">{{ job.location }} · {{ job.get_work_mode_display }} · {{ job.get_opportunity_type_display }}</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                {% if job.status == 'published' %}
+                  <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PUBLISHED</span>
+                {% elif job.status == 'pending' %}
+                  <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PENDING APPROVAL</span>
+                {% else %}
+                  <span class="inline-flex items-center bg-canvas-soft border border-hairline text-ink-secondary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">{{ job.get_status_display }}</span>
+                {% endif %}
+              </td>
+              <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">{{ job.app_count }}</td>
+              <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">{% if job.deadline %}{{ job.deadline|date:"d M Y" }}{% else %}—{% endif %}</td>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-md">
+                  {% if job.status == 'published' %}
+                    <a href="{% url 'job_applicants' job_id=job.id %}" class="font-button text-button-sm text-primary hover:text-primary-deep">Applicants</a>
+                  {% endif %}
+                  <a href="{% url 'post_job_edit' job_id=job.id %}" class="font-button text-button-sm text-ink-secondary hover:text-ink">{% if job.status == 'draft' %}Continue{% else %}Edit{% endif %}</a>
+                  {% if job.status == 'published' %}
+                    <form method="post" action="{% url 'close_posting' job_id=job.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="font-button text-button-sm text-ink-mute hover:text-ink cursor-pointer">Close</button>
+                    </form>
+                  {% elif job.status == 'draft' %}
+                    <form method="post" action="{% url 'delete_posting' job_id=job.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="font-button text-button-sm text-ruby hover:opacity-80 cursor-pointer">Delete</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div id="postings-empty" class="{% if postings %}hidden{% else %}flex{% endif %} p-xxl text-center flex-col items-center gap-sm">
+      <p class="font-heading text-heading-sm text-ink">No postings in this status</p>
+      <p class="font-caption text-caption text-ink-mute">Switch tabs or post a new job opening.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('[data-posting-tab]');
+    var rows = document.querySelectorAll('#postings-tbody tr');
+    var emptyBox = document.getElementById('postings-empty');
+    var activeTab = 'all';
+
+    function filterRows() {
+      var shown = 0;
+      rows.forEach(function (row) {
+        var match = activeTab === 'all' || row.getAttribute('data-status') === activeTab;
+        row.classList.toggle('hidden', !match);
+        if (match) shown += 1;
+      });
+      emptyBox.classList.toggle('hidden', shown > 0);
+      emptyBox.classList.toggle('flex', shown === 0);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activeTab = tab.getAttribute('data-posting-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('bg-primary', active);
+          t.classList.toggle('text-on-primary', active);
+          t.classList.toggle('bg-canvas-soft', !active);
+          t.classList.toggle('text-ink-secondary', !active);
+          t.classList.toggle('border', !active);
+          t.classList.toggle('border-hairline', !active);
+        });
+        filterRows();
+      });
+    });
+  })();
+</script>
+{% endblock %}

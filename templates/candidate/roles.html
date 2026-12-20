@@ -1,0 +1,80 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Roles — SkillPath{% endblock %}
+{% block header_subtitle %}Entry Test Score: {{ entry_score }}% · {{ open_count }} Roles Open{% endblock %}
+{% block header_title %}Target Roles{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'entry_test' %}" class="inline-flex items-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+    <span>Retake entry test</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+  <div class="flex flex-col gap-xs max-w-2xl">
+    <h2 class="font-display text-display-md text-ink">Choose your target Python role.</h2>
+    <p class="font-body text-body-md text-ink-secondary">Switching your target role keeps all verified skills you have already earned. Locked roles can be previewed in read-only mode.</p>
+  </div>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+    {% for card in role_cards %}
+      <article class="h-full bg-canvas {% if card.is_current %}border-2 border-primary shadow-[0_8px_24px_rgba(0,55,112,0.08)]{% else %}border border-hairline shadow-[0_1px_3px_rgba(0,55,112,0.08)]{% endif %} rounded-lg p-xxl flex flex-col justify-between gap-xl">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            {% if card.is_current %}
+              <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CURRENT TARGET</span>
+            {% elif card.is_open %}
+              <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">OPEN ROLE</span>
+            {% else %}
+              <span class="inline-flex items-center gap-xs bg-canvas-soft border border-hairline text-ink-secondary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                LOCKED
+              </span>
+            {% endif %}
+
+            {% if card.is_open %}
+              <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ card.cleared }} / {{ card.total }} topics</span>
+            {% else %}
+              <span class="font-caption text-caption text-ink-mute tnum tabular-nums">Requires {{ card.role.min_entry_score }}% entry score</span>
+            {% endif %}
+          </div>
+
+          <h3 class="font-heading text-heading-lg text-ink">{{ card.role.title }}</h3>
+          <p class="font-body text-body-md text-ink-secondary">{{ card.role.description }}</p>
+
+          {% if card.is_open %}
+            <div class="w-full h-2 rounded-pill bg-canvas-soft overflow-hidden">
+              <div class="h-2 rounded-pill bg-primary" style="width: {{ card.pct }}%;"></div>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="flex items-center justify-between gap-md pt-md border-t border-hairline">
+          {% if card.is_current %}
+            <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ card.pct }}% complete</span>
+            <a href="{% url 'roadmap' %}" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+              <span>Open roadmap</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          {% elif card.is_open %}
+            <a href="{% url 'roadmap' %}?role={{ card.role.slug }}" class="font-button text-button-sm text-primary hover:text-primary-deep transition-colors">View roadmap</a>
+            <form method="post" action="{% url 'roles_list' %}">
+              {% csrf_token %}
+              <input type="hidden" name="role_id" value="{{ card.role.id }}">
+              <button type="submit" class="inline-flex items-center justify-center bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">
+                <span>Set as target</span>
+              </button>
+            </form>
+          {% else %}
+            <span class="font-caption text-caption text-ink-mute tnum tabular-nums">Your score: {{ entry_score }}% ({{ card.short_by }}% short)</span>
+            <a href="{% url 'roadmap' %}?role={{ card.role.slug }}" class="inline-flex items-center justify-center bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+              <span>Preview roadmap</span>
+            </a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

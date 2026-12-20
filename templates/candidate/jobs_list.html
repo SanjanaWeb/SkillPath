@@ -1,0 +1,182 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Jobs &amp; Internships — SkillPath{% endblock %}
+{% block header_subtitle %}Skill-Matched Opportunities · Sorted by Fit{% endblock %}
+{% block header_title %}Jobs &amp; Internships{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'my_applications' %}" class="inline-flex items-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+    <span>My applications</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+
+  <!-- 3 Bucket Tabs + Filters -->
+  <section class="bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+    <div role="tablist" aria-label="Job match buckets" class="flex flex-wrap items-center gap-sm border-b border-hairline pb-lg">
+      <button type="button" role="tab" aria-selected="true" data-bucket-tab="ready" class="inline-flex items-center gap-sm bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 transition-colors cursor-pointer">
+        <span>Ready to Apply</span>
+        <span class="inline-flex items-center justify-center bg-canvas text-ink font-micro text-micro-cap rounded-pill px-sm py-xxs tnum tabular-nums">{{ counts.ready }}</span>
+      </button>
+
+      <button type="button" role="tab" aria-selected="false" data-bucket-tab="almost" class="inline-flex items-center gap-sm bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas transition-colors cursor-pointer">
+        <span>Almost There</span>
+        <span class="inline-flex items-center justify-center bg-canvas text-ink font-micro text-micro-cap rounded-pill px-sm py-xxs tnum tabular-nums">{{ counts.almost }}</span>
+      </button>
+
+      <button type="button" role="tab" aria-selected="false" data-bucket-tab="not-yet" class="inline-flex items-center gap-sm bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas transition-colors cursor-pointer">
+        <span>Not Yet</span>
+        <span class="inline-flex items-center justify-center bg-canvas text-ink font-micro text-micro-cap rounded-pill px-sm py-xxs tnum tabular-nums">{{ counts|dictsort:"0"|last|default:0 }}</span>
+      </button>
+    </div>
+
+    <!-- Search & Attribute Filters -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-md items-center">
+      <div class="md:col-span-6 relative flex items-center">
+        <span class="material-symbols-outlined text-[18px] text-ink-mute absolute left-md pointer-events-none" aria-hidden="true">search</span>
+        <input id="job-search" type="search" aria-label="Search jobs by title or company" placeholder="Search by job title or company..." class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm pl-10 pr-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+      </div>
+      <div class="md:col-span-3">
+        <select id="filter-type" aria-label="Filter by posting type" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <option value="all">All types</option>
+          <option value="job">Full-time Job</option>
+          <option value="internship">Internship</option>
+        </select>
+      </div>
+      <div class="md:col-span-3">
+        <select id="filter-mode" aria-label="Filter by work mode" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <option value="all">All work modes</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="onsite">On-site</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtered Job Cards List -->
+  <section id="jobs-container" class="flex flex-col gap-md">
+    {% for card in job_cards %}
+      <article data-bucket="{{ card.match.bucket }}" data-type="{{ card.job.opportunity_type }}" data-mode="{{ card.job.work_mode }}" data-title="{{ card.search_text }}" class="{% if card.match.bucket != 'ready' %}hidden{% else %}flex{% endif %} bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex-col md:flex-row md:items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <div class="flex flex-wrap items-center gap-sm">
+            <h2 class="font-heading text-heading-lg text-ink">{{ card.job.title }}</h2>
+            {% if card.job.is_external_curated %}
+              <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CURATED BY ADMIN</span>
+            {% else %}
+              <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">VERIFIED EMPLOYER</span>
+            {% endif %}
+            {% if card.applied %}
+              <span class="inline-flex items-center bg-canvas-soft border border-primary/30 text-primary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">APPLIED</span>
+            {% endif %}
+          </div>
+          <p class="font-body text-body-md text-ink-secondary">
+            {{ card.job.company_name }} · {{ card.job.location }} · {{ card.job.get_work_mode_display }} · {{ card.job.get_opportunity_type_display }}
+          </p>
+          <p class="font-caption text-caption text-ink-mute tnum tabular-nums">
+            {% if card.match.missing_mandatory %}
+              Missing {{ card.match.missing_mandatory|length }} skill{{ card.match.missing_mandatory|length|pluralize }}: {{ card.match.missing_mandatory|join:", " }}
+            {% else %}
+              All {{ card.match.total_mandatory }} mandatory skills verified{% if card.job.deadline %} · Deadline {{ card.job.deadline|date:"d M Y" }}{% endif %}
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-lg shrink-0">
+          <div class="flex flex-col items-end">
+            <span class="font-heading text-heading-md text-ink tnum tabular-nums">{{ card.match.overall_score }}% Match</span>
+            <span class="font-caption text-caption text-ink-mute">{{ card.match.bucket_label }}</span>
+          </div>
+          <a href="{% url 'job_detail' job_id=card.job.id %}" class="inline-flex items-center justify-center gap-xs {% if card.match.bucket == 'ready' %}bg-primary text-on-primary hover:bg-primary-deep{% elif card.match.bucket == 'almost' %}bg-canvas text-primary border border-primary hover:bg-canvas-soft{% else %}bg-canvas text-ink-secondary border border-hairline hover:bg-canvas-soft{% endif %} font-button text-button-sm rounded-pill px-lg py-sm min-h-10 transition-colors">
+            <span>
+              {% if card.applied %}View status{% elif card.match.bucket == 'ready' %}View &amp; apply{% elif card.match.bucket == 'almost' %}Inspect match{% else %}See gaps{% endif %}
+            </span>
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+
+    <div id="jobs-empty" class="hidden bg-canvas border border-hairline rounded-lg p-xxl text-center flex-col items-center gap-md">
+      <p class="font-heading text-heading-sm text-ink">No matching openings in this bucket</p>
+      <p class="font-caption text-caption text-ink-mute">Try clearing your search or switching work mode filters.</p>
+      <button id="clear-job-filters" type="button" class="inline-flex items-center justify-center bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">
+        <span>Clear filters</span>
+      </button>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    // Fix not-yet count cleanly from DOM
+    var notYetCount = document.querySelectorAll('#jobs-container article[data-bucket="not-yet"]').length;
+    var notYetTabBadge = document.querySelector('[data-bucket-tab="not-yet"] span:last-child');
+    if (notYetTabBadge) notYetTabBadge.textContent = String(notYetCount);
+
+    var activeBucket = 'ready';
+    var tabs = document.querySelectorAll('[data-bucket-tab]');
+    var cards = document.querySelectorAll('#jobs-container article[data-bucket]');
+    var searchInput = document.getElementById('job-search');
+    var typeSelect = document.getElementById('filter-type');
+    var modeSelect = document.getElementById('filter-mode');
+    var emptyBox = document.getElementById('jobs-empty');
+    var clearBtn = document.getElementById('clear-job-filters');
+
+    function applyFilters() {
+      var q = (searchInput.value || '').trim().toLowerCase();
+      var t = typeSelect.value;
+      var m = modeSelect.value;
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var matchBucket = card.getAttribute('data-bucket') === activeBucket;
+        var matchType = t === 'all' || card.getAttribute('data-type') === t;
+        var matchMode = m === 'all' || card.getAttribute('data-mode') === m;
+        var matchSearch = !q || (card.getAttribute('data-title') || '').indexOf(q) !== -1;
+        var visible = matchBucket && matchType && matchMode && matchSearch;
+        card.classList.toggle('hidden', !visible);
+        card.classList.toggle('flex', visible);
+        if (visible) shown += 1;
+      });
+
+      emptyBox.classList.toggle('hidden', shown > 0);
+      emptyBox.classList.toggle('flex', shown === 0);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activeBucket = tab.getAttribute('data-bucket-tab');
+        tabs.forEach(function (t) {
+          var isSelected = t === tab;
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          t.classList.toggle('bg-primary', isSelected);
+          t.classList.toggle('text-on-primary', isSelected);
+          t.classList.toggle('bg-canvas-soft', !isSelected);
+          t.classList.toggle('text-ink-secondary', !isSelected);
+          t.classList.toggle('border', !isSelected);
+          t.classList.toggle('border-hairline', !isSelected);
+        });
+        applyFilters();
+      });
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        typeSelect.value = 'all';
+        modeSelect.value = 'all';
+        applyFilters();
+      });
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    typeSelect.addEventListener('change', applyFilters);
+    modeSelect.addEventListener('change', applyFilters);
+    applyFilters();
+  })();
+</script>
+{% endblock %}

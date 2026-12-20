@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillPath — Skill-Gated Career Readiness &amp; Placement Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-canvas text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Global Header -->
+  <header class="sticky top-0 z-40 bg-canvas/95 border-b border-hairline">
+    <div class="max-w-[1200px] mx-auto px-xl py-lg flex items-center justify-between gap-lg">
+      <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">SkillPath</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+        <a href="#problem" data-design-text-token="body-md" class="font-body text-body-md text-ink-mute-2 hover:text-ink transition-colors">The problem</a>
+        <a href="#solution" data-design-text-token="body-md" class="font-body text-body-md text-ink-mute-2 hover:text-ink transition-colors">How it works</a>
+        <a href="#proof" data-design-text-token="body-md" class="font-body text-body-md text-ink-mute-2 hover:text-ink transition-colors">Skill proof</a>
+      </nav>
+
+      <div class="flex items-center gap-sm sm:gap-md">
+        <!-- COMPONENT: button-secondary -->
+        <a href="../login/Login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center whitespace-nowrap bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-md sm:px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+          <span data-design-text-token="button-sm">Log in</span>
+        </a>
+        <!-- COMPONENT: button-primary -->
+        <a href="../register/Register.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center whitespace-nowrap bg-primary text-on-primary font-button text-button-sm rounded-pill px-md sm:px-lg py-sm min-h-10 hover:bg-primary-deep active:bg-primary-press transition-colors">
+          <span data-design-text-token="button-sm">Get started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: HERO -->
+    <section id="hero" class="relative overflow-hidden border-b border-hairline">
+      <!-- Subtle Stripe Atmospheric Gradient Mesh Backdrop -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <svg class="w-full h-full object-cover" viewBox="0 0 1440 720" preserveAspectRatio="none">
+          <defs>
+            <filter id="mesh-blur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="80"></feGaussianBlur>
+            </filter>
+          </defs>
+          <rect width="1440" height="720" fill="#ffffff"></rect>
+          <g filter="url(#mesh-blur)" opacity="0.48">
+            <ellipse cx="220" cy="140" rx="420" ry="240" fill="#f5e9d4"></ellipse>
+            <ellipse cx="640" cy="100" rx="380" ry="220" fill="#b9b9f9"></ellipse>
+            <ellipse cx="1080" cy="150" rx="400" ry="240" fill="#533afd" opacity="0.38"></ellipse>
+            <ellipse cx="1280" cy="90" rx="320" ry="200" fill="#ea2261" opacity="0.28"></ellipse>
+          </g>
+          <polygon points="0,560 1440,420 1440,720 0,720" fill="#ffffff"></polygon>
+        </svg>
+      </div>
+
+      <div class="relative max-w-[1200px] mx-auto px-xl py-huge md:py-massive">
+        <div class="reveal-section is-visible max-w-3xl mx-auto text-center flex flex-col items-center gap-xl" data-reveal>
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">SKILLPATH · SKILL-GATED PLACEMENT</span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xxl" class="font-display text-display-xxl-mobile lg:text-display-xxl text-ink text-balance">Prove what you know. Unlock roles. Get hired.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-ink-secondary max-w-xl text-pretty">Follow a structured Python roadmap, pass timed topic assessments, and apply to verified roles matched to your actual skills.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-md pt-xs">
+            <a href="../register/Register.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+              <span data-design-text-token="button-md">Start as a Candidate</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../register/Register.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-canvas text-primary border border-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-canvas-soft transition-colors">
+              <span data-design-text-token="button-md">Join as Professional</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: THE PROBLEM -->
+    <section id="problem" class="bg-canvas-soft border-b border-hairline py-huge">
+      <div class="max-w-[1200px] mx-auto px-xl">
+        <div class="reveal-section flex flex-col gap-xxl" data-reveal>
+          <div class="flex flex-col gap-md max-w-2xl">
+            <span data-design-text-token="micro-cap" class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">THE PROBLEM</span>
+            <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-ink text-balance">The gap between classroom grades and job readiness.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-ink-secondary text-pretty">Traditional resumes list courses, not verified readiness—leaving students stuck in a cycle of guesswork.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-canvas text-ink border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-md">
+              <span class="w-10 h-10 rounded-md bg-canvas-soft border border-hairline inline-flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+              </span>
+              <h3 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">No proof of skills</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Marks and certificates don&#39;t show whether you can actually write, debug, and reason through real Python code.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-canvas text-ink border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-md">
+              <span class="w-10 h-10 rounded-md bg-canvas-soft border border-hairline inline-flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore_off</span>
+              </span>
+              <h3 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">No roadmap</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Jumping between random tutorials wastes months without knowing which topics a target role actually requires.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-canvas text-ink border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-md">
+              <span class="w-10 h-10 rounded-md bg-canvas-soft border border-hairline inline-flex items-center justify-center text-ruby">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">block</span>
+              </span>
+              <h3 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Applied but rejected</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Applying blindly to dozens of openings leads to silent rejections with zero feedback on what skill was missing.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: THE SOLUTION -->
+    <section id="solution" class="bg-canvas border-b border-hairline py-huge">
+      <div class="max-w-[1200px] mx-auto px-xl">
+        <div class="reveal-section flex flex-col gap-xxl" data-reveal>
+          <div class="flex flex-col gap-md max-w-2xl">
+            <span data-design-text-token="micro-cap" class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">THE SOLUTION</span>
+            <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-ink text-balance">SkillPath turns learning into proof.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-ink-secondary text-pretty">Four clear steps take you from baseline assessment to verified job readiness.</p>
+          </div>
+
+          <!-- 4-Step Horizontal Flow with Connecting Line -->
+          <div class="relative">
+            <!-- Connecting line across steps on desktop -->
+            <div class="hidden md:block absolute top-6 left-[12.5%] right-[12.5%] h-px bg-hairline" aria-hidden="true"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-xl relative">
+              <div class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col gap-md">
+                <div class="w-12 h-12 rounded-pill bg-primary text-on-primary font-heading text-heading-md inline-flex items-center justify-center tnum tabular-nums relative z-10">1</div>
+                <h3 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Entry Test</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Take one diagnostic test to benchmark your current level and open matching role tracks.</p>
+              </div>
+
+              <div class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col gap-md">
+                <div class="w-12 h-12 rounded-pill bg-primary text-on-primary font-heading text-heading-md inline-flex items-center justify-center tnum tabular-nums relative z-10">2</div>
+                <h3 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Learn Topic</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Follow your ordered roadmap with curated resources for one focused topic at a time.</p>
+              </div>
+
+              <div class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col gap-md">
+                <div class="w-12 h-12 rounded-pill bg-primary text-on-primary font-heading text-heading-md inline-flex items-center justify-center tnum tabular-nums relative z-10">3</div>
+                <h3 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Pass Assessment</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Clear timed skill checks at 70%+ to earn a verified topic record on your profile.</p>
+              </div>
+
+              <div class="bg-canvas border border-hairline rounded-lg p-xl flex flex-col gap-md">
+                <div class="w-12 h-12 rounded-pill bg-brand-dark-900 text-on-primary font-heading text-heading-md inline-flex items-center justify-center tnum tabular-nums relative z-10">4</div>
+                <h3 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Unlock Jobs</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">See roles ranked by your verified skills and apply where you are genuinely ready.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: PROOF -->
+    <section id="proof" class="bg-canvas-soft border-b border-hairline py-huge">
+      <div class="max-w-[1200px] mx-auto px-xl">
+        <div class="reveal-section grid grid-cols-1 lg:grid-cols-12 gap-xxl items-center" data-reveal>
+          <div class="lg:col-span-5 flex flex-col gap-md">
+            <span data-design-text-token="micro-cap" class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PROOF</span>
+            <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-ink text-balance">Your skills, verified.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-ink-secondary text-pretty">Every completed assessment updates your readiness profile in real time—showing employers what you have proven and showing you what comes next.</p>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-lg">
+            <!-- Sample Skill Card 1: Python Basics - Verified -->
+            <article class="bg-canvas text-ink border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-md">
+                  <span class="w-10 h-10 rounded-md bg-primary-bg-subdued-hover text-brand-dark-900 inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+                  </span>
+                  <div class="flex flex-col gap-xxs">
+                    <h3 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Python Basics</h3>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Assessment score: 88% · Pass mark 70%</span>
+                  </div>
+                </div>
+                <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">Verified</span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Topic mastery</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-ink tnum tabular-nums">100%</span>
+                </div>
+                <div class="w-full h-2 bg-canvas-soft rounded-pill overflow-hidden border border-hairline">
+                  <div class="h-full bg-primary rounded-pill w-full"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sample Skill Card 2: Django - In Progress -->
+            <article class="bg-canvas text-ink border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-md">
+                  <span class="w-10 h-10 rounded-md bg-canvas-cream text-ink inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pending</span>
+                  </span>
+                  <div class="flex flex-col gap-xxs">
+                    <h3 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Django</h3>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">2 of 3 subtopics completed · Assessment next</span>
+                  </div>
+                </div>
+                <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">In Progress</span>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Topic progress</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-ink tnum tabular-nums">65%</span>
+                </div>
+                <div class="w-full h-2 bg-canvas-soft rounded-pill overflow-hidden border border-hairline">
+                  <div class="h-full bg-primary rounded-pill w-[65%]"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: CTA -->
+    <section id="cta" class="bg-canvas py-huge">
+      <div class="max-w-[1200px] mx-auto px-xl">
+        <div class="reveal-section bg-canvas-cream border border-hairline rounded-xl p-xxl md:p-huge text-center flex flex-col items-center gap-xl" data-reveal>
+          <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">GET STARTED</span>
+          <h2 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-ink text-balance max-w-xl">Ready to prove yourself?</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-ink-secondary max-w-lg text-pretty">Take your entry test today, follow a clear Python roadmap, and unlock roles built for your verified skills.</p>
+          <a href="../register/Register.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xxl py-md min-h-12 hover:bg-primary-deep active:bg-primary-press transition-colors">
+            <span data-design-text-token="button-md">Start as a Candidate</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Consistent Global Footer -->
+  <footer class="bg-canvas border-t border-hairline">
+    <div class="max-w-[1200px] mx-auto px-xl py-huge flex flex-col gap-xxl">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-xl">
+        <div class="col-span-2 md:col-span-1 flex flex-col gap-md">
+          <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-primary text-on-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <span data-design-text-token="heading-sm" class="font-heading text-heading-sm text-ink">SkillPath</span>
+          </a>
+          <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute max-w-xs">Skill-gated career readiness and placement platform for engineering students.</p>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink">Platform</span>
+          <a href="#problem" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">The problem</a>
+          <a href="#solution" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">How it works</a>
+          <a href="#proof" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">Skill proof</a>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink">Account</span>
+          <a href="../login/Login.html" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">Log in</a>
+          <a href="../register/Register.html" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">Create account</a>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink">Trust &amp; Policy</span>
+          <a href="#" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">Admin verification</a>
+          <a href="#" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">Privacy policy</a>
+          <a href="#" data-design-text-token="caption" class="font-caption text-caption text-ink-mute hover:text-ink transition-colors">Terms of service</a>
+        </div>
+      </div>
+
+      <div class="pt-xl border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+        <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">© 2026 SkillPath. All rights reserved.</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Python-first release · Zero candidate fees</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var sections = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      sections.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard (Phase 2) — SkillPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex bg-canvas-soft text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Candidate Sidebar Navigation -->
+  <aside id="candidate-sidebar" class="hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-[1024px] flex-col justify-between p-xl border-r border-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">CANDIDATE</span>
+      </div>
+
+      <nav aria-label="Candidate navigation" class="flex flex-col gap-xs">
+        <a href="../candidate-dashboard/CandidateDashboard.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+        </a>
+        <a href="../jobs-list/JobsList.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">business_center</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Jobs &amp; Internships</span>
+        </a>
+        <a href="../practice-tasks/PracticeTasks.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Practice Tasks</span>
+        </a>
+        <a href="../interview-log/InterviewLog.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Interview Log</span>
+        </a>
+        <a href="../public-profile/PublicProfile.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Public Profile</span>
+        </a>
+        <a href="../certificates/Certificates.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Certificates</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" aria-current="page" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md bg-primary text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Leaderboard</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">AS</span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Ananya Sharma</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary-bg-subdued-hover tnum tabular-nums">CSE · Batch 2026</span>
+        </div>
+      </div>
+      <a href="../login/Login.html" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="caption">Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Streaks &amp; Cohort Rankings</span>
+          <h1 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Leaderboard</h1>
+        </div>
+      </div>
+
+      <button type="button" disabled class="inline-flex items-center gap-xs bg-hairline text-ink-secondary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 cursor-not-allowed">
+        <span data-design-text-token="button-sm">Opt in (Phase 2)</span>
+      </button>
+    </header>
+
+    <main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+      <!-- PHASE 2 Banner -->
+      <div role="status" class="bg-canvas-cream border border-hairline rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-[22px] text-ink" aria-hidden="true">upcoming</span>
+          <div class="flex flex-col gap-xxs">
+            <span data-design-text-token="heading-sm" class="font-heading text-heading-sm text-ink">PHASE 2 - Coming Soon</span>
+            <p data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Learning streaks and opt-in cohort leaderboards will activate in Phase 2.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden">
+        <div class="p-xl border-b border-hairline flex items-center justify-between">
+          <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Cohort Preview</h2>
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">Python Backend Track</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline bg-canvas-soft">
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Rank</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Candidate</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Verified Skills</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Streak</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr>
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">#1</td>
+                <td class="px-lg py-md font-body text-body-md text-ink">Karthik Reddy</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">10 skills</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">16 days</td>
+              </tr>
+              <tr class="bg-canvas-soft">
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">#2</td>
+                <td class="px-lg py-md font-body text-body-md text-ink">Ananya Sharma (You)</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">9 skills</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">12 days</td>
+              </tr>
+              <tr>
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">#3</td>
+                <td class="px-lg py-md font-body text-body-md text-ink">Priya Deshmukh</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">7 skills</td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">9 days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('button[aria-label="Toggle navigation"]');
+      var sidebar = document.getElementById('candidate-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

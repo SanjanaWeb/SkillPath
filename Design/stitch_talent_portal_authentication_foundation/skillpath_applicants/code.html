@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicants — SkillPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex bg-canvas-soft text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Professional Sidebar Navigation -->
+  <aside id="professional-sidebar" class="hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-[1024px] flex-col justify-between p-xl border-r border-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">EMPLOYER</span>
+      </div>
+
+      <nav aria-label="Professional navigation" class="flex flex-col gap-xs">
+        <a href="../professional-dashboard/ProfessionalDashboard.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+        </a>
+        <a href="../my-postings/MyPostings.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">My Postings</span>
+        </a>
+        <a href="../post-job-form/PostJobForm.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Post New Job</span>
+        </a>
+        <a href="../applicants/Applicants.html" aria-current="page" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md bg-primary text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Applicants</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">RK</span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Rohan Kulkarni</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary-bg-subdued-hover">FinEdge Labs · Verified</span>
+        </div>
+      </div>
+      <a href="../login/Login.html" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="caption">Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Junior Python Developer · FinEdge Labs</span>
+          <h1 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Applicants &amp; Status Review</h1>
+        </div>
+      </div>
+
+      <a href="../my-postings/MyPostings.html" data-design-text-token="button-sm" class="inline-flex items-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+        <span>Back to postings</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Applicants Table -->
+      <section class="lg:col-span-7 bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden">
+        <div class="p-xl border-b border-hairline flex items-center justify-between">
+          <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Applicants (14)</h2>
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Sorted by verified skill match</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline bg-canvas-soft">
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Candidate</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Match</th>
+                <th class="px-lg py-md font-caption text-caption text-ink-secondary">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr class="bg-canvas-soft">
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Ananya Sharma</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary tnum tabular-nums">9 verified skills · Applied 02 Dec</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">92% Ready</td>
+                <td class="px-lg py-md">
+                  <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">INTERVIEW SCHEDULED</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Karthik Reddy</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">8 verified skills · Applied 04 Dec</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">86% Ready</td>
+                <td class="px-lg py-md">
+                  <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">SHORTLISTED</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-lg py-md">
+                  <div class="flex flex-col gap-xxs">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-ink">Priya Deshmukh</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">6 verified skills · Applied 07 Dec</span>
+                  </div>
+                </td>
+                <td class="px-lg py-md font-body text-body-tabular text-ink tnum tabular-nums">75% Almost</td>
+                <td class="px-lg py-md">
+                  <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-soft border border-hairline text-ink-secondary font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">APPLIED</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Applicant Detail & Status Update Panel -->
+      <aside class="lg:col-span-5 bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+        <div class="flex flex-col gap-xxs pb-md border-b border-hairline">
+          <span data-design-text-token="micro-cap" class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs mb-xs">92% READY TO APPLY</span>
+          <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Ananya Sharma</h2>
+          <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">ananya.sharma@svce.edu · CSE 2026</p>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Verified Skills</span>
+          <div class="flex flex-wrap gap-xs">
+            <span data-design-text-token="caption" class="bg-canvas-soft border border-hairline text-ink font-caption text-caption rounded-pill px-sm py-xs">Python OOP</span>
+            <span data-design-text-token="caption" class="bg-canvas-soft border border-hairline text-ink font-caption text-caption rounded-pill px-sm py-xs">SQL Joins</span>
+            <span data-design-text-token="caption" class="bg-canvas-soft border border-hairline text-ink font-caption text-caption rounded-pill px-sm py-xs">Django ORM</span>
+            <span data-design-text-token="caption" class="bg-canvas-soft border border-hairline text-ink font-caption text-caption rounded-pill px-sm py-xs">Git &amp; Linux</span>
+          </div>
+        </div>
+
+        <form class="flex flex-col gap-md pt-md border-t border-hairline" novalidate>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Application status</span>
+            <select class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option>Applied</option>
+              <option>Shortlisted</option>
+              <option selected>Interview Scheduled</option>
+              <option>Interview Completed</option>
+              <option>Offered</option>
+              <option>Rejected</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Interview date</span>
+              <input type="date" value="2026-12-18" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md tnum tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Mode</span>
+              <select class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <option selected>Video Call</option>
+                <option>In-person</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="caption" class="font-caption text-caption text-ink-secondary">Note to candidate (optional)</span>
+            <textarea rows="2" placeholder="Technical Round 1 with backend lead." class="w-full bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+          </label>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep transition-colors cursor-pointer">
+            <span data-design-text-token="button-md">Update status</span>
+          </button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('button[aria-label="Toggle navigation"]');
+      var sidebar = document.getElementById('professional-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      var rows = document.querySelectorAll('tbody tr');
+      var activeRow = rows[0];
+      var detailBadge = document.querySelector('aside span[data-design-text-token="micro-cap"]');
+      var detailName = document.querySelector('aside h2');
+      var detailMeta = document.querySelector('aside p');
+      var statusSelect = document.querySelector('aside form select');
+
+      rows.forEach(function (row) {
+        row.classList.add('cursor-pointer', 'hover:bg-canvas-soft', 'transition-colors');
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) { r.classList.remove('bg-canvas-soft'); });
+          row.classList.add('bg-canvas-soft');
+          activeRow = row;
+          var name = row.querySelector('span[data-design-text-token="body-md"]');
+          var match = row.querySelector('td:nth-child(2)');
+          var statusPill = row.querySelector('span[data-design-text-token="micro-cap"]');
+          if (detailName && name) detailName.textContent = name.textContent;
+          if (detailBadge && match) detailBadge.textContent = match.textContent.toUpperCase();
+          if (detailMeta && name) detailMeta.textContent = name.textContent.toLowerCase().replace(/\s+/g, '.') + '@college.edu · CSE 2026';
+          if (statusSelect && statusPill) {
+            var cur = statusPill.textContent.trim().toLowerCase();
+            Array.from(statusSelect.options).forEach(function (opt) {
+              opt.selected = opt.text.toLowerCase() === cur;
+            });
+          }
+        });
+      });
+
+      var form = document.querySelector('aside form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!activeRow || !statusSelect) return;
+          var pill = activeRow.querySelector('span[data-design-text-token="micro-cap"]');
+          if (pill) pill.textContent = statusSelect.value.toUpperCase();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

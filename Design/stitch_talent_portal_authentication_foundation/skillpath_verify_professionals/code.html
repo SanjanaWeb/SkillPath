@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Professionals — SkillPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#533afd',
+        'primary-deep': '#4434d4',
+        'primary-press': '#2e2b8c',
+        'primary-soft': '#665efd',
+        'primary-bg-subdued-hover': '#b9b9f9',
+        'brand-dark-900': '#1c1e54',
+        'ink': '#0d253d',
+        'ink-secondary': '#273951',
+        'ink-mute': '#64748d',
+        'ink-mute-2': '#61718a',
+        'on-primary': '#ffffff',
+        'canvas': '#ffffff',
+        'canvas-soft': '#f6f9fc',
+        'canvas-cream': '#f5e9d4',
+        'hairline': '#e3e8ee',
+        'hairline-input': '#a8c3de',
+        'ruby': '#ea2261',
+        'magenta': '#f96bee',
+        'lemon': '#9b6829',
+        'shadow-blue': '#003770',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xxs': '2px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'xxl': '32px',
+        'huge': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'micro': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xxl': ['56px', { lineHeight: '1.03', letterSpacing: '-1.4px', fontWeight: '300' }],
+        'display-xl': ['48px', { lineHeight: '1.15', letterSpacing: '-0.96px', fontWeight: '300' }],
+        'display-xxl-mobile': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-xl-mobile': ['30px', { lineHeight: '1.15', letterSpacing: '-0.48px', fontWeight: '300' }],
+        'display-lg': ['32px', { lineHeight: '1.1', letterSpacing: '-0.64px', fontWeight: '300' }],
+        'display-md': ['26px', { lineHeight: '1.12', letterSpacing: '-0.26px', fontWeight: '300' }],
+        'heading-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.22px', fontWeight: '300' }],
+        'heading-md': ['20px', { lineHeight: '1.4', letterSpacing: '-0.2px', fontWeight: '300' }],
+        'heading-sm': ['18px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-lg': ['16px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'body-tabular': ['14px', { lineHeight: '1.4', letterSpacing: '-0.42px', fontWeight: '300' }],
+        'button-md': ['16px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'button-sm': ['14px', { lineHeight: '1.0', letterSpacing: '0', fontWeight: '400' }],
+        'caption': ['13px', { lineHeight: '1.4', letterSpacing: '-0.39px', fontWeight: '400' }],
+        'micro': ['11px', { lineHeight: '1.4', letterSpacing: '0', fontWeight: '300' }],
+        'micro-cap': ['10px', { lineHeight: '1.15', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+    .tnum { font-feature-settings: "tnum"; }
+  </style>
+</head>
+<body class="min-h-[1024px] flex bg-canvas-soft text-ink font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Consistent Admin Sidebar Navigation -->
+  <aside id="admin-sidebar" class="hidden lg:flex w-64 shrink-0 bg-brand-dark-900 text-on-primary min-h-[1024px] flex-col justify-between p-xl border-r border-ink" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xxl">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-sm rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="20" cy="7" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="heading-md" class="font-heading text-heading-md text-on-primary">SkillPath</span>
+        </a>
+        <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">ADMIN</span>
+      </div>
+
+      <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+        </a>
+        <a href="../verify-professionals/VerifyProfessionals.html" aria-current="page" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md bg-primary text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Verify Professionals</span>
+        </a>
+        <a href="../manage-postings/ManagePostings.html" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Manage Postings</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#roles-rules" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Roles &amp; Rules</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html#audit-log" class="flex items-center gap-md px-md py-sm min-h-10 rounded-md text-primary-bg-subdued-hover hover:bg-ink hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Audit Log</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-xl border-t border-ink flex flex-col gap-md">
+      <div class="flex items-center gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-pill bg-primary text-on-primary font-button text-button-sm shrink-0">MN</span>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Meera Nair</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary-bg-subdued-hover">Platform Admin</span>
+        </div>
+      </div>
+      <a href="../login/Login.html" class="inline-flex items-center gap-sm text-primary-bg-subdued-hover hover:text-on-primary font-caption text-caption transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="caption">Log out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="sticky top-0 z-30 bg-canvas border-b border-hairline px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <button type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink hover:bg-canvas-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex flex-col">
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute">Admin Queue · Verify Account &amp; Each Requested Capability</span>
+          <h1 data-design-text-token="heading-md" class="font-heading text-heading-md text-ink">Verify Professionals</h1>
+        </div>
+      </div>
+
+      <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs tnum tabular-nums">4 PENDING</span>
+    </header>
+
+    <main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-lg">
+      <!-- Pending Professional Card 1 -->
+      <article class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+        <div class="flex flex-wrap items-start justify-between gap-md">
+          <div class="flex flex-col gap-xxs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Vikram Mehta</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">COMPANY EMAIL VERIFIED</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Engineering Lead · CloudNest · vikram@cloudnest.io</p>
+            <a href="#" data-design-text-token="caption" class="font-caption text-caption text-primary hover:text-primary-deep">https://linkedin.com/in/vikram-mehta</a>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">Requested 13 Dec 2026</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary bg-canvas-soft rounded-md p-md">
+          &#34;Looking to hire 2 Django backend interns from tier-3 colleges and contribute practice API tasks.&#34;
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-hairline">
+          <div class="flex flex-wrap items-center gap-md">
+            <label class="inline-flex items-center gap-xs cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-xs border-hairline-input text-primary">
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink">Approve Hiring</span>
+            </label>
+            <label class="inline-flex items-center gap-xs cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-xs border-hairline-input text-primary">
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink">Approve Task Posting</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center justify-center bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">
+              <span data-design-text-token="button-sm">Reject with reason</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors cursor-pointer">
+              <span data-design-text-token="button-sm">Approve selected</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pending Professional Card 2 (Free Email Flagged) -->
+      <article class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+        <div class="flex flex-wrap items-start justify-between gap-md">
+          <div class="flex flex-col gap-xxs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 data-design-text-token="heading-lg" class="font-heading text-heading-lg text-ink">Neha Kapoor</h2>
+              <span data-design-text-token="micro-cap" class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">FREE EMAIL DOMAIN</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-secondary">Talent Partner · ScaleGrid · neha.kapoor.hr@gmail.com</p>
+            <a href="#" data-design-text-token="caption" class="font-caption text-caption text-primary hover:text-primary-deep">https://linkedin.com/in/neha-kapoor-hr</a>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-ink-mute tnum tabular-nums">Requested 14 Dec 2026</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-hairline">
+          <div class="flex flex-wrap items-center gap-md">
+            <label class="inline-flex items-center gap-xs cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-xs border-hairline-input text-primary">
+              <span data-design-text-token="caption" class="font-caption text-caption text-ink">Approve Hiring</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center justify-center bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">
+              <span data-design-text-token="button-sm">Reject with reason</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors cursor-pointer">
+              <span data-design-text-token="button-sm">Approve selected</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div id="verify-empty" class="hidden bg-canvas border border-hairline rounded-lg p-xxl text-center flex-col items-center gap-sm">
+        <p data-design-text-token="heading-sm" class="font-heading text-heading-sm text-ink">All pending professionals reviewed</p>
+        <p data-design-text-token="caption" class="font-caption text-caption text-ink-mute">New verification requests will appear here automatically.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('button[aria-label="Toggle navigation"]');
+      var sidebar = document.getElementById('admin-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      var pendingBadge = document.querySelector('header span[data-design-text-token="micro-cap"]');
+      var emptyBox = document.getElementById('verify-empty');
+      function updateCount() {
+        var remaining = document.querySelectorAll('main article').length;
+        if (pendingBadge) pendingBadge.textContent = remaining + ' PENDING';
+        if (emptyBox) {
+          emptyBox.classList.toggle('hidden', remaining > 0);
+          emptyBox.classList.toggle('flex', remaining === 0);
+        }
+      }
+
+      document.querySelectorAll('main article button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('article');
+          if (card) { card.remove(); updateCount(); }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

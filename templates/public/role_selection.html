@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Choose Your Role — SkillPath{% endblock %}
+
+{% block body_class %}min-h-screen flex flex-col bg-canvas-soft text-ink font-body antialiased{% endblock %}
+
+{% block body %}
+  {% include 'partials/public_header.html' %}
+
+  <main class="flex-1 relative flex items-center justify-center px-xl py-huge">
+    <div class="absolute inset-x-0 top-0 h-48 overflow-hidden pointer-events-none" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <defs>
+          <filter id="role-mesh-blur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="65"></feGaussianBlur>
+          </filter>
+        </defs>
+        <g filter="url(#role-mesh-blur)" opacity="0.35">
+          <ellipse cx="320" cy="40" rx="340" ry="120" fill="#f5e9d4"></ellipse>
+          <ellipse cx="740" cy="20" rx="320" ry="110" fill="#b9b9f9"></ellipse>
+          <ellipse cx="1120" cy="50" rx="300" ry="110" fill="#533afd" opacity="0.4"></ellipse>
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative w-full max-w-[760px] flex flex-col gap-xl">
+      <section class="bg-canvas text-ink border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08),0_2px_6px_rgba(0,55,112,0.04)] flex flex-col gap-xxl">
+        <div class="flex flex-col gap-xs text-center">
+          <span class="inline-flex self-center items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs mb-xs">ONBOARDING</span>
+          <h1 class="font-display text-display-lg text-ink text-balance">How do you want to use SkillPath?</h1>
+          <p class="font-body text-body-md text-ink-mute">Select one option to set up your workspace.</p>
+        </div>
+
+        <form method="post" action="{% url 'role_selection' %}" id="role-form" class="flex flex-col gap-xxl">
+          {% csrf_token %}
+          <input type="hidden" name="role" id="selected-role-input" value="{{ preselected_role|default:'' }}">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch" role="radiogroup" aria-label="Account role">
+            <button type="button" data-role-card="candidate" role="radio" aria-checked="false" class="h-full text-left bg-canvas border-2 border-hairline rounded-lg p-xxl flex flex-col gap-md hover:border-hairline-input transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center justify-between">
+                <span class="w-12 h-12 rounded-md bg-primary-bg-subdued-hover text-brand-dark-900 inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[26px]" aria-hidden="true">school</span>
+                </span>
+                <span data-role-check class="material-symbols-outlined text-[22px] text-primary opacity-0 transition-opacity" aria-hidden="true">check_circle</span>
+              </div>
+              <h2 class="font-heading text-heading-lg text-ink">I'm a Candidate</h2>
+              <p class="font-body text-body-md text-ink-secondary">I want to learn, prove skills, get jobs.</p>
+            </button>
+
+            <button type="button" data-role-card="professional" role="radio" aria-checked="false" class="h-full text-left bg-canvas border-2 border-hairline rounded-lg p-xxl flex flex-col gap-md hover:border-hairline-input transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center justify-between">
+                <span class="w-12 h-12 rounded-md bg-canvas-cream text-ink inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[26px]" aria-hidden="true">work</span>
+                </span>
+                <span data-role-check class="material-symbols-outlined text-[22px] text-primary opacity-0 transition-opacity" aria-hidden="true">check_circle</span>
+              </div>
+              <h2 class="font-heading text-heading-lg text-ink">I'm a Professional</h2>
+              <p class="font-body text-body-md text-ink-secondary">I want to post verified jobs.</p>
+            </button>
+          </div>
+
+          <div class="flex flex-col items-center gap-md">
+            <button type="submit" id="role-continue-btn" disabled class="w-full max-w-xs inline-flex items-center justify-center gap-sm bg-hairline text-ink-mute font-button text-button-md rounded-pill px-xl py-md min-h-11 transition-colors cursor-not-allowed">
+              <span>Continue</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <p class="font-caption text-caption text-ink-mute text-center">You can choose only once. Contact Admin to change.</p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  {% include 'partials/public_footer.html' %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var hiddenInput = document.getElementById('selected-role-input');
+    var cards = document.querySelectorAll('[data-role-card]');
+    var continueBtn = document.getElementById('role-continue-btn');
+
+    function selectRole(role) {
+      if (!role) return;
+      hiddenInput.value = role;
+      cards.forEach(function (c) {
+        var isSelected = c.getAttribute('data-role-card') === role;
+        c.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        c.classList.toggle('border-primary', isSelected);
+        c.classList.toggle('bg-canvas-soft', isSelected);
+        c.classList.toggle('border-hairline', !isSelected);
+        c.classList.toggle('bg-canvas', !isSelected);
+        var check = c.querySelector('[data-role-check]');
+        if (check) {
+          check.classList.toggle('opacity-100', isSelected);
+          check.classList.toggle('opacity-0', !isSelected);
+        }
+      });
+      if (continueBtn) {
+        continueBtn.disabled = false;
+        continueBtn.classList.remove('bg-hairline', 'text-ink-mute', 'cursor-not-allowed');
+        continueBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-deep', 'active:bg-primary-press', 'cursor-pointer');
+      }
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        selectRole(card.getAttribute('data-role-card'));
+      });
+    });
+
+    if (hiddenInput && hiddenInput.value) {
+      selectRole(hiddenInput.value);
+    }
+  })();
+</script>
+{% endblock %}

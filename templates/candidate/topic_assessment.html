@@ -1,0 +1,155 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}{{ topic.title }} Assessment — SkillPath{% endblock %}
+{% block header_subtitle %}Topic Assessment · Pass Mark {{ topic.pass_mark }}%{% endblock %}
+{% block header_title %}{{ topic.title }} Assessment{% endblock %}
+
+{% block header_actions %}
+  <span id="question-counter" class="font-caption text-caption text-ink-secondary tnum tabular-nums">Question 1 of {{ questions|length }}</span>
+  <span class="inline-flex items-center gap-xs bg-canvas-cream text-ink font-body text-body-tabular rounded-pill px-md py-xs tnum tabular-nums">
+    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+    <span id="assess-timer">{{ topic.duration_minutes }}:00</span>
+  </span>
+{% endblock %}
+
+{% block workspace_content %}
+<div class="w-full h-2 bg-canvas-soft overflow-hidden border-b border-hairline">
+  <div id="assessment-progress-bar" class="h-full bg-primary transition-all duration-300" style="width: 10%;"></div>
+</div>
+
+<form id="topic-assessment-form" method="post" action="{% url 'topic_assessment' slug=topic.slug %}" class="flex-1 p-xl lg:p-xxl max-w-[880px] w-full mx-auto flex flex-col justify-center">
+  {% csrf_token %}
+  <div id="hidden-topic-answers"></div>
+
+  <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-xl">
+    <div class="flex items-center justify-between gap-md pb-md border-b border-hairline">
+      <span id="question-badge" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs tnum tabular-nums">QUESTION 1 OF {{ questions|length }}</span>
+      <span class="font-caption text-caption text-ink-mute">Select one option</span>
+    </div>
+
+    <h2 id="question-text" class="font-heading text-heading-lg text-ink text-balance"></h2>
+
+    <div id="options-container" class="flex flex-col gap-md" role="radiogroup" aria-label="Answer options"></div>
+
+    <div class="pt-lg border-t border-hairline flex flex-wrap items-center justify-between gap-md">
+      <button type="button" id="prev-btn" disabled class="inline-flex items-center justify-center gap-xs bg-canvas text-ink-mute border border-hairline font-button text-button-sm rounded-pill px-xl py-sm min-h-10 transition-colors cursor-not-allowed">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Previous</span>
+      </button>
+
+      <div class="flex items-center gap-sm">
+        <button type="button" id="next-btn" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-xl py-sm min-h-10 hover:bg-primary-deep active:bg-primary-press transition-colors cursor-pointer">
+          <span>Next</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <button type="button" id="submit-btn" hidden class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-xl py-sm min-h-10 hover:bg-primary-deep active:bg-primary-press transition-colors cursor-pointer">
+          <span>Submit Assessment</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</form>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var questions = {{ questions_json|safe }};
+    if (!questions.length) return;
+
+    var currentIndex = 0;
+    var answers = {};
+    var letters = ['A', 'B', 'C', 'D'];
+
+    var counterEl = document.getElementById('question-counter');
+    var badgeEl = document.getElementById('question-badge');
+    var progressEl = document.getElementById('assessment-progress-bar');
+    var questionTextEl = document.getElementById('question-text');
+    var optionsContainer = document.getElementById('options-container');
+    var prevBtn = document.getElementById('prev-btn');
+    var nextBtn = document.getElementById('next-btn');
+    var submitBtn = document.getElementById('submit-btn');
+    var form = document.getElementById('topic-assessment-form');
+    var hiddenBox = document.getElementById('hidden-topic-answers');
+
+    function renderQuestion() {
+      var item = questions[currentIndex];
+      var num = currentIndex + 1;
+      var pct = (num / questions.length) * 100;
+
+      if (counterEl) counterEl.textContent = 'Question ' + num + ' of ' + questions.length;
+      if (badgeEl) badgeEl.textContent = 'QUESTION ' + num + ' OF ' + questions.length;
+      if (progressEl) progressEl.style.width = pct + '%';
+      if (questionTextEl) questionTextEl.textContent = item.prompt;
+
+      optionsContainer.innerHTML = '';
+      item.options.forEach(function (opt, idx) {
+        var isSelected = answers[item.id] === opt.key;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left flex items-center gap-md p-lg rounded-md border-2 transition-colors cursor-pointer ' +
+          (isSelected ? 'border-primary bg-canvas-soft' : 'border-hairline bg-canvas hover:border-hairline-input');
+
+        var badge = document.createElement('span');
+        badge.className = 'w-8 h-8 rounded-pill font-button text-button-sm inline-flex items-center justify-center shrink-0 ' +
+          (isSelected ? 'bg-primary text-on-primary' : 'bg-canvas-soft border border-hairline text-ink');
+        badge.textContent = letters[idx];
+
+        var label = document.createElement('span');
+        label.className = 'font-body text-body-md text-ink';
+        label.textContent = opt.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          answers[item.id] = opt.key;
+          renderQuestion();
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      prevBtn.className = currentIndex === 0
+        ? 'inline-flex items-center justify-center gap-xs bg-canvas text-ink-mute border border-hairline font-button text-button-sm rounded-pill px-xl py-sm min-h-10 transition-colors cursor-not-allowed'
+        : 'inline-flex items-center justify-center gap-xs bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-xl py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer';
+
+      var isLast = currentIndex === questions.length - 1;
+      nextBtn.hidden = isLast;
+      submitBtn.hidden = !isLast;
+    }
+
+    prevBtn.addEventListener('click', function () {
+      if (currentIndex > 0) { currentIndex -= 1; renderQuestion(); }
+    });
+    nextBtn.addEventListener('click', function () {
+      if (currentIndex < questions.length - 1) { currentIndex += 1; renderQuestion(); }
+    });
+    submitBtn.addEventListener('click', function () {
+      hiddenBox.innerHTML = '';
+      questions.forEach(function (q) {
+        if (answers[q.id]) {
+          var inp = document.createElement('input');
+          inp.type = 'hidden';
+          inp.name = 'q_' + q.id;
+          inp.value = answers[q.id];
+          hiddenBox.appendChild(inp);
+        }
+      });
+      form.submit();
+    });
+
+    var secs = {{ topic.duration_minutes }} * 60;
+    var timerEl = document.getElementById('assess-timer');
+    setInterval(function () {
+      if (secs > 0) secs -= 1;
+      var m = String(Math.floor(secs / 60)).padStart(2, '0');
+      var s = String(secs % 60).padStart(2, '0');
+      if (timerEl) timerEl.textContent = m + ':' + s;
+    }, 1000);
+
+    renderQuestion();
+  })();
+</script>
+{% endblock %}

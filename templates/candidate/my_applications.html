@@ -1,0 +1,194 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}My Applications — SkillPath{% endblock %}
+{% block header_subtitle %}{{ counts.all }} Active Application{{ counts.all|pluralize }} · 14-day Follow-up Tracking{% endblock %}
+{% block header_title %}My Applications{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'jobs_list' %}" class="inline-flex items-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+    <span>Browse jobs</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+  <!-- Applications Table -->
+  <section class="lg:col-span-8 bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden flex flex-col">
+    <div class="p-xl border-b border-hairline flex flex-col gap-md">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <h2 class="font-heading text-heading-lg text-ink">Application Tracker</h2>
+        <span class="font-caption text-caption text-ink-mute">Click any row to inspect its status history</span>
+      </div>
+      <div role="tablist" aria-label="Filter applications by status" class="flex flex-wrap items-center gap-xs">
+        <button type="button" role="tab" aria-selected="true" data-app-tab="all" class="bg-primary text-on-primary font-button text-button-sm rounded-pill px-md py-xs min-h-10 transition-colors cursor-pointer">All ({{ counts.all }})</button>
+        <button type="button" role="tab" aria-selected="false" data-app-tab="applied" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Applied ({{ counts.applied }})</button>
+        <button type="button" role="tab" aria-selected="false" data-app-tab="shortlisted" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Shortlisted ({{ counts.shortlisted }})</button>
+        <button type="button" role="tab" aria-selected="false" data-app-tab="interview" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Interview ({{ counts.interview }})</button>
+        <button type="button" role="tab" aria-selected="false" data-app-tab="offered" class="bg-canvas-soft text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-md py-xs min-h-10 hover:bg-canvas transition-colors cursor-pointer">Offers ({{ counts.offered }})</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-hairline bg-canvas-soft">
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Role &amp; Company</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Applied</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Status</th>
+            <th class="px-lg py-md font-caption text-caption text-ink-secondary">Action</th>
+          </tr>
+        </thead>
+        <tbody id="apps-tbody" class="divide-y divide-hairline">
+          {% for item in apps_data %}
+            <tr data-status="{% if item.app.status == 'interview_completed' %}interview{% else %}{{ item.app.status }}{% endif %}" data-role="{{ item.app.job.title }}" data-company="{{ item.app.job.company_name }} · {% if item.app.is_external %}External Application{% else %}Internal Application{% endif %}" data-history='{{ item.history_json|escapejs }}' class="{% if forloop.first %}bg-canvas-soft{% endif %} cursor-pointer hover:bg-canvas-soft/80 transition-colors">
+              <td class="px-lg py-md">
+                <div class="flex flex-col gap-xxs">
+                  <span class="font-body text-body-md text-ink">{{ item.app.job.title }}</span>
+                  <span class="font-caption text-caption text-ink-secondary">{{ item.app.job.company_name }} · {% if item.app.is_external %}External{% else %}SkillPath{% endif %} · {{ item.app.match_score }}% match</span>
+                </div>
+              </td>
+              <td class="px-lg py-md font-body text-body-tabular text-ink-secondary tnum tabular-nums">{{ item.app.applied_at|date:"d M Y" }}</td>
+              <td class="px-lg py-md">
+                <span data-status-pill class="inline-flex items-center {% if item.app.status == 'applied' %}bg-canvas-cream text-ink{% else %}bg-primary-bg-subdued-hover text-brand-dark-900{% endif %} font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">{{ item.app.get_status_display }}</span>
+              </td>
+              <td class="px-lg py-md">
+                {% if item.app.is_external %}
+                  <select data-external-status="{{ item.app.id }}" aria-label="Update external status" class="min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-sm py-xs font-caption text-caption">
+                    <option value="applied" {% if item.app.status == 'applied' %}selected{% endif %}>Applied</option>
+                    <option value="shortlisted" {% if item.app.status == 'shortlisted' %}selected{% endif %}>Shortlisted</option>
+                    <option value="interview" {% if item.app.status == 'interview' %}selected{% endif %}>Interview</option>
+                    <option value="no_response" {% if item.app.status == 'no_response' %}selected{% endif %}>No Response</option>
+                  </select>
+                {% else %}
+                  <form method="post" action="{% url 'withdraw_application' app_id=item.app.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="font-button text-button-sm text-primary hover:text-primary-deep cursor-pointer">Withdraw</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div id="apps-empty" class="{% if apps_data %}hidden{% else %}flex{% endif %} p-xxl text-center flex-col items-center gap-sm">
+      <p class="font-heading text-heading-sm text-ink">No applications in this status</p>
+      <p class="font-caption text-caption text-ink-mute">Switch tabs or browse Ready-to-Apply roles to submit a new application.</p>
+    </div>
+  </section>
+
+  <!-- Status History Timeline -->
+  <aside class="lg:col-span-4 bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+    {% if first_app %}
+      <div class="flex flex-col gap-xxs pb-md border-b border-hairline">
+        <span class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs mb-xs">STATUS HISTORY</span>
+        <h3 id="history-role" class="font-heading text-heading-md text-ink">{{ first_app.job.title }}</h3>
+        <p id="history-company" class="font-caption text-caption text-ink-mute">{{ first_app.job.company_name }} · {% if first_app.is_external %}External Application{% else %}Internal Application{% endif %}</p>
+      </div>
+
+      <ol id="history-list" class="flex flex-col gap-lg">
+        {% for ev in first_app.history.all %}
+          <li class="flex items-start gap-md">
+            <span class="w-2.5 h-2.5 rounded-pill {% if forloop.first %}bg-primary{% else %}bg-primary-bg-subdued-hover{% endif %} mt-1.5 shrink-0"></span>
+            <div class="flex flex-col gap-xxs">
+              <span class="font-body text-body-md text-ink">{{ ev.title }}</span>
+              <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ ev.created_at|date:"d M Y" }}{% if ev.detail %} · {{ ev.detail }}{% endif %}</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="font-body text-body-md text-ink-mute">Select an application to view its timeline.</p>
+    {% endif %}
+  </aside>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('[data-app-tab]');
+    var rows = document.querySelectorAll('#apps-tbody tr');
+    var emptyBox = document.getElementById('apps-empty');
+    var historyRole = document.getElementById('history-role');
+    var historyCompany = document.getElementById('history-company');
+    var historyList = document.getElementById('history-list');
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('data-app-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('bg-primary', active);
+          t.classList.toggle('text-on-primary', active);
+          t.classList.toggle('bg-canvas-soft', !active);
+          t.classList.toggle('text-ink-secondary', !active);
+          t.classList.toggle('border', !active);
+          t.classList.toggle('border-hairline', !active);
+        });
+        var shown = 0;
+        rows.forEach(function (row) {
+          var match = target === 'all' || row.getAttribute('data-status') === target;
+          row.classList.toggle('hidden', !match);
+          if (match) shown += 1;
+        });
+        emptyBox.classList.toggle('hidden', shown > 0);
+        emptyBox.classList.toggle('flex', shown === 0);
+      });
+    });
+
+    rows.forEach(function (row) {
+      row.addEventListener('click', function (e) {
+        if (e.target.closest('button, select, form')) return;
+        rows.forEach(function (r) { r.classList.remove('bg-canvas-soft'); });
+        row.classList.add('bg-canvas-soft');
+        if (historyRole) historyRole.textContent = row.getAttribute('data-role') || '';
+        if (historyCompany) historyCompany.textContent = row.getAttribute('data-company') || '';
+        if (historyList) {
+          try {
+            var events = JSON.parse(row.getAttribute('data-history') || '[]');
+            historyList.innerHTML = '';
+            events.forEach(function (ev, idx) {
+              var li = document.createElement('li');
+              li.className = 'flex items-start gap-md';
+              li.innerHTML = '<span class="w-2.5 h-2.5 rounded-pill ' + (idx === 0 ? 'bg-primary' : 'bg-primary-bg-subdued-hover') + ' mt-1.5 shrink-0"></span><div class="flex flex-col gap-xxs"><span class="font-body text-body-md text-ink"></span><span class="font-caption text-caption text-ink-mute tnum tabular-nums"></span></div>';
+              li.querySelector('div span:first-child').textContent = ev.title;
+              li.querySelector('div span:last-child').textContent = ev.date + (ev.detail ? ' · ' + ev.detail : '');
+              historyList.appendChild(li);
+            });
+          } catch (err) {}
+        }
+      });
+    });
+
+    document.querySelectorAll('select[data-external-status]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var id = sel.getAttribute('data-external-status');
+        fetch('/api/applications/' + id + '/external-status/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': window.SkillPath.getCsrfToken()
+          },
+          body: JSON.stringify({ status: sel.value })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.ok) {
+            var row = sel.closest('tr');
+            if (row) {
+              row.setAttribute('data-status', data.status);
+              var pill = row.querySelector('[data-status-pill]');
+              if (pill) pill.textContent = data.label;
+            }
+            window.SkillPath.showToast('External application status updated');
+          }
+        });
+      });
+    });
+  })();
+</script>
+{% endblock %}

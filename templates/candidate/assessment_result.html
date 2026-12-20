@@ -1,0 +1,86 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Assessment Result — SkillPath{% endblock %}
+{% block header_subtitle %}Assessment Summary{% endblock %}
+{% block header_title %}{{ topic.title }} Assessment Result{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'roadmap' %}" class="inline-flex items-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+    <span>Back to roadmap</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[780px] w-full mx-auto flex flex-col justify-center">
+  <section class="bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col items-center text-center gap-xl">
+    <!-- Large Score Circle -->
+    <div class="w-36 h-36 rounded-pill border-8 {% if attempt.passed %}border-primary{% else %}border-ruby{% endif %} bg-canvas-soft flex flex-col items-center justify-center gap-xxs">
+      <span class="font-display text-display-lg text-ink tnum tabular-nums">{{ attempt.score }}%</span>
+      <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ attempt.correct_count }} / {{ attempt.total_count }} correct</span>
+    </div>
+
+    <!-- Status Badge -->
+    <div class="flex flex-col items-center gap-sm">
+      {% if attempt.passed %}
+        <span class="inline-flex items-center gap-xs font-heading text-heading-md rounded-pill px-lg py-xs" style="background-color: #dcfce7; color: #15803d;">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span>Passed</span>
+        </span>
+        <p class="font-body text-body-md text-ink-secondary">Verified Skill recorded! Job Match Scores and Roadmap progress updated.</p>
+      {% else %}
+        <span class="inline-flex items-center gap-xs font-heading text-heading-md rounded-pill px-lg py-xs" style="background-color: #ffe4e6; color: #ea2261;">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+          <span>Not Passed</span>
+        </span>
+        <p class="font-body text-body-md text-ink-secondary">Pass mark is {{ topic.pass_mark }}%. Review the missed subtopics below and try again.</p>
+      {% endif %}
+    </div>
+
+    <!-- What to Revise Section -->
+    {% if attempt.missed_subtopics %}
+      <div class="w-full text-left bg-canvas-soft border border-hairline rounded-lg p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-heading text-heading-sm text-ink">What to Revise</h2>
+          <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ attempt.missed_subtopics|length }} subtopic{{ attempt.missed_subtopics|length|pluralize }} missed</span>
+        </div>
+
+        <ul class="flex flex-col gap-sm">
+          {% for sub in attempt.missed_subtopics %}
+            <li class="bg-canvas border border-hairline rounded-md p-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[18px] text-ruby" aria-hidden="true">menu_book</span>
+                <span class="font-body text-body-md text-ink">{{ sub }}</span>
+              </div>
+              <a href="{% url 'topic_page' slug=topic.slug %}" class="font-caption text-caption text-primary hover:text-primary-deep shrink-0">Review</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <!-- Action Buttons -->
+    <div class="w-full flex flex-wrap items-center justify-center gap-md pt-sm">
+      {% if attempt.passed and next_topic %}
+        <a href="{% url 'topic_page' slug=next_topic.slug %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xxl py-md min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+          <span>Unlock Next Topic ({{ next_topic.title }})</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      {% elif attempt.passed %}
+        <a href="{% url 'jobs_list' %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xxl py-md min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+          <span>Browse Ready-to-Apply Jobs</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      {% else %}
+        <a href="{% url 'topic_assessment' slug=topic.slug %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xxl py-md min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Retake Assessment</span>
+        </a>
+      {% endif %}
+
+      <a href="{% url 'roadmap' %}" class="inline-flex items-center justify-center bg-canvas text-primary border border-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-canvas-soft transition-colors">
+        <span>Back to Roadmap</span>
+      </a>
+    </div>
+  </section>
+</main>
+{% endblock %}

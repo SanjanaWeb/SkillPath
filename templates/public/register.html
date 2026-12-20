@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account — SkillPath{% endblock %}
+
+{% block body_class %}min-h-screen flex flex-col bg-canvas-soft text-ink font-body antialiased{% endblock %}
+
+{% block body %}
+  {% include 'partials/public_header.html' %}
+
+  <main class="flex-1 relative flex items-center justify-center px-xl py-huge">
+    <div class="absolute inset-x-0 top-0 h-48 overflow-hidden pointer-events-none" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <defs>
+          <filter id="reg-mesh-blur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="65"></feGaussianBlur>
+          </filter>
+        </defs>
+        <g filter="url(#reg-mesh-blur)" opacity="0.35">
+          <ellipse cx="320" cy="40" rx="340" ry="120" fill="#f5e9d4"></ellipse>
+          <ellipse cx="740" cy="20" rx="320" ry="110" fill="#b9b9f9"></ellipse>
+          <ellipse cx="1120" cy="50" rx="300" ry="110" fill="#533afd" opacity="0.4"></ellipse>
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative w-full max-w-[440px] flex flex-col gap-xl">
+      <section class="bg-canvas text-ink border border-hairline rounded-lg p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08),0_2px_6px_rgba(0,55,112,0.04)] flex flex-col gap-xl">
+        <div class="flex flex-col gap-xs text-center">
+          <h1 class="font-display text-display-lg text-ink">Create your account</h1>
+          <p class="font-body text-body-md text-ink-mute">Get started with SkillPath in under a minute.</p>
+        </div>
+
+        <div id="register-error" role="alert" {% if not error_message %}hidden{% endif %} class="bg-canvas-soft border border-ruby/40 text-ruby rounded-md px-md py-sm flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+          <span id="register-error-text" class="font-caption text-caption">{{ error_message|default:"Please enter a valid email and matching passwords." }}</span>
+        </div>
+
+        <form id="register-form" method="post" action="{% url 'register' %}" class="flex flex-col gap-lg" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="intent" value="{{ intent|default:'' }}">
+          <label class="flex flex-col gap-xs w-full">
+            <span class="font-caption text-caption text-ink-secondary">Email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-ink-mute absolute left-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="register-email" type="email" name="email" value="{{ email_value|default:'' }}" required autocomplete="email" placeholder="you@example.com" inputmode="email" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm pl-10 pr-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+            </div>
+          </label>
+
+          <div class="flex flex-col gap-xs w-full">
+            <label for="register-password" class="font-caption text-caption text-ink-secondary">Password</label>
+            <div class="relative flex items-center">
+              <input id="register-password" name="password" type="password" required autocomplete="new-password" placeholder="Create a password (min 6 chars)" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm pl-md pr-10 py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+              <button type="button" data-toggle-password="register-password" aria-label="Show password" aria-pressed="false" class="absolute right-xs inline-flex items-center justify-center w-8 h-8 rounded-pill text-ink-mute hover:text-ink hover:bg-canvas-soft transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs w-full">
+            <label for="register-confirm-password" class="font-caption text-caption text-ink-secondary">Confirm Password</label>
+            <div class="relative flex items-center">
+              <input id="register-confirm-password" name="confirm_password" type="password" required autocomplete="new-password" placeholder="Re-enter your password" class="w-full min-h-10 bg-canvas text-ink placeholder:text-ink-mute border border-hairline-input rounded-sm pl-md pr-10 py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+              <button type="button" data-toggle-password="register-confirm-password" aria-label="Show password" aria-pressed="false" class="absolute right-xs inline-flex items-center justify-center w-8 h-8 rounded-pill text-ink-mute hover:text-ink hover:bg-canvas-soft transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-md min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors cursor-pointer">
+            <span>Create Account</span>
+          </button>
+        </form>
+
+        <div class="pt-lg border-t border-hairline text-center">
+          <p class="font-caption text-caption text-ink-secondary">
+            Already have account?
+            <a href="{% url 'login' %}" class="text-primary hover:text-primary-deep transition-colors">Log in</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  {% include 'partials/public_footer.html' %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var registerForm = document.getElementById('register-form');
+    var registerError = document.getElementById('register-error');
+    var registerErrorText = document.getElementById('register-error-text');
+    if (registerForm) {
+      registerForm.addEventListener('submit', function (e) {
+        var email = (document.getElementById('register-email').value || '').trim();
+        var pass = (document.getElementById('register-password').value || '').trim();
+        var confirmPass = (document.getElementById('register-confirm-password').value || '').trim();
+        if (!email || email.indexOf('@') === -1) {
+          e.preventDefault();
+          if (registerErrorText) registerErrorText.textContent = 'Please enter a valid email address.';
+          if (registerError) registerError.hidden = false;
+          return;
+        }
+        if (!pass || pass.length < 6) {
+          e.preventDefault();
+          if (registerErrorText) registerErrorText.textContent = 'Password must be at least 6 characters.';
+          if (registerError) registerError.hidden = false;
+          return;
+        }
+        if (pass !== confirmPass) {
+          e.preventDefault();
+          if (registerErrorText) registerErrorText.textContent = 'Passwords do not match.';
+          if (registerError) registerError.hidden = false;
+        }
+      });
+    }
+  })();
+</script>
+{% endblock %}

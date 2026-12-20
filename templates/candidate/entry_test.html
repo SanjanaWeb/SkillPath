@@ -1,0 +1,241 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Entry Test — SkillPath{% endblock %}
+{% block header_subtitle %}Diagnostic Assessment · Python &amp; Fundamentals{% endblock %}
+{% block header_title %}Entry Test{% endblock %}
+
+{% block header_actions %}
+  <span id="entry-timer" class="inline-flex items-center gap-xs bg-canvas-cream text-ink font-body text-body-tabular rounded-pill px-md py-xs tnum tabular-nums">
+    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+    <span id="timer-display">25:00 remaining</span>
+  </span>
+  <button type="button" id="submit-entry-btn" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep active:bg-primary-press transition-colors cursor-pointer">
+    <span>Submit test</span>
+  </button>
+{% endblock %}
+
+{% block workspace_content %}
+<form id="entry-test-form" method="post" action="{% url 'entry_test' %}" class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+  {% csrf_token %}
+  <div id="hidden-answers"></div>
+
+  <!-- Question Canvas -->
+  <section class="lg:col-span-8 bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-xl">
+    <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-hairline">
+      <div class="flex items-center gap-sm">
+        <span id="q-section" class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">SECTION 1 · PYTHON CORE</span>
+        <span id="q-counter" class="font-caption text-caption text-ink-mute tnum tabular-nums">Question 1 of {{ questions|length }}</span>
+      </div>
+      <span id="autosave-status" class="font-caption text-caption text-ink-mute">Interactive mode · Answers saved</span>
+    </div>
+
+    <div class="flex flex-col gap-md">
+      <h2 id="q-prompt" class="font-heading text-heading-lg text-ink text-balance"></h2>
+      <pre id="q-code-wrap" hidden class="bg-brand-dark-900 text-on-primary rounded-md p-lg font-body text-body-tabular overflow-x-auto"><code id="q-code"></code></pre>
+    </div>
+
+    <fieldset id="q-options" class="flex flex-col gap-sm">
+      <legend class="sr-only">Choose one answer</legend>
+    </fieldset>
+
+    <div class="pt-lg border-t border-hairline flex flex-wrap items-center justify-between gap-md">
+      <button type="button" id="mark-review-btn" class="inline-flex items-center justify-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+        <span id="mark-review-label">Mark for review</span>
+      </button>
+
+      <div class="flex items-center gap-sm">
+        <button type="button" id="prev-q-btn" class="inline-flex items-center justify-center bg-canvas text-ink-secondary border border-hairline font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors cursor-pointer">
+          <span>Previous</span>
+        </button>
+        <button type="button" id="next-q-btn" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors cursor-pointer">
+          <span>Next question</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Question Palette & Rules -->
+  <aside class="lg:col-span-4 flex flex-col gap-lg">
+    <article class="bg-canvas border border-hairline rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-heading text-heading-sm text-ink">Question Palette</h2>
+        <span id="answered-count" class="font-caption text-caption text-ink-mute tnum tabular-nums">0 answered</span>
+      </div>
+
+      <div id="palette-grid" class="grid grid-cols-5 gap-sm"></div>
+
+      <div class="flex flex-col gap-xs pt-md border-t border-hairline">
+        <div class="flex items-center gap-sm">
+          <span class="w-3 h-3 rounded-xs bg-primary-bg-subdued-hover"></span>
+          <span class="font-caption text-caption text-ink-mute">Answered</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="w-3 h-3 rounded-xs bg-canvas-cream"></span>
+          <span class="font-caption text-caption text-ink-mute">Marked for review</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="w-3 h-3 rounded-xs bg-canvas-soft border border-hairline"></span>
+          <span class="font-caption text-caption text-ink-mute">Unanswered</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="bg-canvas-cream rounded-lg p-xl flex flex-col gap-xs">
+      <h3 class="font-heading text-heading-sm text-ink">Retake &amp; Outcome Rules</h3>
+      <p class="font-caption text-caption text-ink-secondary tnum tabular-nums">Your score across Python and Computer Fundamentals unlocks matching roles immediately. {% if profile.entry_test_score is not None %}Current score: {{ profile.entry_test_score }}%.{% endif %}</p>
+    </article>
+  </aside>
+</form>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    var questions = {{ questions_json|safe }};
+    if (!questions.length) return;
+
+    var currentIdx = 0;
+    var answers = {};
+    var marked = {};
+
+    var sectionEl = document.getElementById('q-section');
+    var counterEl = document.getElementById('q-counter');
+    var promptEl = document.getElementById('q-prompt');
+    var codeWrap = document.getElementById('q-code-wrap');
+    var codeEl = document.getElementById('q-code');
+    var optionsEl = document.getElementById('q-options');
+    var paletteEl = document.getElementById('palette-grid');
+    var answeredEl = document.getElementById('answered-count');
+    var prevBtn = document.getElementById('prev-q-btn');
+    var nextBtn = document.getElementById('next-q-btn');
+    var markBtn = document.getElementById('mark-review-btn');
+    var markLabel = document.getElementById('mark-review-label');
+    var submitBtn = document.getElementById('submit-entry-btn');
+    var form = document.getElementById('entry-test-form');
+    var hiddenAnswers = document.getElementById('hidden-answers');
+
+    function renderPalette() {
+      paletteEl.innerHTML = '';
+      var ansCount = Object.keys(answers).length;
+      answeredEl.textContent = ansCount + ' answered';
+
+      questions.forEach(function (q, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(idx + 1);
+        var cls = 'h-10 rounded-md font-body text-body-tabular tnum tabular-nums cursor-pointer ';
+        if (idx === currentIdx) {
+          cls += 'bg-primary text-on-primary';
+        } else if (marked[q.id]) {
+          cls += 'bg-canvas-cream text-ink';
+        } else if (answers[q.id]) {
+          cls += 'bg-primary-bg-subdued-hover text-brand-dark-900';
+        } else {
+          cls += 'bg-canvas-soft border border-hairline text-ink-secondary';
+        }
+        btn.className = cls;
+        btn.addEventListener('click', function () {
+          currentIdx = idx;
+          render();
+        });
+        paletteEl.appendChild(btn);
+      });
+    }
+
+    function render() {
+      var q = questions[currentIdx];
+      sectionEl.textContent = 'SECTION · ' + q.section;
+      counterEl.textContent = 'Question ' + (currentIdx + 1) + ' of ' + questions.length;
+      promptEl.textContent = q.prompt;
+
+      if (q.code) {
+        codeWrap.hidden = false;
+        codeEl.textContent = q.code;
+      } else {
+        codeWrap.hidden = true;
+      }
+
+      markLabel.textContent = marked[q.id] ? 'Unmark review' : 'Mark for review';
+
+      optionsEl.innerHTML = '';
+      q.options.forEach(function (opt) {
+        var selected = answers[q.id] === opt.key;
+        var label = document.createElement('label');
+        label.className = 'flex items-center gap-md p-md rounded-md border cursor-pointer transition-colors ' +
+          (selected ? 'border-primary bg-canvas-soft' : 'border-hairline hover:border-hairline-input bg-canvas');
+
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'active_q';
+        input.value = opt.key;
+        input.checked = selected;
+        input.className = 'w-4 h-4 text-primary border-hairline-input focus:ring-primary/25';
+        input.addEventListener('change', function () {
+          answers[q.id] = opt.key;
+          render();
+        });
+
+        var span = document.createElement('span');
+        span.className = 'font-body text-body-md text-ink';
+        span.textContent = opt.text;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        optionsEl.appendChild(label);
+      });
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.textContent = currentIdx === questions.length - 1 ? 'Finish & Review' : 'Next question';
+      renderPalette();
+    }
+
+    prevBtn.addEventListener('click', function () {
+      if (currentIdx > 0) { currentIdx -= 1; render(); }
+    });
+    nextBtn.addEventListener('click', function () {
+      if (currentIdx < questions.length - 1) {
+        currentIdx += 1;
+        render();
+      } else {
+        submitForm();
+      }
+    });
+    markBtn.addEventListener('click', function () {
+      var q = questions[currentIdx];
+      marked[q.id] = !marked[q.id];
+      renderPalette();
+      markLabel.textContent = marked[q.id] ? 'Unmark review' : 'Mark for review';
+    });
+
+    function submitForm() {
+      hiddenAnswers.innerHTML = '';
+      questions.forEach(function (q) {
+        if (answers[q.id]) {
+          var inp = document.createElement('input');
+          inp.type = 'hidden';
+          inp.name = 'q_' + q.id;
+          inp.value = answers[q.id];
+          hiddenAnswers.appendChild(inp);
+        }
+      });
+      form.submit();
+    }
+
+    submitBtn.addEventListener('click', submitForm);
+
+    // 25-minute countdown
+    var secondsLeft = 25 * 60;
+    var timerEl = document.getElementById('timer-display');
+    setInterval(function () {
+      if (secondsLeft > 0) secondsLeft -= 1;
+      var m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      var s = String(secondsLeft % 60).padStart(2, '0');
+      if (timerEl) timerEl.textContent = m + ':' + s + ' remaining';
+    }, 1000);
+
+    render();
+  })();
+</script>
+{% endblock %}

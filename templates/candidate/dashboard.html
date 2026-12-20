@@ -1,0 +1,181 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Candidate Dashboard — SkillPath{% endblock %}
+{% block header_subtitle %}Candidate Workspace{% endblock %}
+{% block header_title %}Dashboard{% endblock %}
+
+{% block header_actions %}
+  {% if role %}
+    <span class="hidden sm:inline-flex items-center gap-xs bg-canvas-soft border border-hairline text-ink-secondary font-caption text-caption rounded-pill px-md py-xs">
+      Target: {{ role.title }}
+    </span>
+  {% endif %}
+  <a href="{% url 'my_applications' %}" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-pill text-ink-secondary hover:bg-canvas-soft transition-colors">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+    <span class="absolute top-1 right-1 inline-flex items-center justify-center w-4 h-4 rounded-pill bg-brand-dark-900 text-on-primary font-micro text-micro-cap tnum tabular-nums">{{ recent_apps|length }}</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+
+  <!-- Welcome + Next Recommended Step Banner -->
+  <section class="bg-brand-dark-900 text-on-primary rounded-xl p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+    <div class="lg:col-span-8 flex flex-col gap-sm">
+      <span class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">NEXT RECOMMENDED STEP</span>
+      {% if profile.entry_test_score is None %}
+        <h2 class="font-display text-display-md text-on-primary text-balance">Welcome, {{ profile.display_name }}. Take your Entry Test to unlock role tracks.</h2>
+        <p class="font-body text-body-md text-primary-bg-subdued-hover max-w-prose">Complete the diagnostic assessment to benchmark your baseline Python &amp; fundamentals score.</p>
+      {% elif next_topic %}
+        <h2 class="font-display text-display-md text-on-primary text-balance">Welcome back, {{ profile.display_name }}. Complete {{ next_topic.title }}.</h2>
+        <p class="font-body text-body-md text-primary-bg-subdued-hover max-w-prose">Clearing this topic brings you to {{ cleared_count|add:1 }} of {{ total_topics }} topics and increases your Ready-to-Apply job matches.</p>
+      {% else %}
+        <h2 class="font-display text-display-md text-on-primary text-balance">All roadmap topics cleared! Browse your Ready-to-Apply roles.</h2>
+        <p class="font-body text-body-md text-primary-bg-subdued-hover max-w-prose">You have {{ verified_skills|length }} verified skills ready for employer review.</p>
+      {% endif %}
+    </div>
+    <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-md">
+      {% if profile.entry_test_score is None %}
+        <a href="{% url 'entry_test' %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+          <span>Start Entry Test</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      {% elif next_topic %}
+        <a href="{% url 'topic_page' slug=next_topic.slug %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+          <span>Continue topic</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      {% else %}
+        <a href="{% url 'jobs_list' %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep active:bg-primary-press transition-colors">
+          <span>Browse Jobs</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Learning Progress & Readiness Overview -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+    <a href="{% url 'entry_test' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <div class="flex items-center justify-between">
+        <span class="font-caption text-caption text-ink-mute">Entry Test Status</span>
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">quiz</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        {% if profile.entry_test_score is not None %}
+          <span class="font-display text-display-md text-ink tnum tabular-nums">{{ profile.entry_test_score }}%</span>
+          <span class="font-caption text-caption text-ink-secondary">Completed · {{ open_roles_count }} roles opened</span>
+        {% else %}
+          <span class="font-display text-display-md text-ink">Pending</span>
+          <span class="font-caption text-caption text-ink-secondary">Take diagnostic test</span>
+        {% endif %}
+      </div>
+    </a>
+
+    <a href="{% url 'roadmap' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <div class="flex items-center justify-between">
+        <span class="font-caption text-caption text-ink-mute">Roadmap Progress</span>
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">route</span>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-baseline justify-between">
+          <span class="font-display text-display-md text-ink tnum tabular-nums">{{ cleared_count }} / {{ total_topics }}</span>
+          <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ roadmap_pct }}%</span>
+        </div>
+        <div class="w-full h-2 rounded-pill bg-canvas-soft overflow-hidden">
+          <div class="h-2 rounded-pill bg-primary" style="width: {{ roadmap_pct }}%;"></div>
+        </div>
+      </div>
+    </a>
+
+    <a href="#verified-skills" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <div class="flex items-center justify-between">
+        <span class="font-caption text-caption text-ink-mute">Verified Skills</span>
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">verified</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ verified_skills|length }} skills</span>
+        <span class="font-caption text-caption text-ink-secondary">Linked to passed attempts</span>
+      </div>
+    </a>
+
+    <a href="{% url 'jobs_list' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <div class="flex items-center justify-between">
+        <span class="font-caption text-caption text-ink-mute">Ready to Apply</span>
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">business_center</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ ready_count }} jobs</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ almost_count }} Almost There · {{ not_yet_count }} Not Yet</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Two-Column Core: Verified Skills + Placement Funnel -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+    <!-- Verified Skills Panel -->
+    <article id="verified-skills" class="lg:col-span-7 h-full bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xxs">
+          <h2 class="font-heading text-heading-lg text-ink">Verified Skills</h2>
+          <p class="font-caption text-caption text-ink-mute">Earned strictly through passed topic assessments (70% pass mark)</p>
+        </div>
+        <a href="{% url 'roadmap' %}" class="font-button text-button-sm text-primary hover:text-primary-deep transition-colors">View roadmap</a>
+      </div>
+
+      {% if verified_skills %}
+        <div class="flex flex-col divide-y divide-hairline">
+          {% for vs in verified_skills %}
+            <div class="py-md flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xxs">
+                <a href="{% url 'topic_page' slug=vs.topic.slug %}" class="font-body text-body-md text-ink hover:text-primary transition-colors">{{ vs.skill_name }}</a>
+                <span class="font-caption text-caption text-ink-mute">Verified {{ vs.verified_at|date:"d M Y" }}</span>
+              </div>
+              <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-body text-body-tabular rounded-pill px-md py-xs tnum tabular-nums">{{ vs.best_score }}% Passed</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="bg-canvas-soft border border-hairline rounded-md p-xl text-center flex flex-col items-center gap-sm">
+          <p class="font-body text-body-md text-ink-secondary">No verified skills yet. Pass your first topic assessment to earn verified proof.</p>
+          <a href="{% url 'roadmap' %}" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">Open Roadmap</a>
+        </div>
+      {% endif %}
+    </article>
+
+    <!-- Active Applications & Job Funnel -->
+    <article class="lg:col-span-5 h-full bg-canvas border border-hairline rounded-lg p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xxs">
+            <h2 class="font-heading text-heading-lg text-ink">Application Funnel</h2>
+            <p class="font-caption text-caption text-ink-mute">Live tracking across your applications</p>
+          </div>
+          <a href="{% url 'my_applications' %}" class="font-button text-button-sm text-primary hover:text-primary-deep">View all</a>
+        </div>
+
+        {% if recent_apps %}
+          <div class="flex flex-col divide-y divide-hairline">
+            {% for app in recent_apps %}
+              <div class="py-md flex items-center justify-between gap-md">
+                <div class="flex flex-col gap-xxs min-w-0">
+                  <span class="font-body text-body-md text-ink truncate">{{ app.job.title }}</span>
+                  <span class="font-caption text-caption text-ink-mute truncate">{{ app.job.company_name }} · {{ app.match_score }}% match</span>
+                </div>
+                <span class="inline-flex items-center bg-canvas-cream text-ink font-micro text-micro-cap uppercase rounded-pill px-sm py-xs shrink-0">{{ app.get_status_display }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="font-body text-body-md text-ink-mute">You haven't applied to any openings yet.</p>
+        {% endif %}
+      </div>
+
+      <a href="{% url 'jobs_list' %}" class="w-full inline-flex items-center justify-center gap-xs bg-canvas text-primary border border-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-canvas-soft transition-colors">
+        <span>Explore {{ ready_count }} Ready-to-Apply Jobs</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </article>
+  </section>
+</main>
+{% endblock %}

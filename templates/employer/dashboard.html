@@ -1,0 +1,91 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Professional Dashboard — SkillPath{% endblock %}
+{% block header_subtitle %}Industry Professional Workspace · Approved: Hiring{% endblock %}
+{% block header_title %}Professional Dashboard{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'post_job_new' %}" class="inline-flex items-center gap-xs bg-primary text-on-primary font-button text-button-sm rounded-pill px-lg py-sm min-h-10 hover:bg-primary-deep transition-colors">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+    <span>Post new job</span>
+  </a>
+{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+
+  <!-- Verification & Capability Banner -->
+  <section class="bg-brand-dark-900 text-on-primary rounded-xl p-xxl shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col md:flex-row md:items-center justify-between gap-lg">
+    <div class="flex flex-col gap-xs">
+      <span class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">HIRING CAPABILITY ACTIVE</span>
+      <h2 class="font-display text-display-md text-on-primary">Welcome back, {{ profile.display_name }}. {{ waiting_action }} applicant{{ waiting_action|pluralize }} waiting for review.</h2>
+      <p class="font-body text-body-md text-primary-bg-subdued-hover">Every applicant's skills are verified through SkillPath assessments before they appear in your pipeline.</p>
+    </div>
+    <a href="{% url 'applicants_list' %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-lg py-sm min-h-11 hover:bg-primary-deep transition-colors shrink-0">
+      <span>Review applicants</span>
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+    </a>
+  </section>
+
+  <!-- Hiring KPIs -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+    <a href="{% url 'my_postings' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Published Postings</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ published_count }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ pending_count }} pending admin approval</span>
+      </div>
+    </a>
+
+    <a href="{% url 'applicants_list' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Total Applicants</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ total_applicants }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ ready_applicants }} high skill match</span>
+      </div>
+    </a>
+
+    <a href="{% url 'applicants_list' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Shortlisted</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ shortlisted_count }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">{{ waiting_action }} waiting for action</span>
+      </div>
+    </a>
+
+    <a href="{% url 'applicants_list' %}" class="h-full bg-canvas border border-hairline hover:border-primary rounded-lg p-xl shadow-[0_1px_3px_rgba(0,55,112,0.08)] hover:shadow-[0_8px_24px_rgba(0,55,112,0.08)] flex flex-col justify-between gap-md transition-all">
+      <span class="font-caption text-caption text-ink-mute">Interviews Scheduled</span>
+      <div class="flex flex-col gap-xs">
+        <span class="font-display text-display-md text-ink tnum tabular-nums">{{ interviews_count }}</span>
+        <span class="font-caption text-caption text-ink-secondary tnum tabular-nums">
+          {% if next_interview %}Next: {{ next_interview.interview_date|date:"d M Y" }}{% else %}None upcoming{% endif %}
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Active Postings Snapshot -->
+  <section class="bg-canvas border border-hairline rounded-lg shadow-[0_1px_3px_rgba(0,55,112,0.08)] overflow-hidden flex flex-col">
+    <div class="p-xl border-b border-hairline flex items-center justify-between gap-md">
+      <h2 class="font-heading text-heading-lg text-ink">Active Postings</h2>
+      <a href="{% url 'my_postings' %}" class="font-button text-button-sm text-primary hover:text-primary-deep">Manage all postings</a>
+    </div>
+    <div class="divide-y divide-hairline">
+      {% for job in active_postings %}
+        <div class="p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div class="flex flex-col gap-xxs">
+            <span class="font-heading text-heading-sm text-ink">{{ job.title }}</span>
+            <span class="font-caption text-caption text-ink-mute tnum tabular-nums">{{ job.location }} · {{ job.get_work_mode_display }} · {{ job.app_count }} applicant{{ job.app_count|pluralize }}{% if job.deadline %} · Deadline {{ job.deadline|date:"d M Y" }}{% endif %}</span>
+          </div>
+          <div class="flex items-center gap-md">
+            <span class="inline-flex items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">PUBLISHED</span>
+            <a href="{% url 'job_applicants' job_id=job.id %}" class="font-button text-button-sm text-primary hover:text-primary-deep">View applicants</a>
+          </div>
+        </div>
+      {% empty %}
+        <div class="p-xxl text-center font-body text-body-md text-ink-mute">No published postings yet. Post your first verified role!</div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
