@@ -1,6 +1,10 @@
 import json
 from django.contrib import messages
+from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.dateparse import parse_date
@@ -42,6 +46,92 @@ def _require_admin(request):
 
 
 # --- Professional (Employer) Views ---
+
+@login_required
+def professional_profile(request):
+    ensure_seeded()
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    if profile.role == 'candidate':
+        return redirect('candidate_dashboard')
+    if profile.role == 'admin':
+        return redirect('admin_dashboard')
+    if profile.role != 'professional':
+        return redirect('role_selection')
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        if action == 'profile':
+            full_name = (request.POST.get('full_name') or '').strip()
+            job_title = (request.POST.get('job_title') or '').strip()
+            company_name = (request.POST.get('company_name') or '').strip()
+            company_website = (request.POST.get('company_website') or '').strip()
+            linkedin_url = (request.POST.get('linkedin_url') or '').strip()
+
+            if not full_name or not company_name:
+                messages.error(request, 'Full name and company name are required.')
+                return redirect('professional_profile')
+
+            for label, value, max_length in (
+                ('Full name', full_name, 120),
+                ('Job title', job_title, 160),
+                ('Company name', company_name, 160),
+                ('Company website', company_website, 255),
+                ('LinkedIn/profile URL', linkedin_url, 255),
+            ):
+                if len(value) > max_length:
+                    messages.error(request, f'{label} must be {max_length} characters or fewer.')
+                    return redirect('professional_profile')
+
+            validate_url = URLValidator(schemes=['http', 'https'])
+            for label, value in (
+                ('Company website', company_website),
+                ('LinkedIn/profile URL', linkedin_url),
+            ):
+                if value:
+                    try:
+                        validate_url(value)
+                    except ValidationError:
+                        messages.error(request, f'{label} must be a valid HTTP or HTTPS URL.')
+                        return redirect('professional_profile')
+
+            profile.full_name = full_name
+            profile.job_title = job_title
+            profile.company_name = company_name
+            profile.company_website = company_website
+            profile.linkedin_url = linkedin_url
+            profile.save()
+            messages.success(request, 'Your professional profile has been updated.')
+            return redirect('professional_profile')
+
+        if action == 'password':
+            current_password = request.POST.get('current_password') or ''
+            new_password = request.POST.get('new_password') or ''
+            confirm_password = request.POST.get('confirm_password') or ''
+            if not request.user.check_password(current_password):
+                messages.error(request, 'Your current password is incorrect.')
+            elif new_password != confirm_password:
+                messages.error(request, 'The new passwords do not match.')
+            else:
+                try:
+                    validate_password(new_password, user=request.user)
+                except ValidationError as exc:
+                    messages.error(request, ' '.join(exc.messages))
+                else:
+                    request.user.set_password(new_password)
+                    request.user.save(update_fields=['password'])
+                    update_session_auth_hash(request, request.user)
+                    messages.success(request, 'Your password has been changed.')
+            return redirect('professional_profile')
+
+        messages.error(request, 'Choose a valid profile action.')
+        return redirect('professional_profile')
+
+    return render(request, 'employer/profile_settings.html', {
+        'workspace_role': 'professional',
+        'active_nav': 'profile',
+        'profile': profile,
+    })
+
 
 @login_required
 def professional_dashboard(request):
@@ -241,7 +331,13 @@ def applicants_list(request, job_id=None):
             title=app.get_status_display(),
             detail=' · '.join(detail_parts) or f'Updated by {profile.company_name}',
         )
-        messages.success(request, f'Updated {app.candidate.profile.display_name} to {app.get_status_display()}.')
+        applicant_profile = getattr(app.candidate, 'profile', None) if app.candidate else None
+        applicant_name = (
+            applicant_profile.display_name()
+            if applicant_profile
+            else (app.candidate.email if app.candidate else 'Deleted candidate')
+        )
+        messages.success(request, f'Updated {applicant_name} to {app.get_status_display()}.')
         return redirect(request.get_full_path())
 
     selected_job = None
@@ -253,12 +349,18 @@ def applicants_list(request, job_id=None):
     apps = list(qs.order_by('-match_score', '-applied_at'))
     applicant_rows = []
     for a in apps:
-        cand_prof = getattr(a.candidate, 'profile', None)
-        skills = list(VerifiedSkill.objects.filter(user=a.candidate).values_list('skill_name', flat=True))
+        cand_prof = getattr(a.candidate, 'profile', None) if a.candidate else None
+        skills = (
+            list(VerifiedSkill.objects.filter(user=a.candidate).values_list('skill_name', flat=True))
+            if a.candidate
+            else []
+        )
         applicant_rows.append({
             'app': a,
-            'name': cand_prof.display_name() if cand_prof else a.candidate.email,
-            'email': a.candidate.email,
+            'name': cand_prof.display_name() if cand_prof else (
+                a.candidate.email if a.candidate else 'Deleted candidate'
+            ),
+            'email': a.candidate.email if a.candidate else '',
             'year': cand_prof.graduation_year if cand_prof else '',
             'skills': skills,
             'skills_json': json.dumps(skills),

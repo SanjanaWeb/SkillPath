@@ -34,13 +34,13 @@
             <tr data-app-row
                 data-app-id="{{ row.app.id }}"
                 data-name="{{ row.name }}"
-                data-email="{{ row.email }} · {{ row.year }}"
+                data-email="{{ row.email }}{% if row.year %} · {{ row.year }}{% endif %}"
                 data-match="{{ row.app.match_score }}% SKILL MATCH"
                 data-status="{{ row.app.status }}"
                 data-date="{% if row.app.interview_date %}{{ row.app.interview_date|date:'Y-m-d' }}{% endif %}"
                 data-mode="{{ row.app.interview_mode|default:'Video Call' }}"
                 data-note="{{ row.app.note }}"
-                data-skills='{{ row.skills_json|escapejs }}'
+                data-skills="{{ row.skills_json }}"
                 class="{% if forloop.first %}bg-canvas-soft{% endif %} cursor-pointer hover:bg-canvas-soft transition-colors">
               <td class="px-lg py-md">
                 <div class="flex flex-col gap-xxs">
@@ -69,7 +69,7 @@
       <div class="flex flex-col gap-xxs pb-md border-b border-hairline">
         <span id="detail-badge" class="inline-flex self-start items-center bg-primary-bg-subdued-hover text-brand-dark-900 font-micro text-micro-cap uppercase rounded-pill px-sm py-xs mb-xs">{{ first_row.app.match_score }}% SKILL MATCH</span>
         <h2 id="detail-name" class="font-heading text-heading-lg text-ink">{{ first_row.name }}</h2>
-        <p id="detail-meta" class="font-caption text-caption text-ink-mute">{{ first_row.email }} · {{ first_row.year }}</p>
+        <p id="detail-meta" class="font-caption text-caption text-ink-mute">{{ first_row.email }}{% if first_row.year %} · {{ first_row.year }}{% endif %}</p>
       </div>
 
       <div class="flex flex-col gap-xs">
@@ -157,15 +157,13 @@
 
         if (detailSkills) {
           detailSkills.innerHTML = '';
-          try {
-            var skills = JSON.parse(row.getAttribute('data-skills') || '[]');
-            skills.forEach(function (sk) {
-              var span = document.createElement('span');
-              span.className = 'bg-canvas-soft border border-hairline text-ink font-caption text-caption rounded-pill px-sm py-xs';
-              span.textContent = sk;
-              detailSkills.appendChild(span);
-            });
-          } catch (e) {}
+          var skills = JSON.parse(row.getAttribute('data-skills') || '[]');
+          skills.forEach(function (sk) {
+            var span = document.createElement('span');
+            span.className = 'bg-canvas-soft border border-hairline text-ink font-caption text-caption rounded-pill px-sm py-xs';
+            span.textContent = sk;
+            detailSkills.appendChild(span);
+          });
         }
       });
     });

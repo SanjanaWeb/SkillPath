@@ -1,9 +1,13 @@
 import json
+from unittest.mock import patch
+
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.db import DatabaseError
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from .models import (
+    ApplicationHistoryEvent,
     AuditLog,
     JobApplication,
     JobPosting,
@@ -24,6 +28,228 @@ class SkillPathIntegrationTests(TestCase):
         for name in ['landing', 'login', 'register']:
             resp = self.client.get(reverse(name))
             self.assertEqual(resp.status_code, 200, f'Failed on {name}')
+
+    def test_health_check_reports_database_and_cache_status(self):
+        local_cache = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
+        with override_settings(CACHES=local_cache):
+            response = self.client.get(reverse('health_check'))
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), {
+                'status': 'ok',
+                'database': 'ok',
+                'cache': 'ok',
+            })
+
+            with patch('app1.views_auth.connection.ensure_connection', side_effect=DatabaseError):
+                response = self.client.get(reverse('health_check'))
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()['database'], 'error')
+
+            with patch('app1.views_auth.cache.get', side_effect=ConnectionError):
+                response = self.client.get(reverse('health_check'))
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.json()['cache'], 'error')
+
+    def test_candidate_profile_updates_details_notifications_and_password(self):
+        password = 'Current-passphrase-785!'
+        user = User.objects.create_user(
+            username='profile-candidate@example.com',
+            email='profile-candidate@example.com',
+            password=password,
+        )
+        profile = UserProfile.objects.create(
+            user=user,
+            role='candidate',
+            full_name='Profile Candidate',
+            college='Original College',
+            graduation_year='2027',
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('candidate_profile'))
+        self.assertEqual(response.status_code, 200)
+        profile.refresh_from_db()
+        self.assertIsNotNone(profile.target_role_id)
+        current_role_id = profile.target_role_id
+
+        response = self.client.post(reverse('candidate_profile'), {
+            'action': 'profile',
+            'full_name': 'Updated Candidate',
+            'college': 'Updated College',
+            'graduation_year': '2028',
+            'target_role': 'not-a-role-id',
+        })
+        self.assertRedirects(response, reverse('candidate_profile'))
+        profile.refresh_from_db()
+        self.assertEqual(profile.target_role_id, current_role_id)
+
+        response = self.client.post(reverse('candidate_profile'), {
+            'action': 'profile',
+            'full_name': 'Updated Candidate',
+            'college': 'Updated College',
+            'branch': 'Computer Science',
+            'graduation_year': '2028',
+            'interests': 'Databases and backend systems',
+            'target_role': str(profile.target_role_id),
+        })
+        self.assertRedirects(response, reverse('candidate_profile'))
+        profile.refresh_from_db()
+        self.assertEqual(profile.full_name, 'Updated Candidate')
+        self.assertEqual(profile.branch, 'Computer Science')
+        self.assertEqual(profile.interests, 'Databases and backend systems')
+
+        self.client.post(reverse('candidate_profile'), {
+            'action': 'notifications',
+        })
+        profile.refresh_from_db()
+        self.assertFalse(profile.email_notifications)
+
+        new_password = 'A-new-long-passphrase-with-unique-words-693!'
+        response = self.client.post(reverse('candidate_profile'), {
+            'action': 'password',
+            'current_password': password,
+            'new_password': new_password,
+            'confirm_password': new_password,
+        })
+        self.assertRedirects(response, reverse('candidate_profile'))
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(new_password))
+        self.assertEqual(self.client.get(reverse('candidate_profile')).status_code, 200)
+
+    def test_candidate_account_anonymization_preserves_applications(self):
+        user = User.objects.create_user(
+            username='delete-candidate@example.com',
+            email='delete-candidate@example.com',
+            password='Delete-account-passphrase-487!',
+        )
+        UserProfile.objects.create(
+            user=user,
+            role='candidate',
+            full_name='Candidate to Delete',
+            college='Private College',
+        )
+        job = JobPosting.objects.first()
+        application = JobApplication.objects.create(candidate=user, job=job)
+        history = ApplicationHistoryEvent.objects.create(
+            application=application,
+            title='Applied',
+            detail='Application submitted',
+        )
+        user_id = user.pk
+        self.client.force_login(user)
+
+        response = self.client.post(reverse('candidate_profile'), {
+            'action': 'delete',
+            'current_password': 'Delete-account-passphrase-487!',
+            'confirmation': 'DELETE',
+        })
+        self.assertRedirects(response, reverse('landing'))
+        self.assertFalse(User.objects.filter(pk=user_id).exists())
+        application.refresh_from_db()
+        self.assertIsNone(application.candidate_id)
+        self.assertTrue(ApplicationHistoryEvent.objects.filter(pk=history.pk).exists())
+
+        employer = User.objects.get(username='rohan@finedgelabs.com')
+        self.client.force_login(employer)
+        response = self.client.get(reverse('applicants_list'))
+        self.assertContains(response, 'Deleted candidate')
+
+    def test_applicant_detail_renders_verified_skill_names(self):
+        employer = User.objects.get(username='rohan@finedgelabs.com')
+        job = JobPosting.objects.filter(posted_by=employer).first()
+        topic = Topic.objects.first()
+        candidate = User.objects.create_user(
+            username='applicant-candidate@example.com',
+            email='applicant-candidate@example.com',
+            password='Applicant-passphrase-584!',
+        )
+        UserProfile.objects.create(
+            user=candidate,
+            role='candidate',
+            full_name='Applicant Candidate',
+        )
+        skill_name = 'Verified SQL skill name'
+        VerifiedSkill.objects.create(user=candidate, topic=topic, skill_name=skill_name)
+        JobApplication.objects.create(candidate=candidate, job=job, match_score=100)
+        self.client.force_login(employer)
+
+        response = self.client.get(reverse('applicants_list'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['first_row']['skills'], [skill_name])
+        self.assertContains(response, f'data-skills="[&quot;{skill_name}&quot;]"')
+        self.assertContains(response, f'>{skill_name}</span>')
+
+    def test_pending_professional_can_switch_to_admin_demo(self):
+        user = User.objects.create_user(
+            username='pending-professional@example.com',
+            email='pending-professional@example.com',
+            password='Pending-professional-793!',
+        )
+        UserProfile.objects.create(
+            user=user,
+            role='professional',
+            full_name='Pending Professional',
+            verification_status='pending',
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('professional_onboarding'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, f'action="{reverse("demo_login")}"')
+        self.assertContains(response, 'name="demo_role" value="admin"')
+
+    def test_professional_profile_updates_details_and_password(self):
+        professional = User.objects.get(username='rohan@finedgelabs.com')
+        self.client.force_login(professional)
+
+        response = self.client.get(reverse('professional_profile'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, f'href="{reverse("professional_profile")}"')
+        self.assertContains(response, 'Verification status is managed by the SkillPath admin team.')
+        self.assertNotContains(response, 'name="verification_status"')
+
+        response = self.client.post(reverse('professional_profile'), {
+            'action': 'profile',
+            'full_name': 'Rohan Updated',
+            'job_title': 'Engineering Director',
+            'company_name': 'FinEdge Updated',
+            'company_website': 'https://example.com',
+            'linkedin_url': 'https://www.linkedin.com/in/rohan-updated',
+        })
+        self.assertRedirects(response, reverse('professional_profile'))
+        professional.profile.refresh_from_db()
+        self.assertEqual(professional.profile.full_name, 'Rohan Updated')
+        self.assertEqual(professional.profile.job_title, 'Engineering Director')
+        self.assertEqual(professional.profile.company_name, 'FinEdge Updated')
+        self.assertEqual(professional.profile.verification_status, 'approved')
+
+        response = self.client.post(reverse('professional_profile'), {
+            'action': 'password',
+            'current_password': 'password123',
+            'new_password': 'Fleet$Orbit-Quasar-618!Comet',
+            'confirm_password': 'Fleet$Orbit-Quasar-618!Comet',
+        })
+        self.assertRedirects(response, reverse('professional_profile'))
+        professional.refresh_from_db()
+        self.assertTrue(professional.check_password('Fleet$Orbit-Quasar-618!Comet'))
+        self.assertEqual(self.client.get(reverse('professional_profile')).status_code, 200)
+
+    def test_pending_professional_can_view_profile(self):
+        pending_professional = User.objects.get(username='vikram@cloudnest.io')
+        self.client.force_login(pending_professional)
+
+        response = self.client.get(reverse('professional_profile'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Pending Review')
+
+    def test_sql_topic_uses_sql_resources(self):
+        topic = Topic.objects.get(slug='sql-queries-joins-indexing')
+        urls = set(topic.resources.values_list('url', flat=True))
+        self.assertEqual(urls, {
+            'https://www.postgresql.org/docs/current/tutorial.html',
+            'https://www.w3schools.com/sql/',
+            'https://sqlbolt.com/',
+        })
 
     def test_register_onboarding_and_entry_test_flow(self):
         resp = self.client.post(reverse('register'), {

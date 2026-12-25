@@ -100,7 +100,7 @@ if database_url and not any(
             'PASSWORD': unquote(parsed_database_url.password or ''),
             'HOST': parsed_database_url.hostname,
             'PORT': parsed_database_url.port or 5432,
-            'OPTIONS': {'sslmode': 'require'},
+            'OPTIONS': {'sslmode': os.getenv('DATABASE_SSLMODE', 'require')},
         }
     }
 else:
@@ -108,6 +108,15 @@ else:
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+
+cache_url = os.getenv('CACHE_URL', '').strip()
+if cache_url:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': cache_url,
         }
     }
 

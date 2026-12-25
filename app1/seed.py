@@ -190,7 +190,7 @@ def ensure_seeded():
             )
         )
 
-    for topic in [t_oop, t_sql, t_django, t_git, t_auth, t_pytest, t_docker]:
+    for topic in [t_oop, t_django, t_git, t_auth, t_pytest, t_docker]:
         TopicResource.objects.create(
             topic=topic,
             title=f'{topic.title} — Core Documentation & Examples',
@@ -208,6 +208,22 @@ def ensure_seeded():
             duration_label='30 min',
             url='https://realpython.com/',
             order=2,
+        )
+
+    sql_resources = [
+        ('PostgreSQL SQL Tutorial', 'Official Tutorial', 'PostgreSQL', '30 min', 'https://www.postgresql.org/docs/current/tutorial.html'),
+        ('SQL Tutorial', 'Tutorial', 'W3Schools', '30 min', 'https://www.w3schools.com/sql/'),
+        ('SQLBolt Interactive Lessons', 'Interactive Tutorial', 'SQLBolt', '30 min', 'https://sqlbolt.com/'),
+    ]
+    for order, (title, rtype, source, duration, url) in enumerate(sql_resources, start=1):
+        TopicResource.objects.create(
+            topic=t_sql,
+            title=title,
+            resource_type=rtype,
+            source=source,
+            duration_label=duration,
+            url=url,
+            order=order,
         )
 
     # 4. Entry Test Questions (10 diagnostic questions)

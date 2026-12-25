@@ -40,9 +40,13 @@
             <a href="{% url 'landing' %}" class="inline-flex items-center justify-center gap-sm bg-canvas text-primary border border-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-canvas-soft transition-colors">
               <span>Back to Home</span>
             </a>
-            <a href="{% url 'login' %}" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep transition-colors">
-              <span>Switch to Admin Demo to Approve</span>
-            </a>
+            <form method="post" action="{% url 'demo_login' %}">
+              {% csrf_token %}
+              <input type="hidden" name="demo_role" value="admin">
+              <button type="submit" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep transition-colors">
+                <span>Switch to Admin Demo to Approve</span>
+              </button>
+            </form>
           </div>
         </section>
       {% else %}

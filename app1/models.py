@@ -41,7 +41,10 @@ class UserProfile(models.Model):
 
     # Candidate fields
     college = models.CharField(max_length=180, blank=True)
+    branch = models.CharField(max_length=160, blank=True)
     graduation_year = models.CharField(max_length=40, blank=True)
+    interests = models.TextField(blank=True)
+    email_notifications = models.BooleanField(default=True)
     entry_test_score = models.PositiveIntegerField(null=True, blank=True)
     entry_test_taken_at = models.DateTimeField(null=True, blank=True)
     target_role = models.ForeignKey(
@@ -53,6 +56,7 @@ class UserProfile(models.Model):
     )
 
     # Professional fields
+    job_title = models.CharField(max_length=160, blank=True)
     company_name = models.CharField(max_length=160, blank=True)
     company_website = models.CharField(max_length=255, blank=True)
     linkedin_url = models.CharField(max_length=255, blank=True)
@@ -258,7 +262,9 @@ class JobApplication(models.Model):
     job = models.ForeignKey(JobPosting, on_delete=models.CASCADE, related_name='applications')
     candidate = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
         related_name='job_applications',
     )
     status = models.CharField(max_length=30, choices=STATUS_CHOICES, default='applied')

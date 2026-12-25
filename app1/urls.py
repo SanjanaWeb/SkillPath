@@ -4,6 +4,7 @@ from . import views_auth, views_candidate, views_portal
 
 urlpatterns = [
     # Public & Auth
+    path('health/', views_auth.health_check, name='health_check'),
     path('', views_auth.landing, name='landing'),
     path('workspace/', views_auth.workspace_home, name='workspace_home'),
     path('login/', views_auth.login_view, name='login'),
@@ -17,6 +18,7 @@ urlpatterns = [
 
     # Candidate Workspace
     path('candidate/dashboard/', views_candidate.candidate_dashboard, name='candidate_dashboard'),
+    path('candidate/profile/', views_candidate.candidate_profile, name='candidate_profile'),
     path('candidate/entry-test/', views_candidate.entry_test, name='entry_test'),
     path('candidate/roles/', views_candidate.roles_list, name='roles_list'),
     path('candidate/roadmap/', views_candidate.roadmap_view, name='roadmap'),
@@ -36,6 +38,7 @@ urlpatterns = [
     path('api/applications/<int:app_id>/external-status/', views_candidate.update_external_application_status, name='update_external_status'),
 
     # Professional (Employer) Workspace
+    path('employer/profile/', views_portal.professional_profile, name='professional_profile'),
     path('employer/dashboard/', views_portal.professional_dashboard, name='professional_dashboard'),
     path('employer/postings/', views_portal.my_postings, name='my_postings'),
     path('employer/postings/new/', views_portal.post_job_form, name='post_job_new'),

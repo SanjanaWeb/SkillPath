@@ -1,12 +1,50 @@
+import logging
+from uuid import uuid4
+
+from django.core.cache import cache
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.db import DatabaseError, connection
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 
 from .models import TargetRole, UserProfile
 from .seed import ensure_seeded
+
+
+logger = logging.getLogger(__name__)
+
+
+def health_check(request):
+    database_status = 'ok'
+    cache_status = 'ok'
+
+    try:
+        connection.ensure_connection()
+    except DatabaseError:
+        logger.exception('Database health check failed.')
+        database_status = 'error'
+
+    cache_key = f'skillpath-health-{uuid4().hex}'
+    cache_value = uuid4().hex
+    try:
+        cache.set(cache_key, cache_value, timeout=10)
+        if cache.get(cache_key) != cache_value:
+            logger.error('Cache health check could not read back its test value.')
+            cache_status = 'error'
+    except Exception:
+        logger.exception('Cache health check failed.')
+        cache_status = 'error'
+
+    healthy = database_status == 'ok' and cache_status == 'ok'
+    return JsonResponse({
+        'status': 'ok' if healthy else 'error',
+        'database': database_status,
+        'cache': cache_status,
+    }, status=200 if healthy else 503)
 
 
 def _redirect_for_user(user):

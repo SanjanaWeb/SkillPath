@@ -131,7 +131,13 @@
           {{ user_profile.initials|default:"SP" }}
         </span>
         <div class="flex flex-col min-w-0">
-          <span class="font-body text-body-md text-on-primary truncate">{{ user_profile.display_name }}</span>
+          {% if workspace_role == 'candidate' %}
+            <a href="{% url 'candidate_profile' %}" class="font-body text-body-md text-on-primary truncate hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">{{ user_profile.display_name }}</a>
+          {% elif workspace_role == 'professional' %}
+            <a href="{% url 'professional_profile' %}" class="font-body text-body-md text-on-primary truncate hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-bg-subdued-hover">{{ user_profile.display_name }}</a>
+          {% else %}
+            <span class="font-body text-body-md text-on-primary truncate">{{ user_profile.display_name }}</span>
+          {% endif %}
           <span class="font-caption text-caption text-primary-bg-subdued-hover truncate tnum tabular-nums">
             {% if workspace_role == 'professional' %}
               {{ user_profile.company_name|default:"Employer" }} · {% if user_profile.verification_status == 'approved' %}Verified{% else %}{{ user_profile.get_verification_status_display }}{% endif %}

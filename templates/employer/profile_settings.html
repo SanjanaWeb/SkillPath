@@ -1,0 +1,68 @@
+{% extends 'base_workspace.html' %}
+
+{% block title %}Professional Profile — SkillPath{% endblock %}
+{% block header_subtitle %}Employer workspace{% endblock %}
+{% block header_title %}Profile & Settings{% endblock %}
+
+{% block workspace_content %}
+<main class="flex-1 p-xl lg:p-xxl max-w-[1000px] w-full mx-auto flex flex-col gap-xl">
+  <section class="bg-canvas border border-hairline rounded-lg p-xl lg:p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)]">
+    <h2 class="font-heading text-heading-lg text-ink mb-lg">Professional profile</h2>
+    <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="profile">
+      <label class="flex flex-col gap-xs">
+        <span class="font-caption text-caption text-ink-secondary">Full name</span>
+        <input name="full_name" value="{{ profile.full_name }}" maxlength="120" required class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-caption text-caption text-ink-secondary">Job title</span>
+        <input name="job_title" value="{{ profile.job_title }}" maxlength="160" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-caption text-caption text-ink-secondary">Company name</span>
+        <input name="company_name" value="{{ profile.company_name }}" maxlength="160" required class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-caption text-caption text-ink-secondary">Company website</span>
+        <input type="url" name="company_website" value="{{ profile.company_website }}" maxlength="255" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs md:col-span-2">
+        <span class="font-caption text-caption text-ink-secondary">LinkedIn / profile URL</span>
+        <input type="url" name="linkedin_url" value="{{ profile.linkedin_url }}" maxlength="255" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <div class="flex flex-col gap-xs md:col-span-2">
+        <span class="font-caption text-caption text-ink-secondary">Verification status</span>
+        <span class="inline-flex self-start items-center {% if profile.verification_status == 'approved' %}bg-primary-bg-subdued-hover text-brand-dark-900{% elif profile.verification_status == 'pending' %}bg-canvas-cream text-ink{% else %}bg-canvas-soft text-ink-secondary{% endif %} font-micro text-micro-cap uppercase rounded-pill px-sm py-xs">{{ profile.get_verification_status_display }}</span>
+        <span class="font-caption text-caption text-ink-mute">Verification status is managed by the SkillPath admin team.</span>
+      </div>
+      <div class="md:col-span-2">
+        <button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep transition-colors">Save profile</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="bg-canvas border border-hairline rounded-lg p-xl lg:p-xxl shadow-[0_1px_3px_rgba(0,55,112,0.08)]">
+    <h2 class="font-heading text-heading-lg text-ink mb-lg">Change password</h2>
+    <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="password">
+      <label class="flex flex-col gap-xs md:col-span-2">
+        <span class="font-caption text-caption text-ink-secondary">Current password</span>
+        <input type="password" name="current_password" required autocomplete="current-password" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-caption text-caption text-ink-secondary">New password</span>
+        <input type="password" name="new_password" required autocomplete="new-password" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-xs">
+        <span class="font-caption text-caption text-ink-secondary">Confirm new password</span>
+        <input type="password" name="confirm_password" required autocomplete="new-password" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md">
+      </label>
+      <div class="md:col-span-2">
+        <button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary font-button text-button-md rounded-pill px-xl py-sm min-h-11 hover:bg-primary-deep transition-colors">Change password</button>
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

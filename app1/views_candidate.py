@@ -1,6 +1,9 @@
 import json
 from django.contrib import messages
+from django.contrib.auth import logout, update_session_auth_hash
+from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -36,6 +39,101 @@ def _require_candidate(request):
         profile.target_role = TargetRole.objects.order_by('order', 'id').first()
         profile.save()
     return profile, None
+
+
+@login_required
+def candidate_profile(request):
+    profile, redir = _require_candidate(request)
+    if redir:
+        return redir
+
+    eligible_roles = list(
+        TargetRole.objects.filter(
+            min_entry_score__lte=profile.entry_test_score or 0,
+        )
+    )
+    if profile.target_role and profile.target_role not in eligible_roles:
+        eligible_roles.append(profile.target_role)
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        if action == 'profile':
+            full_name = (request.POST.get('full_name') or '').strip()
+            college = (request.POST.get('college') or '').strip()
+            graduation_year = (request.POST.get('graduation_year') or '').strip()
+            if not full_name or not college or not graduation_year:
+                messages.error(request, 'Name, college, and graduation year are required.')
+                return redirect('candidate_profile')
+
+            role_id = (request.POST.get('target_role') or '').strip()
+            target_role = None
+            if role_id:
+                try:
+                    role_pk = int(role_id)
+                except ValueError:
+                    role_pk = None
+                target_role = TargetRole.objects.filter(pk=role_pk).first() if role_pk is not None else None
+                if not target_role or target_role not in eligible_roles:
+                    messages.error(request, 'Choose your current role or a role unlocked by your Entry Test score.')
+                    return redirect('candidate_profile')
+
+            profile.full_name = full_name
+            profile.college = college
+            profile.branch = (request.POST.get('branch') or '').strip()
+            profile.graduation_year = graduation_year
+            profile.interests = (request.POST.get('interests') or '').strip()
+            profile.target_role = target_role
+            profile.save()
+            messages.success(request, 'Your profile has been updated.')
+            return redirect('candidate_profile')
+
+        if action == 'notifications':
+            profile.email_notifications = 'email_notifications' in request.POST
+            profile.save(update_fields=['email_notifications'])
+            messages.success(request, 'Your email notification preference has been updated.')
+            return redirect('candidate_profile')
+
+        if action == 'password':
+            current_password = request.POST.get('current_password') or ''
+            new_password = request.POST.get('new_password') or ''
+            confirm_password = request.POST.get('confirm_password') or ''
+            if not request.user.check_password(current_password):
+                messages.error(request, 'Your current password is incorrect.')
+            elif new_password != confirm_password:
+                messages.error(request, 'The new passwords do not match.')
+            else:
+                try:
+                    validate_password(new_password, user=request.user)
+                except ValidationError as exc:
+                    messages.error(request, ' '.join(exc.messages))
+                else:
+                    request.user.set_password(new_password)
+                    request.user.save(update_fields=['password'])
+                    update_session_auth_hash(request, request.user)
+                    messages.success(request, 'Your password has been changed.')
+            return redirect('candidate_profile')
+
+        if action == 'delete':
+            if not request.user.check_password(request.POST.get('current_password') or ''):
+                messages.error(request, 'Your current password is incorrect.')
+                return redirect('candidate_profile')
+            if request.POST.get('confirmation') != 'DELETE':
+                messages.error(request, 'Type DELETE to confirm account anonymization.')
+                return redirect('candidate_profile')
+
+            request.user.delete()
+            logout(request)
+            return redirect('landing')
+
+        messages.error(request, 'Choose a valid profile action.')
+        return redirect('candidate_profile')
+
+    return render(request, 'candidate/profile_settings.html', {
+        'workspace_role': 'candidate',
+        'active_nav': 'profile',
+        'profile': profile,
+        'target_roles': eligible_roles,
+    })
 
 
 @login_required
