@@ -1,0 +1,121 @@
+name: SkillPath Development Deploy
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+# Never cancel an active Supabase Dev migration or Render Dev rollout mid-flight
+concurrency:
+  group: skillpath-development-deploy
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: Development CI Gate
+    uses: ./.github/workflows/ci.yml
+
+  verify_dev_head:
+    name: Verify deployment commit is current dev HEAD
+    needs:
+      - ci
+    if: ${{ github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    outputs:
+      is_current: ${{ steps.current.outputs.is_current }}
+
+    steps:
+      - name: Check current dev branch head
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_COMMIT_SHA: ${{ github.sha }}
+        run: |
+          branch_head="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/dev" --jq '.object.sha')"
+          if [[ "$branch_head" == "$DEPLOY_COMMIT_SHA" ]]; then
+            echo "is_current=true" >> "$GITHUB_OUTPUT"
+            echo "Deployment commit matches current dev HEAD."
+          else
+            echo "is_current=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Skipping deployment for stale commit ${DEPLOY_COMMIT_SHA}; current dev HEAD is ${branch_head}."
+          fi
+
+  migrate_dev:
+    name: Development Database Migration (Supabase Dev)
+    needs:
+      - ci
+      - verify_dev_head
+    if: ${{ needs.verify_dev_head.outputs.is_current == 'true' && github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: development
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Supabase Dev secret
+        env:
+          DEV_DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}
+        run: |
+          if [ -z "${DEV_DATABASE_URL:-}" ]; then
+            echo "::error::Missing required GitHub Environment secret DEV_DATABASE_URL"
+            exit 1
+          fi
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Django migrations on Supabase Dev
+        env:
+          SECRET_KEY: ${{ secrets.RENDER_DEV_SECRET_KEY }}
+          DEBUG: "False"
+          DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}
+          DATABASE_SSLMODE: require
+        run: |
+          python manage.py migrate --noinput
+          python manage.py showmigrations
+
+  deploy_web_dev:
+    name: Deploy Development Web Service (Render Dev)
+    needs:
+      - ci
+      - migrate_dev
+    if: ${{ github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: development
+      url: ${{ vars.RENDER_DEV_SERVICE_URL }}
+
+    steps:
+      - name: Trigger Render Dev deployment
+        run: |
+          curl -fsS -X POST "${{ secrets.RENDER_DEV_DEPLOY_HOOK_URL }}"
+
+      - name: Verify Render Dev /health/ endpoint
+        run: |
+          echo "Waiting for Render Dev deployment to become healthy..."
+          for i in $(seq 1 24); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "${{ vars.RENDER_DEV_SERVICE_URL }}/health/")
+            if [ "$STATUS" = "200" ]; then
+              echo "Render Dev healthy (HTTP 200)!"
+              exit 0
+            fi
+            echo "Attempt $i/24: status $STATUS — waiting 15s..."
+            sleep 15
+          done
+          echo "::error::Render Dev /health/ did not return 200 within 6 minutes."
+          exit 1
