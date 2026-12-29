@@ -53,8 +53,7 @@ jobs:
     if: ${{ needs.verify_dev_head.outputs.is_current == 'true' && github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: development
+    
 
     steps:
       - name: Checkout repository
@@ -96,9 +95,7 @@ jobs:
     if: ${{ github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment:
-      name: development
-      url: ${{ vars.RENDER_DEV_SERVICE_URL }}
+    
 
     steps:
       - name: Trigger Render Dev deployment
