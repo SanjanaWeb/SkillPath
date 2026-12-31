@@ -36,6 +36,14 @@
             <span class="font-caption text-caption">{{ error_message }}</span>
           </div>
         {% endif %}
+        {% if resend_verification %}
+          <form method="post" action="{% url 'resend_verification_email' %}">
+            {% csrf_token %}
+            <button type="submit" class="w-full inline-flex items-center justify-center font-button text-button-sm text-primary hover:text-primary-deep transition-colors py-xs cursor-pointer">
+              Resend verification email
+            </button>
+          </form>
+        {% endif %}
 
         <div id="forgot-notice" role="status" hidden class="bg-canvas-cream text-ink rounded-md px-md py-sm flex items-center gap-sm">
           <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">mail</span>

@@ -30,11 +30,24 @@
         </div>
 
         <div class="flex flex-col gap-sm">
-          <h1 class="font-display text-display-lg text-ink">Check your email</h1>
+          <h1 class="font-display text-display-lg text-ink">
+            {% if error_message %}Verify your email{% else %}Check your email{% endif %}
+          </h1>
           <p class="font-body text-body-lg text-ink-secondary text-pretty">
-            Check your email — we sent a verification link to <strong class="font-medium text-ink">{{ request.user.email }}</strong>
+            {% if verification_user %}
+              Check your email — we sent a verification link to <strong class="font-medium text-ink">{{ verification_user.email }}</strong>
+            {% else %}
+              Enter your account email to request a verification link.
+            {% endif %}
           </p>
         </div>
+
+        {% for message in messages %}
+          <p role="status" class="font-caption text-caption text-ink-secondary">{{ message }}</p>
+        {% endfor %}
+        {% if error_message %}
+          <p role="alert" class="font-caption text-caption text-ruby">{{ error_message }}</p>
+        {% endif %}
 
         <div class="w-full flex flex-col gap-md">
           <form method="post" action="{% url 'verify_email' %}">
@@ -45,29 +58,22 @@
             </button>
           </form>
 
-          <button type="button" id="resend-email-btn" class="inline-flex items-center justify-center font-button text-button-sm text-primary hover:text-primary-deep transition-colors py-xs cursor-pointer">
-            <span>Resend verification email</span>
-          </button>
-
-          <p id="resend-status" hidden class="font-caption text-caption text-ink-secondary">Verification link sent again. Please check your inbox.</p>
+          <form method="post" action="{% url 'resend_verification_email' %}">
+            {% csrf_token %}
+            {% if not verification_user %}
+              <label class="flex flex-col gap-xs w-full mb-sm text-left">
+                <span class="font-caption text-caption text-ink-secondary">Email</span>
+                <input type="email" name="email" value="{{ email_value|default:'' }}" required autocomplete="email" class="w-full min-h-10 bg-canvas text-ink border border-hairline-input rounded-sm px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
+              </label>
+            {% endif %}
+            <button type="submit" class="w-full inline-flex items-center justify-center font-button text-button-sm text-primary hover:text-primary-deep transition-colors py-xs cursor-pointer">
+              <span>Resend verification email</span>
+            </button>
+          </form>
         </div>
       </section>
     </div>
   </main>
 
   {% include 'partials/public_footer.html' %}
-{% endblock %}
-
-{% block extra_scripts %}
-<script>
-  (function () {
-    var resendBtn = document.getElementById('resend-email-btn');
-    var resendStatus = document.getElementById('resend-status');
-    if (resendBtn && resendStatus) {
-      resendBtn.addEventListener('click', function () {
-        resendStatus.hidden = false;
-      });
-    }
-  })();
-</script>
 {% endblock %}

@@ -2,6 +2,8 @@ import json
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
+from django.core import signing
+from django.core.cache import cache
 from django.db import DatabaseError
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -188,6 +190,7 @@ class SkillPathIntegrationTests(TestCase):
         UserProfile.objects.create(
             user=user,
             role='professional',
+            email_verified=True,
             full_name='Pending Professional',
             verification_status='pending',
         )
@@ -252,12 +255,23 @@ class SkillPathIntegrationTests(TestCase):
         })
 
     def test_register_onboarding_and_entry_test_flow(self):
-        resp = self.client.post(reverse('register'), {
-            'email': 'newstudent@college.edu',
-            'password': 'secret123',
-            'confirm_password': 'secret123',
-            'intent': 'candidate',
-        })
+        cache.clear()
+        with patch('app1.views_auth.send_mail') as send_verification:
+            resp = self.client.post(reverse('register'), {
+                'email': 'newstudent@college.edu',
+                'password': 'secret123',
+                'confirm_password': 'secret123',
+                'intent': 'candidate',
+            })
+        self.assertRedirects(resp, reverse('verify_email'))
+        send_verification.assert_called_once()
+        user = User.objects.get(username='newstudent@college.edu')
+        self.assertFalse(user.profile.email_verified)
+        token = signing.dumps(
+            {'user_id': user.pk, 'email': user.email},
+            salt='app1.email_verification',
+        )
+        resp = self.client.get(reverse('verify_email_token', kwargs={'token': token}))
         self.assertRedirects(resp, reverse('verify_email'))
 
         resp = self.client.post(reverse('verify_email'))
@@ -279,8 +293,132 @@ class SkillPathIntegrationTests(TestCase):
         resp = self.client.post(reverse('entry_test'), payload)
         self.assertRedirects(resp, reverse('roles_list'))
 
-        user = User.objects.get(username='newstudent@college.edu')
+        user.profile.refresh_from_db()
         self.assertEqual(user.profile.entry_test_score, 100)
+
+    def test_unverified_registration_cannot_log_in_and_offers_resend(self):
+        cache.clear()
+        with patch('app1.views_auth.send_mail') as send_verification:
+            response = self.client.post(reverse('register'), {
+                'email': 'unverified@example.com',
+                'password': 'secret123',
+                'confirm_password': 'secret123',
+                'intent': 'professional',
+            })
+        self.assertRedirects(response, reverse('verify_email'))
+        user = User.objects.get(username='unverified@example.com')
+        self.assertFalse(user.profile.email_verified)
+
+        response = self.client.post(reverse('login'), {
+            'email': user.email,
+            'password': 'secret123',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Please verify your email before logging in.')
+        self.assertContains(response, 'Resend verification email')
+        self.assertFalse(response.wsgi_request.user.is_authenticated)
+        send_verification.assert_called_once()
+
+        cache.delete(f'skillpath-email-verification-resend-{user.pk}')
+        with patch('app1.views_auth.send_mail') as resend_verification:
+            response = self.client.post(reverse('resend_verification_email'))
+            self.assertEqual(response.status_code, 302)
+            self.assertEqual(response['Location'], reverse('verify_email'))
+            self.assertContains(
+                self.client.get(reverse('verify_email')),
+                'A new verification link has been sent.',
+            )
+            response = self.client.post(reverse('resend_verification_email'))
+            self.assertEqual(response.status_code, 302)
+            self.assertEqual(response['Location'], reverse('verify_email'))
+            self.assertContains(
+                self.client.get(reverse('verify_email')),
+                'Please wait 60 seconds',
+            )
+            resend_verification.assert_called_once()
+
+    def test_valid_email_token_verifies_account_and_allows_login(self):
+        user = User.objects.create_user(
+            username='verified-after-token@example.com',
+            email='verified-after-token@example.com',
+            password='secret123',
+        )
+        profile = UserProfile.objects.create(user=user, email_verified=False)
+        token = signing.dumps(
+            {'user_id': user.pk, 'email': user.email},
+            salt='app1.email_verification',
+        )
+
+        response = self.client.get(reverse('verify_email_token', kwargs={'token': token}))
+        self.assertRedirects(response, reverse('verify_email'))
+        profile.refresh_from_db()
+        self.assertTrue(profile.email_verified)
+
+        response = self.client.post(reverse('login'), {
+            'email': user.email,
+            'password': 'secret123',
+        })
+        self.assertRedirects(response, reverse('role_selection'))
+        self.assertTrue(response.wsgi_request.user.is_authenticated)
+
+    def test_invalid_email_token_does_not_verify_account(self):
+        user = User.objects.create_user(
+            username='invalid-token@example.com',
+            email='invalid-token@example.com',
+            password='secret123',
+        )
+        profile = UserProfile.objects.create(user=user, email_verified=False)
+
+        response = self.client.get(reverse('verify_email_token', kwargs={'token': 'invalid-token'}))
+
+        self.assertEqual(response.status_code, 400)
+        self.assertContains(response, 'invalid or has expired', status_code=400)
+        self.assertContains(response, 'Resend verification email', status_code=400)
+        token = signing.dumps(
+            {'user_id': user.pk, 'email': user.email},
+            salt='app1.email_verification',
+        )
+        with patch('app1.views_auth.EMAIL_VERIFICATION_MAX_AGE', -1):
+            expired_response = self.client.get(
+                reverse('verify_email_token', kwargs={'token': token})
+            )
+        self.assertEqual(expired_response.status_code, 400)
+        profile.refresh_from_db()
+        self.assertFalse(profile.email_verified)
+
+    def test_public_resend_cannot_authenticate_verified_account(self):
+        user = User.objects.create_user(
+            username='already-verified@example.com',
+            email='already-verified@example.com',
+            password='secret123',
+        )
+        UserProfile.objects.create(user=user, email_verified=True)
+
+        response = self.client.post(reverse('resend_verification_email'), {
+            'email': user.email,
+        })
+        self.assertEqual(response.status_code, 302)
+        response = self.client.post(reverse('verify_email'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Please register or log in to continue.')
+        self.assertFalse(response.wsgi_request.user.is_authenticated)
+
+    def test_continue_does_not_verify_account(self):
+        user = User.objects.create_user(
+            username='continue-without-token@example.com',
+            email='continue-without-token@example.com',
+            password='secret123',
+        )
+        profile = UserProfile.objects.create(user=user, email_verified=False)
+        self.client.force_login(user)
+
+        response = self.client.post(reverse('verify_email'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'not verified yet')
+        profile.refresh_from_db()
+        self.assertFalse(profile.email_verified)
 
     def test_candidate_portal_and_assessment_updates_job_match(self):
         self.client.post(reverse('demo_login'), {'demo_role': 'candidate'})

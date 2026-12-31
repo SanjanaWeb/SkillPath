@@ -161,10 +161,24 @@ LOGIN_URL = '/login/'
 
 
 # Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
+# Use the console backend locally unless all SMTP settings are configured.
+email_environment = {
+    'EMAIL_HOST': os.getenv('EMAIL_HOST', ''),
+    'EMAIL_PORT': os.getenv('EMAIL_PORT', ''),
+    'EMAIL_HOST_USER': os.getenv('EMAIL_HOST_USER', ''),
+    'EMAIL_HOST_PASSWORD': os.getenv('EMAIL_HOST_PASSWORD', ''),
+    'DEFAULT_FROM_EMAIL': os.getenv('DEFAULT_FROM_EMAIL', ''),
+    'EMAIL_USE_TLS': os.getenv('EMAIL_USE_TLS', ''),
 }
+
+EMAIL_BACKEND = (
+    'django.core.mail.backends.smtp.EmailBackend'
+    if all(email_environment.values())
+    else 'django.core.mail.backends.console.EmailBackend'
+)
+EMAIL_HOST = email_environment['EMAIL_HOST']
+EMAIL_PORT = int(email_environment['EMAIL_PORT']) if email_environment['EMAIL_PORT'] else None
+EMAIL_HOST_USER = email_environment['EMAIL_HOST_USER']
+EMAIL_HOST_PASSWORD = email_environment['EMAIL_HOST_PASSWORD']
+DEFAULT_FROM_EMAIL = email_environment['DEFAULT_FROM_EMAIL']
+EMAIL_USE_TLS = email_environment['EMAIL_USE_TLS'].strip().lower() in {'true', '1', 'yes', 'on'}
